@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Final LUG — 100 Preguntas (Teoría + Práctica C#)</title>
+  <title>Simulador Integral Final LUG · 100 Preguntas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
   </script>
   <style>
     body {
-      background-color: #080c15;
+      background-color: #090d16;
       color: #e2e8f0;
       font-family: 'Inter', sans-serif;
     }
@@ -33,25 +33,25 @@
       color: #38bdf8;
       padding: 0.12rem 0.42rem;
       border-radius: 0.375rem;
-      font-size: 0.86em;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.85em;
+      border: 1px solid rgba(56, 189, 248, 0.22);
       word-break: break-word;
     }
     pre.code-block {
       font-family: 'JetBrains Mono', monospace;
-      background-color: #050810;
+      background-color: #050811;
       color: #bae6fd;
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 1rem;
       border-radius: 0.65rem;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       line-height: 1.55;
-      border: 1px solid rgba(139, 92, 246, 0.3);
+      border: 1px solid rgba(139, 92, 246, 0.28);
       overflow-x: auto;
       margin-top: 0.65rem;
       margin-bottom: 0.35rem;
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(10, 16, 30, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 17, 32, 0.94) 100%);
       border: 1px solid rgba(148, 163, 184, 0.14);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
     }
@@ -60,7 +60,7 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #080c15;
+      background: #090d16;
     }
     ::-webkit-scrollbar-thumb {
       background: #1e293b;
@@ -73,26 +73,26 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200 pb-20">
 
-  <!-- Header fijo con navegación entre Secciones y métricas globales -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#080c15]/92 border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <!-- Barra superior fija con progreso y métricas -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090d16]/92 border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-cyan-500/20 shrink-0">
             LUG
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
-              Simulador Final LUG <span class="text-cyan-400">· 100 Preguntas</span>
+              Simulador Integral Final LUG <span class="text-cyan-400">· 100 Preguntas</span>
             </h1>
-            <p class="text-xs text-slate-400">UAI · .NET / C# · Capas, ADO Conectado, Desconectado, XML, Regex y Controles</p>
+            <p class="text-xs text-slate-400">Opciones mezcladas aleatoriamente · Persistencia automática · Teoría + Práctica C#</p>
           </div>
         </div>
 
-        <!-- Contadores de la sección activa y global -->
+        <!-- Contadores globales en tiempo real -->
         <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
-          <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700/70 text-slate-300" title="Progreso en la vista actual">
-            Vista: <strong id="stat-answered" class="text-white">0</strong>/<span id="stat-total">50</span>
+          <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700/70 text-slate-300">
+            Global: <strong id="stat-answered" class="text-white">0</strong>/100
           </span>
           <span class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/50 text-emerald-300">
             Aciertos: <strong id="stat-correct">0</strong>
@@ -100,26 +100,14 @@
           <span class="px-2.5 py-1.5 rounded-lg bg-rose-950/70 border border-rose-700/50 text-rose-300">
             Errores: <strong id="stat-incorrect">0</strong>
           </span>
-          <span class="px-2.5 py-1.5 rounded-lg bg-violet-950/70 border border-violet-700/50 text-violet-300" title="Total respondido entre las 100 preguntas">
-            Global: <strong id="stat-global">0</strong>/100
+          <span class="px-2.5 py-1.5 rounded-lg bg-violet-950/70 border border-violet-700/50 text-violet-300">
+            Nota: <strong id="stat-grade">0%</strong>
           </span>
         </div>
       </div>
 
-      <!-- Pestañas de Sección 1 y Sección 2 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button id="tab-sec-1" onclick="setSection(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-gradient-to-r from-cyan-500/20 to-sky-500/15 text-cyan-200 border-cyan-500/50">
-          <span>📘 Sección 1 · Teoría y Conceptos (1–50)</span>
-          <span id="tab-sec-1-badge" class="px-2 py-0.5 rounded-md text-xs bg-slate-900/90 text-cyan-300 border border-cyan-500/30">0/50</span>
-        </button>
-        <button id="tab-sec-2" onclick="setSection(2)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-slate-900/80 text-slate-400 hover:text-slate-200 border-slate-800">
-          <span>💻 Sección 2 · Práctica e Implementación C# (51–100)</span>
-          <span id="tab-sec-2-badge" class="px-2 py-0.5 rounded-md text-xs bg-slate-950 text-slate-400 border border-slate-800">0/50</span>
-        </button>
-      </div>
-
-      <!-- Barra de progreso -->
-      <div class="w-full bg-slate-800/90 h-2 rounded-full overflow-hidden">
+      <!-- Barra de progreso global -->
+      <div class="mt-3 w-full bg-slate-800/90 h-2 rounded-full overflow-hidden">
         <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 transition-all duration-300 ease-out" style="width: 0%"></div>
       </div>
     </div>
@@ -127,10 +115,31 @@
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-    <!-- Panel de Controles y Filtros -->
+    <!-- Navegación principal por Secciones (Teoría vs Práctica) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button id="tab-sec-1" onclick="setSection(1)" class="p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-cyan-500/15 to-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/10">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Parte 1 · Conceptual</span>
+          <span id="sec1-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">0/50</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white">Sección 1 · Teoría y Conceptos (1–50)</div>
+        <div class="text-xs text-slate-400 mt-0.5">POO, Ensamblados, Capas, ADO Conectado/Desconectado, XML, Regex y Controles</div>
+      </button>
+
+      <button id="tab-sec-2" onclick="setSection(2)" class="p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-400">Parte 2 · Código C#</span>
+          <span id="sec2-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">0/50</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white">Sección 2 · Práctica e Implementación C# (51–100)</div>
+        <div class="text-xs text-slate-400 mt-0.5">SQLKit, Mapper, Herencia BD, ExecuteScalar/Reader, DataSet, XML y OnPaint</div>
+      </button>
+    </section>
+
+    <!-- Panel de configuración, mezcla y filtros -->
     <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Modo de práctica -->
+        <!-- Selector de Modo -->
         <div class="space-y-1.5">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Modo de práctica</span>
           <div class="inline-flex p-1 rounded-xl bg-slate-900/95 border border-slate-800">
@@ -143,254 +152,239 @@
           </div>
         </div>
 
-        <!-- Botones de acción -->
+        <!-- Acciones rápidas -->
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-grade-exam" onclick="gradeExam()" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-lg shadow-violet-600/25 transition-all cursor-pointer">
-            Corregir simulacro
+          <button id="btn-grade-exam" onclick="gradeExam()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-lg shadow-violet-600/25 transition-all cursor-pointer">
+            Finalizar y corregir
           </button>
-          <button id="btn-toggle-diag" onclick="toggleDiagnosticPanel()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 transition-all cursor-pointer">
-            📊 Ver diagnóstico
+          <button onclick="reshuffleAllOptions()" title="Reordena aleatoriamente A, B, C y D en todas las preguntas" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 transition-all cursor-pointer">
+            🔀 Mezclar opciones
           </button>
-          <button id="btn-review-wrong" onclick="toggleWrongOnly()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition-all cursor-pointer">
+          <button id="btn-review-wrong" onclick="toggleWrongOnly()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition-all cursor-pointer">
             Repasar solo incorrectas
           </button>
-          <button onclick="resetCurrentSection()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer">
-            ↺ Reiniciar sección
+          <button onclick="toggleDiagnostic()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition-all cursor-pointer">
+            📊 Diagnóstico
           </button>
-          <button onclick="openResetAllModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-500/40 transition-all cursor-pointer">
-            Reiniciar todo (100)
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer">
+            ↻ Reiniciar todo
           </button>
         </div>
       </div>
 
-      <!-- Filtro por bloque temático -->
-      <div class="pt-3 border-t border-slate-800/80 space-y-2">
+      <!-- Filtro por bloque temático de la sección activa -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Filtrar por bloque temático</span>
-          <span id="mode-helper-text" class="text-xs text-cyan-400/90">Ves la explicación técnica apenas elegís una opción.</span>
+          <span id="mode-helper-text" class="text-xs text-cyan-400/90">Opciones mezcladas aleatoriamente. Ves la explicación apenas elegís.</span>
         </div>
         <div id="block-filters" class="flex flex-wrap gap-2"></div>
       </div>
     </section>
 
-    <!-- Panel de Diagnóstico Global y por Bloques -->
+    <!-- Panel de Resultados / Diagnóstico -->
     <section id="results-panel" class="hidden glass-card rounded-2xl p-5 sm:p-7 border-cyan-500/30 space-y-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-800">
         <div>
           <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30 mb-2">
-            Diagnóstico Integral LUG (100 Preguntas)
+            Diagnóstico Integral de Preparación
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Global: <span id="res-score" class="text-cyan-400">0/100</span>
+            Puntaje Global: <span id="res-score" class="text-cyan-400">0/100</span>
             <span id="res-percent" class="text-lg sm:text-xl font-bold text-slate-300 ml-1">(0%)</span>
           </h2>
-          <p id="res-subscores" class="text-xs sm:text-sm text-cyan-300/90 font-medium mt-1"></p>
-          <p id="res-verdict" class="text-sm text-slate-300 mt-1"></p>
+          <div class="flex flex-wrap gap-3 mt-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">
+              Sección 1 (Teoría): <strong id="res-sec1">0/50</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-violet-950/60 border border-violet-500/30 text-violet-300">
+              Sección 2 (Práctica C#): <strong id="res-sec2">0/50</strong>
+            </span>
+            <span id="res-dist-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+              Distribución correctas: A:0 · B:0 · C:0 · D:0
+            </span>
+          </div>
+          <p id="res-verdict" class="text-sm text-slate-300 mt-2"></p>
         </div>
 
         <div class="flex flex-wrap gap-2.5">
           <button id="res-btn-wrong" onclick="practiceWrongOnly()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 transition-all cursor-pointer">
-            Reintentar solo las falladas
+            Practicar solo las falladas
           </button>
-          <button onclick="toggleDiagnosticPanel()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer">
-            Cerrar diagnóstico
+          <button onclick="document.getElementById('results-panel').classList.add('hidden')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer">
+            Ocultar panel
           </button>
         </div>
       </div>
 
-      <!-- Desglose de los 10 bloques temáticos -->
-      <div class="space-y-4">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2.5">Sección 1 · Teoría y Conceptos (Bloques 1 al 5)</h3>
-          <div id="block-breakdown-sec1" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-violet-300 mb-2.5">Sección 2 · Práctica e Implementación C# (Bloques P1 al P5)</h3>
-          <div id="block-breakdown-sec2" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
+      <!-- Desglose por los 10 bloques -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Desglose por Eje Temático (10 Bloques)</h3>
+        <div id="block-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- Listado de preguntas falladas -->
-      <div id="wrong-summary-container" class="space-y-3 pt-2 border-t border-slate-800">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-rose-300">Revisión rápida de preguntas falladas</h3>
+      <!-- Listado detallado de errores -->
+      <div id="wrong-summary-container" class="space-y-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-rose-300">Revisión detallada de preguntas falladas</h3>
         <div id="wrong-summary-list" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- Contenedor Principal de Preguntas -->
+    <!-- Contenedor de Preguntas -->
     <section id="questions-container" class="space-y-5"></section>
 
     <!-- Barra inferior para corregir en modo simulacro -->
     <div id="bottom-exam-bar" class="hidden glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-violet-500/30">
       <p class="text-sm text-slate-300">
-        Completaste <strong id="bottom-answered" class="text-cyan-400">0</strong> de <strong id="bottom-total" class="text-white">50</strong> preguntas en esta sección.
+        Completaste <strong id="bottom-answered" class="text-cyan-400">0</strong> de <strong id="bottom-total" class="text-white">50</strong> preguntas de esta sección.
       </p>
       <button onclick="gradeExam()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-lg shadow-violet-600/25 transition-all cursor-pointer">
-        Corregir simulacro y ver diagnóstico
+        Corregir examen y ver diagnóstico
       </button>
     </div>
 
   </main>
 
-  <!-- Modal de confirmación para Reiniciar Todo (sin alert/confirm nativos) -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 border-rose-500/40 space-y-4">
-      <h3 class="text-lg font-bold text-white">¿Reiniciar las 100 preguntas?</h3>
-      <p class="text-sm text-slate-300 leading-relaxed">
-        Se borrarán todas tus respuestas guardadas tanto en la <strong>Sección 1 (Teoría)</strong> como en la <strong>Sección 2 (Práctica C#)</strong>.
-      </p>
-      <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button onclick="closeResetAllModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
-          Cancelar
-        </button>
-        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
-          Sí, reiniciar todo
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = 'lug_final_simulador_100_v1';
+    const STORAGE_KEY = 'lug_simulador_100_v2';
 
     const BLOCKS = [
-      // Sección 1: Teoría (1..5)
+      // Sección 1: Teoría (1-50)
       { id: 1, section: 1, short: 'Bloque 1 (1–10)', title: 'POO, Ensamblados y Arquitectura' },
       { id: 2, section: 1, short: 'Bloque 2 (11–20)', title: 'Modelo 1 — ADO.NET Conectado' },
       { id: 3, section: 1, short: 'Bloque 3 (21–30)', title: 'Modelo 2 — ADO.NET Desconectado SQL' },
       { id: 4, section: 1, short: 'Bloque 4 (31–40)', title: 'Modelo 3 — XML y ADO Desconectado XML' },
       { id: 5, section: 1, short: 'Bloque 5 (41–50)', title: 'Regex y Controles Personalizados' },
-      // Sección 2: Práctica (6..10)
-      { id: 6, section: 2, short: 'Bloque P1 (51–60)', title: 'Capas, SQLKit, Mapper y Herencia BD' },
+      // Sección 2: Práctica C# (51-100)
+      { id: 6, section: 2, short: 'Bloque P1 (51–60)', title: 'Capas, SQLKit, Mapper y Herencia en BD' },
       { id: 7, section: 2, short: 'Bloque P2 (61–70)', title: 'Implementación ADO.NET Conectado' },
       { id: 8, section: 2, short: 'Bloque P3 (71–80)', title: 'Implementación ADO.NET Desconectado SQL' },
       { id: 9, section: 2, short: 'Bloque P4 (81–90)', title: 'Implementación XML y ADO Desconectado XML' },
-      { id: 10, section: 2, short: 'Bloque P5 (91–100)', title: 'Implementación Regex y Controles' }
+      { id: 10, section: 2, short: 'Bloque P5 (91–100)', title: 'Implementación Regex y Controles Personalizados' }
     ];
 
-    const QUESTIONS = [
-      // =========================================================================
-      // SECCIÓN 1: TEORÍA Y CONCEPTOS (1 - 50)
-      // =========================================================================
+    // Base de preguntas (la opción correcta base se mezclará aleatoriamente con Fisher-Yates al iniciar)
+    const RAW_QUESTIONS = [
+      // ==================== SECCIÓN 1: TEORÍA Y CONCEPTOS (1–50) ====================
       // Bloque 1 (1-10)
       {
         id: 1, section: 1, block: 1,
         question: "En UML, tenés una clase `Curso` y una clase `Alumno`. Si se elimina el curso, los alumnos siguen existiendo en el sistema. ¿Qué relación es y cómo se dibuja?",
         options: {
-          a: "Composición (rombo lleno)",
-          b: "Agregación (rombo vacío)",
+          a: "Agregación (rombo vacío)",
+          b: "Composición (rombo lleno)",
           c: "Asociación simple (línea continua sin rombo)",
           d: "Generalización (triángulo vacío)"
         },
-        correct: "b",
+        correct: "a",
         explanation: "La agregación es una relación todo/parte débil (rombo vacío): si se elimina el todo (`Curso`), las partes (`Alumno`) mantienen existencia propia. En la composición (rombo lleno), las partes mueren con el todo (ej. `Factura` y `LineaDeFactura`)."
       },
       {
         id: 2, section: 1, block: 1,
         question: "¿Qué criterio de calidad de clases indica que una clase tiene una única responsabilidad bien delimitada y sus miembros trabajan estrechamente juntos?",
         options: {
-          a: "Bajo acoplamiento",
-          b: "Suficiencia",
-          c: "Alta cohesión",
+          a: "Alta cohesión",
+          b: "Bajo acoplamiento",
+          c: "Suficiencia",
           d: "Primitivismo"
         },
-        correct: "c",
+        correct: "a",
         explanation: "La alta cohesión mide el grado en que las responsabilidades de una clase están estrechamente relacionadas entre sí (hace una sola cosa bien). El bajo acoplamiento mide la mínima dependencia entre clases distintas."
       },
       {
         id: 3, section: 1, block: 1,
         question: "¿Qué contiene la sección **Metadatos** de un módulo administrado .NET, a diferencia del **Manifiesto**?",
         options: {
-          a: "Versión del ensamblado, cultura y clave pública",
-          b: "Descripción de las clases, métodos, propiedades e interfaces del módulo y tipos referenciados",
+          a: "Descripción de las clases, métodos, propiedades e interfaces del módulo y tipos referenciados",
+          b: "Versión del ensamblado, cultura y clave pública",
           c: "El código nativo ya compilado por el JIT",
           d: "La lista de archivos que componen todo el ensamblado"
         },
-        correct: "b",
-        explanation: "Los metadatos existen en cada módulo y describen los tipos (clases, métodos, propiedades, interfaces) que expone y referencia ese módulo (base de Reflection). El manifiesto existe uno por ensamblado y describe el ensamblado como unidad (versión, cultura, clave pública, archivos)."
+        correct: "a",
+        explanation: "Los metadatos existen en cada módulo y describen los tipos (clases, métodos, propiedades, interfaces) que expone y referencia ese módulo (base de `Reflection`). El manifiesto existe uno por ensamblado y describe el ensamblado como unidad (versión, cultura, clave pública, archivos)."
       },
       {
         id: 4, section: 1, block: 1,
         question: "¿Para qué herramienta del .NET Framework sirve ejecutar `sn -k clave.snk`?",
         options: {
-          a: "Desensamblar un archivo `.dll` para ver su código MSIL",
-          b: "Registrar un ensamblado en el Global Assembly Cache (GAC)",
-          c: "Generar un par de claves pública/privada para darle nombre seguro a un ensamblado",
+          a: "Generar un par de claves pública/privada para darle nombre seguro a un ensamblado",
+          b: "Desensamblar un archivo `.dll` para ver su código MSIL",
+          c: "Registrar un ensamblado en el Global Assembly Cache (GAC)",
           d: "Auditar fallos de carga de ensamblados en tiempo de ejecución"
         },
-        correct: "c",
+        correct: "a",
         explanation: "La herramienta SN (Strong Name) genera con `sn -k` un par de claves pública/privada para firmar ensamblados y darles nombre seguro, requisito previo para instalarlos en el GAC con `gacutil`."
       },
       {
         id: 5, section: 1, block: 1,
         question: "En una arquitectura de **5 capas** (Vista, BLL, Mapper, DAL, DAO) con una clase `BE` transversal, ¿qué capas **no** deberían referenciar nunca a `System.Data.SqlClient` / `Microsoft.Data.SqlClient`?",
         options: {
-          a: "DAO y DAL",
-          b: "Vista (UI), BLL y BE",
+          a: "Vista (UI), BLL y BE",
+          b: "DAO y DAL",
           c: "Solo la Vista (UI)",
           d: "Ninguna, todas pueden referenciarlo"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Vista (UI), BLL y BE son totalmente independientes del motor de persistencia. El acceso específico a SQL Server queda encapsulado en DAO/DAL (y las estructuras ADO crudas se traducen en el Mapper)."
       },
       {
         id: 6, section: 1, block: 1,
         question: "En la clase base abstracta `SQLKit` (rol DAO) vista en el material, el `SqlCommand` se reutiliza entre distintas consultas. ¿Qué riesgo ocurre si ejecutás un `INSERT` después de un `SELECT` con filtro sin llamar a `Comando.Parameters.Clear()`?",
         options: {
-          a: "Se cierra la conexión automáticamente",
-          b: "Se acumulan los parámetros anteriores y falla la ejecución por exceso de parámetros",
+          a: "Se acumulan los parámetros anteriores y falla la ejecución por exceso de parámetros",
+          b: "Se cierra la conexión automáticamente",
           c: "El `SqlCommand` cambia solo a `CommandType.StoredProcedure`",
           d: "No pasa nada porque `AddWithValue` sobrescribe todos los parámetros previos"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Como el objeto `SqlCommand` es miembro protegido reutilizable de `SQLKit`, su colección `Parameters` conserva los parámetros cargados en operaciones anteriores si no se limpia explícitamente con `Comando.Parameters.Clear()`."
       },
       {
         id: 7, section: 1, block: 1,
         question: "En el patrón **MVC**, ¿cuál de estas afirmaciones es correcta según el material de cátedra?",
         options: {
-          a: "La Vista modifica directamente la base de datos y luego avisa al Controlador",
-          b: "El Modelo conoce directamente a todas las Vistas para llamar a sus controles",
-          c: "El Modelo encapsula datos, reglas de negocio y persistencia, y no conoce directamente a la Vista",
+          a: "El Modelo encapsula datos, reglas de negocio y persistencia, y no conoce directamente a la Vista",
+          b: "La Vista modifica directamente la base de datos y luego avisa al Controlador",
+          c: "El Modelo conoce directamente a todas las Vistas para llamar a sus controles",
           d: "El Controlador contiene las sentencias SQL de la aplicación"
         },
-        correct: "c",
+        correct: "a",
         explanation: "En MVC, el Modelo contiene los datos, la lógica de negocio y la persistencia, sin acoplarse directamente a la Vista. El Controlador recibe los eventos de entrada y media entre Modelo y Vista."
       },
       {
         id: 8, section: 1, block: 1,
-        question: "Tenés una jerarquía `Producto` (o `Vehiculo`) como clase base con subclases que poseen propiedades propias distintas. Para respetar la normalización y evitar nulos innecesarios en SQL Server, ¿cómo diseñás las tablas?",
+        question: "Tenés una jerarquía `Vehiculo` (base) con `Auto` y `Camion`. `Camion` tiene `TaraMaxima` y `CantidadEjes` (propiedades propias que `Auto` no tiene). Para respetar la normalización y evitar nulos innecesarios en SQL Server, ¿cómo diseñás las tablas?",
         options: {
-          a: "Una sola tabla con todas las columnas permitiendo `NULL`",
-          b: "Una tabla base con los atributos comunes y una tabla por cada subclase vinculadas por PK/FK (`1` a `0..1`)",
-          c: "Tablas independientes sin relación entre sí, repitiendo los campos comunes",
-          d: "Un XML embebido en una columna `varchar`"
+          a: "Una tabla `Vehiculo` con atributos comunes y tablas `Auto` y `Camion` vinculadas por PK/FK (`1` a `0..1`)",
+          b: "Una sola tabla `Vehiculo` con `TaraMaxima` y `CantidadEjes` permitiendo `NULL`",
+          c: "Dos tablas independientes sin relación entre sí, repitiendo patente y marca en ambas",
+          d: "Una tabla `Vehiculo` y un XML embebido en una columna `varchar`"
         },
-        correct: "b",
-        explanation: "Como explicó el profesor en la última clase: si las subclases poseen atributos propios, se crea una tabla base con los datos comunes y una tabla por cada subclase con relación `1` a `0..1`, evitando campos vacíos/nulos y respetando la normalización."
+        correct: "a",
+        explanation: "Tal como explicó el profesor en la última clase: si las subclases poseen atributos propios, se crea una tabla base con los datos comunes y una tabla por cada subclase con relación `1` a `0..1`, evitando campos vacíos/nulos y respetando la normalización."
       },
       {
         id: 9, section: 1, block: 1,
         question: "¿Por qué `SQLKit` (la clase base DAO) se declara como `abstract` y con constructor `protected`?",
         options: {
-          a: "Para que pueda instanciarse directamente desde el formulario principal",
-          b: "Para impedir que se cree una instancia genérica sin entidad y obligar a que cada DAL concreta la herede",
+          a: "Para impedir que se cree una instancia genérica sin entidad y obligar a que cada DAL concreta la herede",
+          b: "Para que pueda instanciarse directamente desde el formulario principal",
           c: "Porque C# exige que toda clase con `SqlConnection` sea abstracta",
           d: "Para que el Garbage Collector no la libere nunca"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Declarar `SQLKit` como `abstract` impide instanciarla directamente (`new SQLKit()`), mientras que el constructor `protected` asegura que toda DAL concreta que herede de ella inicialice su `SqlConnection` y `SqlCommand`."
       },
       {
         id: 10, section: 1, block: 1,
-        question: "¿Qué ocurre en Visual Studio si intentás que `DAL` agregue una referencia de proyecto hacia `BLL` cuando `BLL` ya referencia a `DAL`?",
+        question: "¿Qué ocurre en C# si intentás que `DAL` agregue una referencia de proyecto hacia `BLL` cuando `BLL` ya referencia a `DAL`?",
         options: {
-          a: "Compila normalmente pero falla en tiempo de ejecución",
-          b: "Visual Studio bloquea la operación por **referencia circular**",
+          a: "Visual Studio bloquea la operación por **referencia circular**",
+          b: "Compila normalmente pero falla en tiempo de ejecución",
           c: "Se fusionan ambos ensamblados en un único `.exe`",
           d: "Solo funciona si se usa `Reflection`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "En arquitectura en capas las dependencias son estrictamente jerárquicas (`UI -> BLL -> DAL`). Visual Studio prohíbe las referencias circulares entre proyectos de una misma solución."
       },
 
@@ -399,24 +393,24 @@
         id: 11, section: 1, block: 2,
         question: "Necesitás obtener el **ID autogenerado** (`SELECT SCOPE_IDENTITY()`) inmediatamente después de insertar un registro en modo conectado. ¿Qué método de `SqlCommand` debés invocar?",
         options: {
-          a: "`ExecuteReader()`",
-          b: "`ExecuteNonQuery()`",
-          c: "`ExecuteScalar()`",
+          a: "`ExecuteScalar()`",
+          b: "`ExecuteReader()`",
+          c: "`ExecuteNonQuery()`",
           d: "`Fill()`"
         },
-        correct: "c",
+        correct: "a",
         explanation: "`ExecuteScalar()` ejecuta la consulta y devuelve un `object` con el valor de la primera columna de la primera fila (ideal para `COUNT(*)`, `SUM(...)` o `SCOPE_IDENTITY()`)."
       },
       {
         id: 12, section: 1, block: 2,
         question: "Ejecutás `object res = cmd.ExecuteScalar();` sobre una consulta `SELECT SUM(Importe) FROM Facturas WHERE Anio = 2030` donde no hay filas que cumplan el filtro. ¿Qué cuidado hay que tener antes de convertir `res` a `decimal` en C#?",
         options: {
-          a: "`ExecuteScalar()` devuelve `-1`",
-          b: "`ExecuteScalar()` devuelve `DBNull.Value` (o `null`), por lo que un cast directo `(decimal)res` lanza excepción",
+          a: "`ExecuteScalar()` devuelve `DBNull.Value` (o `null`), por lo que un cast directo `(decimal)res` lanza excepción",
+          b: "`ExecuteScalar()` devuelve `-1`",
           c: "`ExecuteScalar()` lanza `SqlException` si no hay filas",
           d: "Devuelve `0m` automáticamente"
         },
-        correct: "b",
+        correct: "a",
         explanation: "En SQL, `SUM()` sobre cero filas devuelve `NULL`, que ADO.NET mapea como `DBNull.Value` (o `null` si no hay filas devueltas). Hacer `(decimal)res` sin validar `res != null && res != DBNull.Value` arroja `InvalidCastException`."
       },
       {
@@ -435,24 +429,24 @@
         id: 14, section: 1, block: 2,
         question: "Estás leyendo columnas de un `SqlDataReader dr` y la columna 3 (`Observaciones`) puede venir `NULL` desde SQL Server. ¿Cómo evitás una excepción antes de leerla con `dr.GetString(3)`?",
         options: {
-          a: "`if (dr[3] != \"\")`",
-          b: "`if (!dr.IsDBNull(3))`",
+          a: "`if (!dr.IsDBNull(3))`",
+          b: "`if (dr[3] != \"\")`",
           c: "`if (dr.GetString(3) != null)`",
           d: "`if (dr.HasRows)`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Llamar a `dr.GetString(3)` sobre un valor `NULL` de SQL Server lanza `SqlNullValueException`. Siempre debe comprobarse antes con `!dr.IsDBNull(3)`."
       },
       {
         id: 15, section: 1, block: 2,
         question: "¿Por qué `cmd.Parameters.Add(\"@DNI\", SqlDbType.VarChar, 8).Value = dni;` suele preferirse frente a `AddWithValue` en sistemas con alto volumen de consultas?",
         options: {
-          a: "Porque `AddWithValue` no protege contra inyección SQL",
-          b: "Porque `AddWithValue` infiere el tipo desde .NET (ej. `nvarchar`) y puede forzar conversiones implícitas que degradan el uso de índices en SQL Server",
+          a: "Porque `AddWithValue` infiere el tipo desde .NET (ej. `nvarchar`) y puede forzar conversiones implícitas que degradan el uso de índices en SQL Server",
+          b: "Porque `AddWithValue` no protege contra inyección SQL",
           c: "Porque `AddWithValue` solo funciona con procedimientos almacenados",
           d: "Porque `Add` cierra automáticamente la conexión"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`AddWithValue` infiere el tipo SQL desde el tipo .NET (`string` se envía como `nvarchar`), lo cual puede provocar conversiones implícitas contra columnas `varchar` y degradar el rendimiento de los índices."
       },
       {
@@ -471,48 +465,48 @@
         id: 17, section: 1, block: 2,
         question: "¿Qué hace exactamente `SqlCommandBuilder.DeriveParameters(cmd)` y qué requisito exige?",
         options: {
-          a: "Genera el `INSERT`, `UPDATE` y `DELETE` de un `SqlDataAdapter` sin conexión",
-          b: "Consulta al servidor la firma del Stored Procedure y rellena `cmd.Parameters` automáticamente; requiere la conexión abierta",
+          a: "Consulta al servidor la firma del Stored Procedure y rellena `cmd.Parameters` automáticamente; requiere la conexión abierta",
+          b: "Genera el `INSERT`, `UPDATE` y `DELETE` de un `SqlDataAdapter` sin conexión",
           c: "Valida que los parámetros no tengan caracteres peligrosos",
           d: "Crea el procedimiento almacenado en SQL Server si no existe"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`SqlCommandBuilder.DeriveParameters(cmd)` interroga al motor sobre los parámetros del procedimiento almacenado y los agrega a `cmd.Parameters`. Exige tener la conexión abierta."
       },
       {
         id: 18, section: 1, block: 2,
         question: "En un bloque `try / catch / finally` en modo conectado, ¿dónde debe ubicarse `conexion.Close()` y por qué?",
         options: {
-          a: "Al final del `try`, porque si hay error la conexión se cierra sola",
-          b: "Dentro del `catch`, para cerrarla solo cuando falla",
-          c: "Dentro del `finally`, para garantizar que la conexión vuelva al pool incluso si ocurre una excepción",
+          a: "Dentro del `finally`, para garantizar que la conexión vuelva al pool incluso si ocurre una excepción",
+          b: "Al final del `try`, porque si hay error la conexión se cierra sola",
+          c: "Dentro del `catch`, para cerrarla solo cuando falla",
           d: "En el constructor de la clase `BLL`"
         },
-        correct: "c",
+        correct: "a",
         explanation: "El bloque `finally` (o un bloque `using`) se ejecuta siempre, haya o no excepción, garantizando que la conexión se cierre y regrese al connection pool."
       },
       {
         id: 19, section: 1, block: 2,
         question: "Aunque el profesor aclaró que transacciones va más a teoría que a código, si te piden el orden correcto en una pregunta teórica sobre `SqlTransaction`, ¿cuál es la secuencia válida?",
         options: {
-          a: "`BeginTransaction()` → `con.Open()` → ejecutar comandos → `Commit()`",
-          b: "`con.Open()` → `tx = con.BeginTransaction()` → asociar `cmd.Transaction = tx` → ejecutar comandos → `tx.Commit()` (o `tx.Rollback()` en `catch`)",
+          a: "`con.Open()` → `tx = con.BeginTransaction()` → asociar `cmd.Transaction = tx` → ejecutar comandos → `tx.Commit()` (o `tx.Rollback()` en `catch`)",
+          b: "`BeginTransaction()` → `con.Open()` → ejecutar comandos → `Commit()`",
           c: "Crear `SqlCommand` → `tx.Commit()` → `con.Open()`",
           d: "`SqlDataAdapter.BeginTransaction()` → `Fill()` → `Update()`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Primero debe abrirse la conexión (`con.Open()`), luego iniciar la transacción (`con.BeginTransaction()`), asociar cada `SqlCommand` mediante `cmd.Transaction = tx`, ejecutarlos y confirmar con `Commit()` (o revertir con `Rollback()` ante error)."
       },
       {
         id: 20, section: 1, block: 2,
         question: "¿Qué fenómeno de concurrencia ocurre cuando una transacción vuelve a leer una misma fila y encuentra valores modificados por otra transacción confirmada en el medio, y qué nivel lo evita sin bloquear rangos completos de inserción?",
         options: {
-          a: "Lectura sucia — `ReadCommitted`",
-          b: "Lectura no repetible — `RepeatableRead`",
+          a: "Lectura no repetible — `RepeatableRead`",
+          b: "Lectura sucia — `ReadCommitted`",
           c: "Fila fantasma — `ReadUncommitted`",
           d: "Bloqueo mutuo — `Chaos`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "La lectura no repetible ocurre al releer una fila y hallarla modificada. `RepeatableRead` bloquea los datos leídos hasta el fin de la transacción para evitarlo (mientras que `Serializable` además evita filas fantasma bloqueando rangos)."
       },
 
@@ -521,24 +515,24 @@
         id: 21, section: 1, block: 3,
         question: "Tenés una `SqlConnection con` **cerrada**. Ejecutás `da.Fill(ds, \"Clientes\");` y luego `da.Update(ds, \"Clientes\");`. ¿Qué ocurre con `con`?",
         options: {
-          a: "Falla en `Fill` porque no llamaste a `con.Open()`",
-          b: "`Fill` la abre, trae los datos y la cierra; luego `Update` la vuelve a abrir, envía los cambios y la cierra",
+          a: "`Fill` la abre, trae los datos y la cierra; luego `Update` la vuelve a abrir, envía los cambios y la cierra",
+          b: "Falla en `Fill` porque no llamaste a `con.Open()`",
           c: "`Fill` la deja abierta hasta que llamás a `Update`",
           d: "`SqlDataAdapter` no usa `SqlConnection`, usa `SqlDataReader`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "El `SqlDataAdapter` gestiona la conexión automáticamente: si está cerrada al invocar `Fill` o `Update`, la abre, ejecuta la operación y la vuelve a cerrar de inmediato (si ya estaba abierta, la deja abierta)."
       },
       {
         id: 22, section: 1, block: 3,
         question: "Configuraste un `SqlDataAdapter da = new SqlDataAdapter(\"SELECT * FROM Clientes\", con);`, hiciste `da.Fill(dt);`, modificaste una fila en `dt` y llamás a `da.Update(dt);` **sin haber usado `SqlCommandBuilder` ni asignado `UpdateCommand`**. ¿Qué sucede?",
         options: {
-          a: "El `SqlDataAdapter` deduce el `UPDATE` automáticamente",
-          b: "Se lanza una `InvalidOperationException` porque `UpdateCommand` es `null`",
+          a: "Se lanza una `InvalidOperationException` porque `UpdateCommand` es `null`",
+          b: "El `SqlDataAdapter` deduce el `UPDATE` automáticamente",
           c: "Se actualiza solo en memoria pero no da error",
           d: "Se borra la tabla y se vuelve a insertar entera"
         },
-        correct: "b",
+        correct: "a",
         explanation: "El `SqlDataAdapter` requiere tener configurados `InsertCommand`, `UpdateCommand` y `DeleteCommand` (manualmente o vía `SqlCommandBuilder`). Si encuentra una fila modificada y `UpdateCommand` es `null`, lanza `InvalidOperationException`."
       },
       {
@@ -557,24 +551,24 @@
         id: 24, section: 1, block: 3,
         question: "Trajiste una tabla con `da.Fill(dt);`. Luego ejecutás `DataRow fila = dt.Rows.Find(105);` y te lanza `MissingPrimaryKeyException`. ¿Cómo lo resolvés?",
         options: {
-          a: "Llamando a `dt.AcceptChanges()` antes de `Find`",
-          b: "Definiendo `dt.PrimaryKey = new DataColumn[] { dt.Columns[\"Id\"] };` (o usando `da.MissingSchemaAction = MissingSchemaAction.AddWithKey` antes del `Fill`)",
+          a: "Definiendo `dt.PrimaryKey = new DataColumn[] { dt.Columns[\"Id\"] };` (o usando `da.MissingSchemaAction = MissingSchemaAction.AddWithKey` antes del `Fill`)",
+          b: "Llamando a `dt.AcceptChanges()` antes de `Find`",
           c: "Usando `DataView` en lugar de `DataTable`",
           d: "Cambiando `Find` por `ExecuteScalar`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`Fill` por defecto no trae la restricción de clave primaria. `Rows.Find` exige que `dt.PrimaryKey` esté asignada (un array `DataColumn[]`) o haber configurado `MissingSchemaAction.AddWithKey` antes de llenar."
       },
       {
         id: 25, section: 1, block: 3,
         question: "En memoria tenés un `DataTable` cargado desde SQL. Necesitás eliminar la fila `r` de modo que al llamar a `da.Update(dt)` se ejecute un `DELETE` en la base de datos. ¿Qué instrucción usás y en qué estado queda `r` antes del `Update`?",
         options: {
-          a: "`dt.Rows.Remove(r);` → estado `Detached`",
-          b: "`r.Delete();` → estado `Deleted`",
+          a: "`r.Delete();` → estado `Deleted`",
+          b: "`dt.Rows.Remove(r);` → estado `Detached`",
           c: "`r.SetNull();` → estado `Modified`",
           d: "`dt.Clear();` → estado `Unchanged`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`r.Delete()` realiza un borrado lógico: deja la fila en la colección con `RowState = DataRowState.Deleted` para que `Update()` ejecute `DeleteCommand`. `Rows.Remove(r)` la quita físicamente de memoria sin generar `DELETE` en SQL."
       },
       {
@@ -593,48 +587,48 @@
         id: 27, section: 1, block: 3,
         question: "¿Cuál es la diferencia entre `DataRowState` y `DataViewRowState`?",
         options: {
-          a: "Son exactamente el mismo `enum` con distinto nombre",
-          b: "`DataRowState` indica el estado individual de una `DataRow` (`Added`, `Modified`, `Deleted`, etc.); `DataViewRowState` es un `enum` de flags combinables para filtrar un `DataView` (`RowStateFilter`)",
+          a: "`DataRowState` indica el estado individual de una `DataRow` (`Added`, `Modified`, `Deleted`, etc.); `DataViewRowState` es un `enum` de flags combinables para filtrar un `DataView` (`RowStateFilter`)",
+          b: "Son exactamente el mismo `enum` con distinto nombre",
           c: "`DataRowState` solo existe en XML y `DataViewRowState` solo en SQL Server",
           d: "`DataViewRowState` modifica el estado de las filas en la base de datos"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`DataRowState` pertenece a `row.RowState` (estado único de una fila). `DataViewRowState` es un enum de banderas combinables con `|` que se asigna a `dv.RowStateFilter` para filtrar qué filas muestra una vista."
       },
       {
         id: 28, section: 1, block: 3,
         question: "Tenés tres grillas auxiliares en un ABM desconectado para auditar cambios pendientes antes de guardar: altas, bajas y modificaciones. Ya guardaste con `da.Update(dt);` sin errores. ¿Por qué las tres grillas aparecen vacías inmediatamente después?",
         options: {
-          a: "Porque `Update()` borra todas las filas del `DataTable`",
-          b: "Porque `Update()` ejecuta implícitamente `AcceptChanges()` sobre las filas procesadas y pasan a `Unchanged`",
+          a: "Porque `Update()` ejecuta implícitamente `AcceptChanges()` sobre las filas procesadas y pasan a `Unchanged`",
+          b: "Porque `Update()` borra todas las filas del `DataTable`",
           c: "Porque `DataView` se desconecta solo después de guardar",
           d: "Porque `Fill()` vuelve a ejecutarse solo"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Al sincronizar con éxito contra la base, `Update()` invoca implícitamente `AcceptChanges()` en cada fila procesada, pasando todas a `Unchanged` (y desapareciendo definitivamente las `Deleted`)."
       },
       {
         id: 29, section: 1, block: 3,
         question: "¿Qué devuelve `DataTable.GetChanges()` y para qué suele utilizarse en arquitectura por capas?",
         options: {
-          a: "Devuelve un `bool` indicando si hubo errores de sintaxis SQL",
-          b: "Devuelve un nuevo `DataTable` (subconjunto) que contiene únicamente las filas modificadas, agregadas o eliminadas para enviar solo los cambios a la capa de datos",
+          a: "Devuelve un nuevo `DataTable` (subconjunto) que contiene únicamente las filas modificadas, agregadas o eliminadas para enviar solo los cambios a la capa de datos",
+          b: "Devuelve un `bool` indicando si hubo errores de sintaxis SQL",
           c: "Descarta todos los cambios y restaura los valores originales (`RejectChanges`)",
           d: "Convierte el `DataTable` a una cadena JSON"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`GetChanges()` extrae un `DataTable` reducido únicamente con las filas que cambiaron (`Added`, `Modified`, `Deleted`), evitando enviar toda la tabla completa entre capas."
       },
       {
         id: 30, section: 1, block: 3,
         question: "¿Cuál es el principal riesgo funcional del **Modelo 2 (Desconectado)** respecto del **Modelo 1 (Conectado)** cuando varios usuarios trabajan sobre los mismos registros?",
         options: {
-          a: "Que consume demasiadas conexiones abiertas simultáneas",
-          b: "Conflictos de sincronización/concurrencia (dos usuarios editan la misma fila desconectados y al actualizar uno pisa al otro o falla por concurrencia optimista)",
+          a: "Conflictos de sincronización/concurrencia (dos usuarios editan la misma fila desconectados y al actualizar uno pisa al otro o falla por concurrencia optimista)",
+          b: "Que consume demasiadas conexiones abiertas simultáneas",
           c: "Que no permite usar claves primarias compuestas",
           d: "Que no soporta `DataGridView`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Al trabajar sobre copias locales en memoria sin bloqueo en el servidor, dos usuarios pueden modificar el mismo registro simultáneamente y generar conflictos de sincronización al ejecutar `Update()`."
       },
 
@@ -643,60 +637,60 @@
         id: 31, section: 1, block: 4,
         question: "¿Cuál es la diferencia exacta entre un documento XML **bien formado** y un documento XML **válido**?",
         options: {
-          a: "Son sinónimos",
-          b: "Bien formado cumple las reglas sintácticas del W3C (un único nodo raíz, etiquetas cerradas y bien anidadas, atributos entre comillas); válido, además de estar bien formado, cumple con la estructura y reglas de un **DTD** o esquema **XSD**",
+          a: "Bien formado cumple las reglas sintácticas del W3C (un único nodo raíz, etiquetas cerradas y bien anidadas, atributos entre comillas); válido, además de estar bien formado, cumple con la estructura y reglas de un **DTD** o esquema **XSD**",
+          b: "Son sinónimos",
           c: "Bien formado tiene extensión `.xml` y válido tiene extensión `.xsd`",
           d: "Válido significa que no tiene atributos, solo nodos hijos"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Todo XML válido debe estar primero bien formado (sintaxis W3C: prólogo, nodo raíz único, cierres exactos, sensibilidad a mayúsculas). Es válido cuando además respeta las restricciones estructurales y de tipos de un DTD o XSD."
       },
       {
         id: 32, section: 1, block: 4,
         question: "En un esquema **XSD**, querés definir un elemento complejo `Cliente` cuyos hijos (`Nombre`, `Apellido`, `Email`) deban aparecer **en ese orden exacto**. ¿Qué indicador de grupo usás?",
         options: {
-          a: "`<xs:all>`",
-          b: "`<xs:choice>`",
-          c: "`<xs:sequence>`",
+          a: "`<xs:sequence>`",
+          b: "`<xs:all>`",
+          c: "`<xs:choice>`",
           d: "`<xs:any>`"
         },
-        correct: "c",
+        correct: "a",
         explanation: "En XSD, `<xs:sequence>` exige todos los elementos hijos respetando el orden declarado; `<xs:all>` permite cualquier orden; `<xs:choice>` exige elegir uno solo de los elementos."
       },
       {
         id: 33, section: 1, block: 4,
         question: "En una arquitectura por capas que persiste en XML, según lo explicado por el profesor en la última clase:",
         options: {
-          a: "La UI lee el XML directamente y se lo pasa al DAO",
-          b: "La DAO/DAL se encarga exclusivamente de leer y escribir el `DataSet` (`ReadXml` / `WriteXml`), mientras que el armado de estructura (`DataTable`, `DataColumn`, `DataRelation`) se resuelve en el Mapper (o al inicializar cuando `!File.Exists(...)`)",
+          a: "La DAO/DAL se encarga exclusivamente de leer y escribir el `DataSet` (`ReadXml` / `WriteXml`), mientras que el armado de estructura (`DataTable`, `DataColumn`, `DataRelation`) se resuelve en el Mapper (o al inicializar cuando `!File.Exists(...)`)",
+          b: "La UI lee el XML directamente y se lo pasa al DAO",
           c: "El Mapper ejecuta `SqlCommand` contra el archivo XML",
           d: "No existe capa Mapper cuando se trabaja con XML"
         },
-        correct: "b",
+        correct: "a",
         explanation: "El profesor remarcó en clase que con XML la DAO se simplifica a dos operaciones (`ReadXml` y `WriteXml` sobre un `DataSet`), mientras que el Mapper define la estructura de tablas/relaciones y traduce entre el `DataSet` y los objetos de negocio."
       },
       {
         id: 34, section: 1, block: 4,
         question: "Guardaste tu `DataSet` usando `ds.WriteXml(\"datos.xml\", XmlWriteMode.WriteSchema);`. En la próxima ejecución, el archivo existe y hacés `ds.ReadXml(\"datos.xml\");` sobre un `DataSet` recién instanciado. ¿Qué sucede?",
         options: {
-          a: "Solo carga los datos como `string` y tenés que volver a crear columnas, `PrimaryKey` y `DataRelation` a mano",
-          b: "Gracias al esquema XSD embebido, reconstruye automáticamente las tablas, tipos de datos, `PrimaryKey` y `DataRelation`",
+          a: "Gracias al esquema XSD embebido, reconstruye automáticamente las tablas, tipos de datos, `PrimaryKey` y `DataRelation`",
+          b: "Solo carga los datos como `string` y tenés que volver a crear columnas, `PrimaryKey` y `DataRelation` a mano",
           c: "Lanza excepción si no pasás `XmlReadMode.IgnoreSchema`",
           d: "Sobrescribe el archivo con un `DataSet` vacío"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`XmlWriteMode.WriteSchema` incrusta el esquema XSD dentro del archivo XML. Al leerlo luego con `ReadXml` (modo `Auto`), .NET reconstruye las tablas, tipos de columnas, claves primarias y relaciones sin redefinirlas."
       },
       {
         id: 35, section: 1, block: 4,
         question: "Creaste una relación maestro-detalle:<pre class='code-block'>DataRelation rel = new DataRelation(\"Fac_Det\", ds.Tables[\"Factura\"].Columns[\"Nro\"], ds.Tables[\"Detalle\"].Columns[\"NroFactura\"]);\nds.Relations.Add(rel);</pre>Intentás agregar una fila en `Detalle` con `NroFactura = 999`, cuando la factura `999` **no existe** en la tabla `Factura`. ¿Qué ocurre por defecto?",
         options: {
-          a: "Se agrega sin problemas porque el `DataSet` no valida claves foráneas",
-          b: "Se lanza una `InvalidConstraintException` porque `DataRelation` crea por defecto una `ForeignKeyConstraint` y `ds.EnforceConstraints` es `true`",
+          a: "Se lanza una `InvalidConstraintException` porque `DataRelation` crea por defecto una `ForeignKeyConstraint` y `ds.EnforceConstraints` es `true`",
+          b: "Se agrega sin problemas porque el `DataSet` no valida claves foráneas",
           c: "Crea automáticamente la factura `999` en la tabla padre",
           d: "Borra todas las filas de `Detalle`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Agregar una `DataRelation` crea por defecto una `ForeignKeyConstraint` en la tabla hija y reglas en cascada. Mientras `ds.EnforceConstraints` sea `true`, intentar insertar un hijo huérfano lanza `InvalidConstraintException`."
       },
       {
@@ -715,24 +709,24 @@
         id: 37, section: 1, block: 4,
         question: "¿Qué riesgo tiene hacer `filaPadre.GetChildRows(rel).CopyToDataTable()` directamente sin validar antes si la factura tiene detalles cargados?",
         options: {
-          a: "Devuelve `null` y limpia la grilla",
-          b: "Si el arreglo devuelto por `GetChildRows(rel)` está vacío (`Length == 0`), `CopyToDataTable()` lanza una `InvalidOperationException`",
+          a: "Si el arreglo devuelto por `GetChildRows(rel)` está vacío (`Length == 0`), `CopyToDataTable()` lanza una `InvalidOperationException`",
+          b: "Devuelve `null` y limpia la grilla",
           c: "Duplica las filas en el XML",
           d: "Elimina la `DataRelation` del `DataSet`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "El método de extensión `CopyToDataTable()` requiere al menos una fila en el arreglo `DataRow[]`. Si la fila padre no tiene hijos (`Length == 0`), lanza `InvalidOperationException`."
       },
       {
         id: 38, section: 1, block: 4,
         question: "En el **Modelo 3 (XML)**, a diferencia del **Modelo 2 (SQL Desconectado)**, ¿cómo se realiza la baja de un registro y cuándo se persiste?",
         options: {
-          a: "Se llama a `row.Delete()` y se espera a llamar a `adapter.Update()` al cerrar el programa",
-          b: "Se elimina físicamente de la colección con `dt.Rows.Remove(row)` (o `Delete()` + `AcceptChanges()`) y se reescribe el archivo de inmediato llamando a `WriteXml`",
+          a: "Se elimina físicamente de la colección con `dt.Rows.Remove(row)` (o `Delete()` + `AcceptChanges()`) y se reescribe el archivo de inmediato llamando a `WriteXml`",
+          b: "Se llama a `row.Delete()` y se espera a llamar a `adapter.Update()` al cerrar el programa",
           c: "Se ejecuta `DELETE FROM Tabla` con `OleDbCommand`",
           d: "No se pueden eliminar registros en XML, solo agregar"
         },
-        correct: "b",
+        correct: "a",
         explanation: "En el modelo XML no existe `DataAdapter` ni sincronización diferida por estados: se remueve la fila directamente con `dt.Rows.Remove(row)` y se persiste todo el `DataSet` de inmediato con `WriteXml`."
       },
       {
@@ -751,13 +745,13 @@
         id: 40, section: 1, block: 4,
         question: "¿Por qué conviene verificar `if (!File.Exists(ruta))` al cargar/inicializar el esquema en memoria antes de abrir el formulario, en lugar de crear el esquema recién dentro del método `Guardar()`?",
         options: {
-          a: "Porque `WriteXml` no acepta un `DataSet` con tablas",
-          b: "Porque si el usuario abre la pantalla por primera vez y quiere agregar un registro en `dt.NewRow()`, las tablas y columnas ya deben existir en memoria antes de intentar guardar",
+          a: "Porque si el usuario abre la pantalla por primera vez y quiere agregar un registro en `dt.NewRow()`, las tablas y columnas ya deben existir en memoria antes de intentar guardar",
+          b: "Porque `WriteXml` no acepta un `DataSet` con tablas",
           c: "Porque `File.Exists` crea el archivo automáticamente",
           d: "Porque en C# `if` solo puede usarse en el constructor"
         },
-        correct: "b",
-        explanation: "Si el archivo XML aún no existe en la primera ejecución y no armás las `DataTable` y `DataColumn` al cargar, cualquier intento previo de hacer `dt.NewRow()` o enlazar grillas antes de guardar fallará porque el `DataSet` estaría vacío."
+        correct: "a",
+        explanation: "¡Detalle clave! Si el archivo XML aún no existe en la primera ejecución y no armás las `DataTable` y `DataColumn` al cargar, cualquier intento previo de hacer `dt.NewRow()` o enlazar grillas antes de guardar fallará porque el `DataSet` estaría vacío."
       },
 
       // Bloque 5 (41-50)
@@ -765,84 +759,84 @@
         id: 41, section: 1, block: 5,
         question: "Querés contar cuántos códigos de una lista o encontrar todas las apariciones que cumplen el patrón `^[A-Z]{2}-\\d{4}$` dentro de un texto largo. ¿Qué método de `Regex` devuelve la colección de todas las coincidencias?",
         options: {
-          a: "`Regex.Match(texto, patron)`",
-          b: "`Regex.Matches(texto, patron)`",
+          a: "`Regex.Matches(texto, patron)`",
+          b: "`Regex.Match(texto, patron)`",
           c: "`Regex.IsMatch(texto, patron)`",
           d: "`Regex.Split(texto, patron)`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`Regex.Matches` devuelve una `MatchCollection` con todas las ocurrencias encontradas (y su propiedad `.Count` indica cuántas hubo). `Match` devuelve solo la primera, e `IsMatch` devuelve `bool`."
       },
       {
         id: 42, section: 1, block: 5,
         question: "Tenés una expresión regular con grupos de captura:<pre class='code-block'>Regex rx = new Regex(@\"^([A-Z]{2})-(\\d{4})$\");\nMatch m = rx.Match(\"AR-2026\");</pre>¿Qué devuelve `m.Groups[0].Value`, `m.Groups[1].Value` y `m.Groups[2].Value`?",
         options: {
-          a: "`Groups[0]` = `\"AR\"`, `Groups[1]` = `\"2026\"`, `Groups[2]` = `\"\"`",
-          b: "`Groups[0]` = `\"AR-2026\"`, `Groups[1]` = `\"AR\"`, `Groups[2]` = `\"2026\"`",
+          a: "`Groups[0]` = `\"AR-2026\"`, `Groups[1]` = `\"AR\"`, `Groups[2]` = `\"2026\"`",
+          b: "`Groups[0]` = `\"AR\"`, `Groups[1]` = `\"2026\"`, `Groups[2]` = `\"\"`",
           c: "`Groups[0]` = `\"AR-2026\"`, `Groups[1]` = `\"-\"`, `Groups[2]` = `\"2026\"`",
           d: "Lanza `IndexOutOfRangeException` porque los grupos arrancan en 1"
         },
-        correct: "b",
+        correct: "a",
         explanation: "En .NET, `Groups[0]` representa siempre la coincidencia completa (`\"AR-2026\"`). Los grupos capturados por paréntesis se numeran a partir de `Groups[1]` (`\"AR\"`) y `Groups[2]` (`\"2026\"`)."
       },
       {
         id: 43, section: 1, block: 5,
         question: "En un proceso batch (o desde la BLL), necesitás transformar todos los códigos de artículo que empiecen con `\"SP\"` (ej. `\"SP1045\"`, `\"SP9900\"`) para que pasen a empezar con `\"EU\"` (`\"EU1045\"`, `\"EU9900\"`), sin modificar un código como `\"ABSP10\"`. ¿Cuál es la instrucción correcta?",
         options: {
-          a: "`Regex.Replace(codigo, \"SP\", \"EU\")`",
-          b: "`Regex.Replace(codigo, \"^SP\", \"EU\")`",
+          a: "`Regex.Replace(codigo, \"^SP\", \"EU\")`",
+          b: "`Regex.Replace(codigo, \"SP\", \"EU\")`",
           c: "`Regex.Replace(codigo, \"SP$\", \"EU\")`",
           d: "`Regex.Match(codigo, \"^SP\", \"EU\")`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "El metacarácter ancla `^` exige que `\"SP\"` aparezca al inicio absoluto de la cadena. Sin `^`, `Regex.Replace(codigo, \"SP\", \"EU\")` también reemplazaría `\"ABSP10\"` por `\"ABEU10\"`."
       },
       {
         id: 44, section: 1, block: 5,
         question: "Un usuario escribe en un buscador el texto `\"C++ (2026).txt\"` y querés buscarlo literalmente dentro de una descripción usando `Regex.IsMatch`, sin que `+`, `(` o `.` fallen o actúen como metacaracteres. ¿Qué método estático usás sobre la entrada del usuario?",
         options: {
-          a: "`Regex.Compile(txtBuscar.Text)`",
-          b: "`Regex.Escape(txtBuscar.Text)`",
+          a: "`Regex.Escape(txtBuscar.Text)`",
+          b: "`Regex.Compile(txtBuscar.Text)`",
           c: "`Regex.Unescape(txtBuscar.Text)`",
           d: "`Regex.Split(txtBuscar.Text)`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "`Regex.Escape(texto)` antepone automáticamente barras invertidas (`\\`) a todos los metacaracteres (`+`, `(`, `)`, `.`, etc.) para que sean evaluados como caracteres literales."
       },
       {
         id: 45, section: 1, block: 5,
         question: "En una arquitectura en capas, validaste el formato del CUIT en un `UserControl` de la UI, pero también lo validás en la `BLL` antes de llamar al `Mapper`. ¿Por qué la validación en la `BLL` es la verdadera garantía del sistema?",
         options: {
-          a: "Porque `Regex` no funciona dentro de proyectos Windows Forms",
-          b: "Porque la UI puede cambiarse o reemplazarse (otra pantalla, API, importación) y las reglas de negocio deben cumplirse siempre independientemente de la interfaz",
+          a: "Porque la UI puede cambiarse o reemplazarse (otra pantalla, API, importación) y las reglas de negocio deben cumplirse siempre independientemente de la interfaz",
+          b: "Porque `Regex` no funciona dentro de proyectos Windows Forms",
           c: "Porque la BLL tiene acceso directo a los atributos `[Category]`",
           d: "Porque `IsMatch` solo devuelve `bool` en bibliotecas de clases"
         },
-        correct: "b",
+        correct: "a",
         explanation: "La validación en la UI mejora la experiencia de usuario (feedback inmediato), pero la BLL es la responsable de garantizar las reglas de negocio ante cualquier cliente o canal de entrada."
       },
       {
         id: 46, section: 1, block: 5,
         question: "Querés crear un control reutilizable llamado `SelectorRangoFechas` compuesto por dos `Label` y dos `DateTimePicker` que puedas diseñar arrastrando controles en Visual Studio. ¿De qué clase heredás y qué archivos genera el IDE?",
         options: {
-          a: "Hereda de `Control`; genera solo `.cs` sin diseñador",
-          b: "Hereda de `UserControl`; genera la clase `partial` (`.cs`) y su archivo de diseño (`.Designer.cs`)",
+          a: "Hereda de `UserControl`; genera la clase `partial` (`.cs`) y su archivo de diseño (`.Designer.cs`)",
+          b: "Hereda de `Control`; genera solo `.cs` sin diseñador",
           c: "Hereda de `TextBox`; genera un `.xsd`",
           d: "Hereda de `Form`; genera un ensamblado independiente obligatorio"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Los controles compuestos heredan de `UserControl`, disponen de superficie de diseño visual en Visual Studio y generan una clase `partial` dividida en `.cs` y `.Designer.cs`."
       },
       {
         id: 47, section: 1, block: 5,
         question: "Creaste una clase `TextBoxCuit : TextBox` (control ampliado) y querés interceptar la tecla presionada para permitir solo dígitos y el guion `'-'` (además de teclas de control como Backspace). ¿Cuál es la práctica recomendada dentro de tu clase derivada?",
         options: {
-          a: "Suscribirte a `this.KeyPress += ...` en el constructor y no llamar a la base",
-          b: "Hacer `protected override void OnKeyPress(KeyPressEventArgs e)`, llamar a `base.OnKeyPress(e);` y poner `e.Handled = true;` si el carácter no es válido",
+          a: "Hacer `protected override void OnKeyPress(KeyPressEventArgs e)`, llamar a `base.OnKeyPress(e);` y poner `e.Handled = true;` si el carácter no es válido",
+          b: "Suscribirte a `this.KeyPress += ...` en el constructor y no llamar a la base",
           c: "Sobrescribir `OnPaint` y dibujar los números a mano",
           d: "Crear un `Timer` que borre el texto cada 100 ms"
         },
-        correct: "b",
+        correct: "a",
         explanation: "En controles ampliados se sobrescribe el método protegido `OnXxx` (`override OnKeyPress`), se invoca `base.OnKeyPress(e)` para mantener la cadena de eventos hacia suscriptores externos y se marca `e.Handled = true` para bloquear teclas inválidas."
       },
       {
@@ -855,18 +849,18 @@
           d: "`[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]` para que se guarde en `.Designer.cs`"
         },
         correct: "a",
-        explanation: "`[Category]`, `[Description]` y `[DefaultValue]` son metadatos exclusivos para el diseñador (PropertyGrid). `[DefaultValue(50)]` solo indica cuándo omitir la serialización en `.Designer.cs`, pero NO inicializa la propiedad en memoria."
+        explanation: "`[Category]`, `[Description]` y `[DefaultValue]` son metadatos exclusivos para el diseñador (`PropertyGrid`). `[DefaultValue(50)]` solo indica cuándo omitir la serialización en `.Designer.cs`, pero NO inicializa la propiedad en memoria."
       },
       {
         id: 49, section: 1, block: 5,
         question: "En tu `UserControl`, tenés un botón interno privado `btnGuardar`. Querés que el formulario que contiene al control pueda reaccionar cuando el usuario hace clic en ese botón, manteniendo el encapsulamiento. ¿Cómo lo implementás?",
         options: {
-          a: "Cambiás el modificador de `btnGuardar` a `public`",
-          b: "Declarás un evento público en el `UserControl` (ej. `public event EventHandler GuardarClick;`), un método `protected virtual void OnGuardarClick(EventArgs e)` y lo invocás desde el `Click` interno de `btnGuardar`",
+          a: "Declarás un evento público en el `UserControl` (ej. `public event EventHandler GuardarClick;`), un método `protected virtual void OnGuardarClick(EventArgs e)` y lo invocás desde el `Click` interno de `btnGuardar`",
+          b: "Cambiás el modificador de `btnGuardar` a `public`",
           c: "Accedés desde el `UserControl` a `this.ParentForm` y llamás a un método privado del formulario",
           d: "Exponés el `Button` mediante una propiedad `public Button Boton => btnGuardar;`"
         },
-        correct: "b",
+        correct: "a",
         explanation: "Los controles hijos de un `UserControl` deben permanecer privados para preservar el encapsulamiento. Se expone un protocolo público mediante eventos (`public event EventHandler ...`) disparados por un método `protected virtual OnXxx`."
       },
       {
@@ -882,305 +876,303 @@
         explanation: "Nunca se dibuja fuera de `OnPaint`: ante un cambio visual en una propiedad se llama a `Invalidate()` para solicitar el repintado al sistema operativo, y los recursos GDI+ (`Brush`, `Pen`, `Font`) implementan `IDisposable`, por lo que deben liberarse con `using`."
       },
 
-      // =========================================================================
-      // SECCIÓN 2: PRÁCTICA E IMPLEMENTACIÓN EN C# (51 - 100)
-      // =========================================================================
-      // Bloque P1: Capas, SQLKit, Mapper y Herencia BD (51-60)
+      // ==================== SECCIÓN 2: PRÁCTICA E IMPLEMENTACIÓN C# (51–100) ====================
+      // Bloque P1 (51-60): Capas, SQLKit, Mapper y Herencia en BD
       {
         id: 51, section: 2, block: 6,
-        question: "En `DAL_Alumno : SQLKit`, vas a reutilizar `Comando` para insertar un alumno tras haber ejecutado otra consulta parametrizada. ¿Cuál es la implementación correcta?<pre class='code-block'>Conectarse();\n// ¿Qué líneas van aquí?\nComando.ExecuteNonQuery();\nDesconectarse();</pre>",
+        question: "En `SQLKit` (`DAL` / `DAO`), tenés un `SqlCommand` reutilizable (`Comando`) y `SqlConnection` (`Conexion`). Antes de ejecutar un `INSERT` nuevo, ¿qué líneas son las correctas en C#?",
         options: {
-          a: "`Comando.Parameters.Clear(); Comando.CommandText = \"INSERT INTO Alumno VALUES (@pDoc, @pNom)\"; Comando.Parameters.AddWithValue(\"@pDoc\", pAlumno.Documento); Comando.Parameters.AddWithValue(\"@pNom\", pAlumno.Nombre);`",
-          b: "`Comando.CommandText = \"INSERT INTO Alumno VALUES (@pDoc, @pNom)\"; Comando.Parameters.AddWithValue(\"@pDoc\", pAlumno.Documento);` (sin `Clear()`)",
+          a: "`Comando.Parameters.Clear(); Comando.CommandText = \"INSERT INTO ...\"; Comando.Parameters.AddWithValue(\"@p1\", val1);`",
+          b: "`Comando.CommandText = \"INSERT INTO ...\";` (sin limpiar parámetros previos)",
           c: "`Comando.Parameters.Reset(); Comando.ExecuteScalar();`",
-          d: "`Comando = new SqlCommand(); Comando.CommandType = CommandType.TableDirect;`"
+          d: "`SqlConnection.ClearPool(Conexion);`"
         },
         correct: "a",
-        explanation: "Como `Comando` se hereda y reutiliza desde `SQLKit`, siempre debe llamarse a `Comando.Parameters.Clear()` antes de asignar el nuevo `CommandText` y cargar todos los parámetros declarados en la sentencia SQL."
+        explanation: "Como `Comando` es reutilizable dentro de `SQLKit`, siempre debe ejecutarse `Comando.Parameters.Clear()` antes de asignar `CommandText` y cargar los nuevos parámetros con `Parameters.AddWithValue` o `Parameters.Add`."
       },
       {
         id: 52, section: 2, block: 6,
-        question: "En `MAP_Alumno`, recibís un `DataTable dt` con las columnas `(int ID, string Documento, string Nombre, string Apellido, DateTime FechaNac)`. ¿Cómo mapeás cada `DataRow dr` a un objeto `Alumno` usando el método genérico tipado visto en clase?",
+        question: "En el `Mapper` (`MAP_Alumno`), recibís un `DataTable` con columnas `(int ID, string Nombre, string Apellido, string DNI, DateTime FechaNac)`. ¿Cómo convertís una fila `DataRow dr` a `Alumno` usando `Field<T>` como en el material?",
         options: {
           a: "`new Alumno(dr.Field<int>(0), dr.Field<string>(1), dr.Field<string>(2), dr.Field<string>(3), dr.Field<DateTime>(4))`",
-          b: "`new Alumno(dr.GetInt32(0), dr.GetString(1), dr.GetString(2), dr.GetString(3), dr.GetDateTime(4))`",
+          b: "`new Alumno(dr.GetInt(0), dr.GetString(1), dr.GetString(2), dr.GetString(3), dr.GetDate(4))`",
           c: "`dr.ItemArray.Cast<Alumno>().First()`",
-          d: "`(Alumno)dr`"
+          d: "`Convert.ChangeType(dr, typeof(Alumno))`"
         },
         correct: "a",
-        explanation: "`DataRow` no tiene `GetInt32` ni `GetString` (esos son de `SqlDataReader`). En `DataRow` se usa el método de extensión `dr.Field<T>(indice)` para obtener el valor tipado de forma segura."
+        explanation: "El método de extensión genérico `dr.Field<T>(indice)` (de `System.Data.DataSetExtensions`) extrae el valor tipado de la columna del `DataRow` en la capa `Mapper` para hidratar la entidad `Alumno`."
       },
       {
         id: 53, section: 2, block: 6,
-        question: "Tenés `Producto` (base: `IdProducto`, `Descripcion`, `PrecioBase`), `ProductoNacional` (propiedad propia: `ProvinciaOrigen`) y `ProductoInternacional` (propiedades propias: `CodigoArancelario`, `PaisOrigen`). ¿Qué diseño de tablas SQL implementa correctamente la herencia con relación `1` a `0..1`?",
+        question: "Tenés `Producto` (base), `ProductoNacional` (con `CbuFabricante` y `ProvinciaOrigen`) y `ProductoInternacional` (con `CodigoArancelario` y `PaisOrigen`). ¿Qué esquema relacional respeta mejor la normalización sin columnas vacías?",
         options: {
-          a: "Una única tabla `Producto` con `ProvinciaOrigen`, `CodigoArancelario` y `PaisOrigen` aceptando `NULL`",
-          b: "`Producto(IdProducto PK, Descripcion, PrecioBase)`, `ProductoNacional(IdProducto PK/FK -> Producto, ProvinciaOrigen)` y `ProductoInternacional(IdProducto PK/FK -> Producto, CodigoArancelario, PaisOrigen)`",
-          c: "Tres tablas desconectadas sin claves foráneas",
-          d: "Guardar `ProductoNacional` y `ProductoInternacional` dentro de columnas `XML` en `Producto`"
+          a: "Tabla `Producto` (PK `IdProducto` + campos comunes), tabla `ProductoNacional` (PK y FK `IdProducto` → `Producto.IdProducto`) y tabla `ProductoInternacional` (PK y FK `IdProducto` → `Producto.IdProducto`)",
+          b: "Una sola tabla `Producto` con todas las columnas y `NULL` en las que no apliquen",
+          c: "Dos tablas independientes sin PK ni FK repitiendo descripción y precio",
+          d: "Guardar todo como cadena separada por comas dentro de `Producto.Nombre`"
         },
-        correct: "b",
-        explanation: "Cuando las subclases tienen atributos propios, se crea una tabla base `Producto` con los datos comunes y tablas específicas cuya clave primaria es también clave foránea hacia `Producto` (relación `1` a `0..1`), eliminando nulos innecesarios."
+        correct: "a",
+        explanation: "Cuando las subclases agregan atributos específicos, se arma una tabla base (`Producto`) con lo común y una tabla por cada subtipo con relación `1` a `0..1` (PK compartida como FK), evitando columnas vacías y respetando la normalización."
       },
       {
         id: 54, section: 2, block: 6,
-        question: "Ahora suponé que `ProductoNacional` y `ProductoInternacional` **no tienen atributos propios**, solo sobrescriben el método polimórfico `CalcularPrecioFinal()`. Al leer de la única tabla `Producto` (con columna `TipoProducto`), ¿cómo implementás la instanciación polimórfica en el Mapper?",
+        question: "Si `ProductoNacional` y `ProductoInternacional` **no** tienen atributos propios distintos, y solo cambian en cómo se comporta un método polimórfico `CalcularPrecioFinal()` según el tipo, ¿qué alcanza en BD?",
         options: {
-          a: "<pre class='code-block'>Producto p = dr.Field<int>(\"TipoProducto\") == 1\n    ? (Producto)new ProductoNacional()\n    : new ProductoInternacional();</pre>",
-          b: "`Producto p = new Producto();` (siempre la clase base aunque sea abstracta)",
-          c: "`SqlDataAdapter` instancia automáticamente las subclases de C#",
-          d: "Crear dos bases de datos separadas"
+          a: "Una tabla `Producto` con una columna discriminadora `TipoProducto` (ej. `1` = Nacional, `2` = Internacional) para instanciar la subclase correspondiente al leer",
+          b: "Crear 5 tablas con triggers de sincronización",
+          c: "Usar `DataView` dentro de la capa `BE`",
+          d: "No usar base de datos y guardar en `Tag` de un botón"
         },
         correct: "a",
-        explanation: "Tal como explicó el docente en clase: si las subclases solo difieren en comportamiento polimórfico, basta una tabla con un campo discriminador (`TipoProducto`) que el Mapper evalúa para instanciar `ProductoNacional` o `ProductoInternacional`."
+        explanation: "Como explicó el profesor en la última clase, si la especialización solo existe para el comportamiento polimórfico y no agrega propiedades propias, alcanza una única tabla `Producto` con un campo discriminador de tipo."
       },
       {
         id: 55, section: 2, block: 6,
-        question: "Observá este código de `BLL_Producto` y elegí qué falta para cumplir con la arquitectura en capas antes de invocar al Mapper:<pre class='code-block'>public void Alta(Producto p)\n{\n    // Validar regla de negocio con Regex\n    MAP_Producto.Alta(p);\n}</pre>",
+        question: "¿En qué capa debe ir la validación de reglas de negocio (por ejemplo, validar formato de CUIT/DNI antes de persistir) y cómo se invoca desde `UI`?",
         options: {
-          a: "`if (!rxCodigo.IsMatch(p.Codigo)) throw new ArgumentException(\"Código inválido\");`",
-          b: "`SqlConnection con = new SqlConnection(...); con.Open();`",
-          c: "`MessageBox.Show(\"Guardado\");`",
-          d: "`ds.WriteXml(\"productos.xml\");`"
+          a: "En `BLL` (antes de llamar a `Mapper` / `DAL`), mientras `UI` invoca a `BLL`",
+          b: "En `UI` únicamente, llamando directo a `SQLKit`",
+          c: "En el archivo `.Designer.cs` del formulario",
+          d: "En `DAL` dentro de `Conectarse()`"
         },
         correct: "a",
-        explanation: "La `BLL` no abre conexiones SQL ni muestra `MessageBox` (responsabilidad de `UI`), sino que valida las reglas de negocio (por ejemplo con `Regex` y lanzando `ArgumentException`) antes de delegar al `Mapper`."
+        explanation: "La `UI` captura eventos e invoca a la `BLL`; la `BLL` ejecuta las validaciones y reglas de negocio antes de delegar la transformación al `Mapper` y la persistencia a la `DAL`."
       },
       {
         id: 56, section: 2, block: 6,
-        question: "En una solución de Visual Studio con proyectos `UI` (WinForms), `BLL` (Class Library), `MPP` (Class Library), `DAL` (Class Library) y `BE` (Class Library), ¿qué referencias de proyecto son válidas?",
+        question: "¿Cómo deben quedar las referencias de proyectos en Visual Studio para una arquitectura en 3 capas (`UI`, `BLL`, `DAL`)?",
         options: {
-          a: "`UI` -> `BLL`, `BE`; `BLL` -> `MPP`, `BE`; `MPP` -> `DAL`, `BE`; `DAL` -> `BE`",
-          b: "`DAL` -> `BLL` -> `UI`",
-          c: "`UI` -> `DAL` directamente sin pasar por `BLL` ni `MPP`",
-          d: "`BE` -> `UI`, `BLL`, `DAL`"
+          a: "`UI` → `BLL` y `BLL` → `DAL` (sin referencias circulares)",
+          b: "`DAL` → `BLL` → `UI`",
+          c: "`UI` → `DAL` directamente, saltando `BLL`",
+          d: "Todos los proyectos referencian a todos"
         },
         correct: "a",
-        explanation: "`BE` es transversal (todos la ven, ella no referencia a ninguna capa) y el flujo funcional desciende estrictamente `UI -> BLL -> MPP -> DAL`, evitando referencias circulares."
+        explanation: "La dependencia en arquitectura en capas es estrictamente descendente: `UI` referencia a `BLL`, y `BLL` referencia a `DAL`. Las referencias circulares están prohibidas por el compilador."
       },
       {
         id: 57, section: 2, block: 6,
-        question: "¿Cuál es la firma y estructura exacta de la clase base DAO `SQLKit` vista en los apuntes?",
+        question: "¿Qué firma y constructor tiene `SQLKit` en el ejemplo de 5 capas del material de cátedra?",
         options: {
-          a: "<pre class='code-block'>public abstract class SQLKit\n{\n    protected SqlConnection Conexion;\n    protected SqlCommand Comando;\n    protected SQLKit() { ... }\n}</pre>",
-          b: "<pre class='code-block'>public static class SQLKit\n{\n    public static SqlConnection Conexion;\n}</pre>",
-          c: "<pre class='code-block'>public sealed class SQLKit : Form\n{\n    private SqlConnection Conexion;\n}</pre>",
-          d: "<pre class='code-block'>interface SQLKit { void Open(); }</pre>"
+          a: "`public abstract class SQLKit` con constructor `protected SQLKit()`",
+          b: "`public class SQLKit` con constructor `public SQLKit()`",
+          c: "`sealed class SQLKit` con constructor `private SQLKit()`",
+          d: "`static class SQLKit` sin constructor"
         },
         correct: "a",
-        explanation: "`SQLKit` es `public abstract class` con campos `protected` (`Conexion`, `Comando`) y constructor `protected` para que solo las clases `DAL` derivadas puedan heredarla y utilizar sus recursos."
+        explanation: "`SQLKit` se define `abstract` para evitar que se instancie directamente sin una entidad concreta, y su constructor `protected` inicializa `Conexion` y `Comando` para todas las clases `DAL_Xxx` derivadas."
       },
       {
         id: 58, section: 2, block: 6,
-        question: "En una clase `DAL`, ¿cuál es la forma más segura de asegurar que la conexión se cierre incluso si `Comando.ExecuteNonQuery()` lanza una `SqlException`?",
+        question: "Si en una operación de `DAL` usás `try { Conectarse(); ... } catch (Exception) { throw; } finally { Desconectarse(); }`, ¿qué logra el bloque `finally`?",
         options: {
-          a: "<pre class='code-block'>try { Conectarse(); Comando.ExecuteNonQuery(); }\nfinally { Desconectarse(); }</pre>",
-          b: "<pre class='code-block'>Conectarse();\nComando.ExecuteNonQuery();\nDesconectarse();</pre>",
-          c: "<pre class='code-block'>try { Conectarse(); Comando.ExecuteNonQuery(); }\ncatch { /* no cerrar */ }</pre>",
-          d: "Dejar la conexión abierta para la próxima operación"
+          a: "Garantiza que `Desconectarse()` se ejecute siempre, incluso si ocurre una excepción dentro del `try`",
+          b: "Evita que SQL Server lance excepciones de clave duplicada",
+          c: "Confirma automáticamente una transacción pendiente",
+          d: "Serializa el `DataSet` a XML"
         },
         correct: "a",
-        explanation: "Colocar `Desconectarse()` dentro de `finally` (o usar un bloque `using (SqlConnection con = ...)`) garantiza la liberación de la conexión al pool ante cualquier excepción."
+        explanation: "Si `ExecuteNonQuery()` o `ExecuteReader()` lanza una excepción y no cerrás en `finally` (o con `using`), la conexión queda abierta ocupando recursos del pool."
       },
       {
         id: 59, section: 2, block: 6,
-        question: "Querés parametrizar explícitamente un campo `VARCHAR(10)` llamado `@Codigo` en `SqlCommand cmd` para evitar conversiones implícitas de índice en SQL Server. ¿Cómo se escribe?",
+        question: "¿Qué ventaja tiene pasar parámetros con `cmd.Parameters.Add(\"@Edad\", SqlDbType.Int).Value = edad;` vs. concatenar strings en `cmd.CommandText`?",
         options: {
-          a: "`cmd.Parameters.Add(\"@Codigo\", SqlDbType.VarChar, 10).Value = codigo;`",
-          b: "`cmd.CommandText += \"'\" + codigo + \"'\";`",
-          c: "`cmd.Parameters.AddWithValue(\"@Codigo\", 10);`",
-          d: "`cmd.Parameters.Insert(0, codigo);`"
+          a: "Evita SQL injection, evita problemas de formato/comillas y permite reutilizar planes de ejecución",
+          b: "Ninguna, ambos generan exactamente el mismo plan y riesgo",
+          c: "Concatenar strings es más rápido y seguro en SQL Server",
+          d: "`Add` solo funciona con consultas `SELECT`"
         },
         correct: "a",
-        explanation: "`cmd.Parameters.Add(\"@Codigo\", SqlDbType.VarChar, 10).Value = codigo;` especifica exactamente el `SqlDbType` y el tamaño `Size`, evitando que `AddWithValue` lo envíe como `nvarchar`."
+        explanation: "Los parámetros tipados nunca se interpretan como código SQL (mitigan SQL injection), evitan errores con comillas o formatos de fecha y favorecen la reutilización del plan de ejecución en el motor."
       },
       {
         id: 60, section: 2, block: 6,
-        question: "En la capa `BE` (Business Entity), ¿qué código corresponde a una entidad `Producto` bien diseñada?",
+        question: "En la arquitectura de 5 capas, ¿qué caracteriza a una clase de `BE` (Business Entity, como `Alumno`)?",
         options: {
-          a: "Una clase pública POCO con propiedades (`Id`, `Codigo`, `Descripcion`, `Precio`) y constructores, sin referencias a `SqlConnection` ni controles WinForms",
-          b: "Una clase que hereda de `SqlDataAdapter`",
-          c: "Un `UserControl` con `TextBox` y `Button`",
-          d: "Una clase que ejecuta `ReadXml` y `WriteXml`"
+          a: "Es un modelo de datos (propiedades/campos) transversal que viaja entre capas para transportar información",
+          b: "Abre conexiones a SQL Server y ejecuta `ExecuteReader()`",
+          c: "Dibuja controles en pantalla con `OnPaint`",
+          d: "Contiene las sentencias `INSERT` y `UPDATE`"
         },
         correct: "a",
-        explanation: "`BE` define las entidades puras del dominio (propiedades y estado) que viajan como medio de transporte entre Vista, BLL, Mapper y DAL."
+        explanation: "`BE` representa los objetos de dominio planos (POCO) que circulan entre `UI`, `BLL` y `Mapper` sin depender de ADO.NET ni de la interfaz gráfica."
       },
 
-      // Bloque P2: Implementación ADO.NET Conectado (61-70)
+      // Bloque P2 (61-70): Implementación ADO.NET Conectado
       {
         id: 61, section: 2, block: 7,
-        question: "Completá el código para ejecutar el procedimiento almacenado `sp_Alumno_Alta` con parámetros `@Nombre` y `@Edad` en modo conectado:<pre class='code-block'>SqlCommand cmd = new SqlCommand(\"sp_Alumno_Alta\", conn);\n// ¿Qué línea falta antes de cargar parámetros y ejecutar?\ncmd.Parameters.AddWithValue(\"@Nombre\", \"Pepe\");\ncmd.Parameters.AddWithValue(\"@Edad\", 34);\ncmd.ExecuteNonQuery();</pre>",
+        question: "¿Cuál es la forma correcta de configurar `SqlCommand cmd` para invocar un Stored Procedure llamado `sp_Alumno_Alta`?",
         options: {
-          a: "`cmd.CommandType = CommandType.StoredProcedure;`",
-          b: "`cmd.CommandType = CommandType.Text;`",
-          c: "`cmd.CommandType = CommandType.TableDirect;`",
-          d: "`SqlCommandBuilder.DeriveParameters(cmd);`"
+          a: "`cmd.CommandType = CommandType.StoredProcedure; cmd.CommandText = \"sp_Alumno_Alta\";`",
+          b: "`cmd.CommandType = CommandType.Text; cmd.CommandText = \"sp_Alumno_Alta\";`",
+          c: "`cmd.ExecuteScalar(\"sp_Alumno_Alta\");`",
+          d: "`new SqlDataAdapter(\"sp_Alumno_Alta\");`"
         },
         correct: "a",
-        explanation: "Cuando `CommandText` contiene el nombre del procedimiento almacenado (`\"sp_Alumno_Alta\"`), es obligatorio indicar `cmd.CommandType = CommandType.StoredProcedure;`."
+        explanation: "Para ejecutar un procedimiento almacenado por su nombre se establece `cmd.CommandType = CommandType.StoredProcedure` y en `CommandText` se indica el nombre del procedimiento."
       },
       {
         id: 62, section: 2, block: 7,
-        question: "Necesitás consultar todos los alumnos en modo conectado, volcarlos a un `DataTable` y cerrar de inmediato la conexión. ¿Cuál es el bloque correcto?",
+        question: "Para ejecutar un `SELECT` con varias filas usando `SqlDataReader` y cargarlo en un `DataTable` en modo conectado, ¿qué secuencia es correcta?",
         options: {
-          a: "<pre class='code-block'>using (SqlConnection con = new SqlConnection(cs))\n{\n    con.Open();\n    SqlCommand cmd = new SqlCommand(\"SELECT * FROM Alumno\", con);\n    using (SqlDataReader dr = cmd.ExecuteReader())\n    {\n        DataTable dt = new DataTable();\n        dt.Load(dr);\n        return dt;\n    }\n}</pre>",
-          b: "<pre class='code-block'>SqlCommand cmd = new SqlCommand(\"SELECT * FROM Alumno\", con);\nDataTable dt = (DataTable)cmd.ExecuteScalar();</pre>",
-          c: "<pre class='code-block'>SqlDataReader dr = cmd.ExecuteNonQuery();\ndt.Load(dr);</pre>",
-          d: "<pre class='code-block'>SqlDataReader dr = new SqlDataReader(\"SELECT * FROM Alumno\");</pre>"
+          a: "`SqlDataReader dr = cmd.ExecuteReader(); DataTable dt = new DataTable(); dt.Load(dr); dr.Close();`",
+          b: "`DataTable dt = cmd.ExecuteReader().Load();`",
+          c: "`int n = cmd.ExecuteNonQuery(); DataTable dt = new DataTable(n);`",
+          d: "`DataTable dt = (DataTable)cmd.ExecuteScalar();`"
         },
         correct: "a",
-        explanation: "`cmd.ExecuteReader()` devuelve el `SqlDataReader`, `dt.Load(dr)` carga todas las filas de una sola vez en el `DataTable`, y los bloques `using` cierran tanto el reader como la conexión."
+        explanation: "`ExecuteReader()` devuelve un `SqlDataReader` conectado que se vuelca de una sola vez al `DataTable` con `dt.Load(dr)`, permitiendo cerrar enseguida reader y conexión."
       },
       {
         id: 63, section: 2, block: 7,
-        question: "Querés eliminar un alumno por `@pID` y verificar si efectivamente se borró al menos una fila en SQL Server. ¿Cómo lo implementás?",
+        question: "¿Qué método de `SqlCommand` se usa para ejecutar `INSERT`, `UPDATE` o `DELETE` en modo conectado?",
         options: {
-          a: "<pre class='code-block'>cmd.CommandText = \"DELETE FROM Alumno WHERE ID = @pID\";\ncmd.Parameters.AddWithValue(\"@pID\", id);\nint filas = cmd.ExecuteNonQuery();\nreturn filas > 0;</pre>",
-          b: "`bool ok = (bool)cmd.ExecuteScalar();`",
-          c: "`SqlDataReader dr = cmd.ExecuteReader(); return dr.HasRows;`",
-          d: "`cmd.Update();`"
+          a: "`ExecuteNonQuery()`",
+          b: "`ExecuteReader()`",
+          c: "`ExecuteScalar()`",
+          d: "`Fill()`"
         },
         correct: "a",
-        explanation: "`ExecuteNonQuery()` ejecuta sentencias DML (`INSERT`, `UPDATE`, `DELETE`) y retorna un `int` con la cantidad de filas afectadas."
+        explanation: "`ExecuteNonQuery()` ejecuta sentencias que no devuelven conjuntos de filas (`INSERT`, `UPDATE`, `DELETE`, DDL) y retorna un `int` con la cantidad de filas afectadas."
       },
       {
         id: 64, section: 2, block: 7,
-        question: "Necesitás obtener la cantidad total de productos activos mediante `SELECT COUNT(*) FROM Producto WHERE Activo = 1`. ¿Qué línea es correcta?",
+        question: "¿Qué método de `SqlCommand` se usa para `SELECT COUNT(*)` o `SELECT SUM(Total)`?",
         options: {
-          a: "`int total = Convert.ToInt32(cmd.ExecuteScalar());`",
-          b: "`int total = cmd.ExecuteNonQuery();`",
-          c: "`int total = cmd.ExecuteReader().FieldCount;`",
-          d: "`int total = da.Fill(ds);`"
+          a: "`ExecuteScalar()`",
+          b: "`ExecuteNonQuery()`",
+          c: "`ExecuteReader()`",
+          d: "`Update()`"
         },
         correct: "a",
-        explanation: "`SELECT COUNT(*)` retorna una única fila y una única columna con el conteo, por lo que corresponde `ExecuteScalar()` convertido a `int`."
+        explanation: "`ExecuteScalar()` retorna el valor único (`object`) ubicado en la primera columna de la primera fila del resultado."
       },
       {
         id: 65, section: 2, block: 7,
-        question: "Ejecutás `object res = cmd.ExecuteScalar();` para `SELECT SUM(Monto) FROM Ventas WHERE IdCliente = @id` (el cliente puede no tener ventas). ¿Cuál es la forma segura de asignar `decimal total` sin que lance `InvalidCastException`?",
+        question: "Al leer `object val = cmd.ExecuteScalar();` de un `SELECT SUM(Total)` cuando no hubo filas que cumplan el filtro, ¿cómo chequeás nulos antes de convertir a `decimal`?",
         options: {
-          a: "`decimal total = (res != null && res != DBNull.Value) ? Convert.ToDecimal(res) : 0m;`",
-          b: "`decimal total = (decimal)res;`",
-          c: "`decimal total = res as decimal;`",
-          d: "`decimal total = decimal.Parse(res.ToString());`"
+          a: "`if (val != null && val != DBNull.Value) { decimal d = Convert.ToDecimal(val); }`",
+          b: "`if ((int)val != -1) { decimal d = (decimal)val; }`",
+          c: "`if (val.ToString() != \"null\") { decimal d = (decimal)val; }`",
+          d: "No hace falta chequear porque `SUM` siempre devuelve `0`"
         },
         correct: "a",
-        explanation: "Cuando `SUM()` no encuentra filas en SQL Server, devuelve `NULL` (`DBNull.Value` en ADO.NET). Comprobar `res != null && res != DBNull.Value` evita excepciones de conversión."
+        explanation: "`SUM` sobre cero filas devuelve `NULL` en SQL (`DBNull.Value` en .NET). Validar `val != null && val != DBNull.Value` evita `InvalidCastException`."
       },
       {
         id: 66, section: 2, block: 7,
-        question: "Dentro de un bucle `while (oDr.Read())`, la columna `2` (`Apellido`) puede ser `NULL` en SQL Server. ¿Qué código la lee sin lanzar `SqlNullValueException`?",
+        question: "Al recorrer `SqlDataReader dr` con `while (dr.Read())`, ¿cómo lees de forma segura una columna `string` de índice `2` que puede ser `NULL` en SQL Server?",
         options: {
-          a: "`string ape = !oDr.IsDBNull(2) ? oDr.GetString(2) : null;`",
-          b: "`string ape = oDr.GetString(2) ?? string.Empty;`",
-          c: "`string ape = oDr.GetString(2).Trim();`",
-          d: "`string ape = (oDr.GetString(2) != null) ? oDr.GetString(2) : \"\";`"
+          a: "`string s = !dr.IsDBNull(2) ? dr.GetString(2) : string.Empty;`",
+          b: "`string s = dr.GetString(2);`",
+          c: "`string s = dr.GetString(2) ?? string.Empty;`",
+          d: "`string s = dr.IsDBNull(2).ToString();`"
         },
         correct: "a",
-        explanation: "Siempre se debe consultar `!oDr.IsDBNull(2)` antes de invocar `oDr.GetString(2)`, ya que llamar a `GetString` sobre un campo nulo lanza excepción."
+        explanation: "`dr.GetString(2)` arroja excepción si la celda es `NULL` en SQL Server; primero hay que comprobar `!dr.IsDBNull(2)`."
       },
       {
         id: 67, section: 2, block: 7,
-        question: "Tenés un `SqlCommand cmd = new SqlCommand(\"sp_ActualizarStock\", con);` con `cmd.CommandType = CommandType.StoredProcedure;` y la conexión `con` abierta. ¿Qué instrucción descubre automáticamente los parámetros desde SQL Server?",
+        question: "¿Qué hace `SqlCommandBuilder.DeriveParameters(cmd)`?",
         options: {
-          a: "`SqlCommandBuilder.DeriveParameters(cmd);`",
-          b: "`cmd.Parameters.Derive();`",
-          c: "`new SqlCommandBuilder(cmd);`",
-          d: "`cmd.PrepareParameters();`"
+          a: "Completa automáticamente `cmd.Parameters` consultando los parámetros del Stored Procedure en el servidor (requiere conexión abierta)",
+          b: "Crea la tabla en SQL Server si no existe",
+          c: "Cierra la conexión y limpia el pool",
+          d: "Convierte el resultado del comando a XML"
         },
         correct: "a",
-        explanation: "`SqlCommandBuilder.DeriveParameters(cmd)` es un método estático que consulta los metadatos del procedimiento almacenado en el servidor y puebla `cmd.Parameters`."
+        explanation: "`DeriveParameters(cmd)` consulta al motor la definición del procedimiento almacenado y pobla `cmd.Parameters` para asignar luego sus valores."
       },
       {
         id: 68, section: 2, block: 7,
-        question: "En una transacción ADO.NET con dos comandos `c1` y `c2` sobre la conexión abierta `con`, ¿cómo se vinculan ambos comandos a la transacción `tx`?",
+        question: "En una transacción con `SqlTransaction tx`, ¿cómo asociás un `SqlCommand cmd` a la transacción iniciada?",
         options: {
-          a: "<pre class='code-block'>SqlTransaction tx = con.BeginTransaction();\nc1.Transaction = tx;\nc2.Transaction = tx;</pre>",
-          b: "<pre class='code-block'>SqlTransaction tx = new SqlTransaction(con);\ntx.Add(c1); tx.Add(c2);</pre>",
-          c: "`con.Transaction = tx;`",
-          d: "`c1.BeginTransaction(); c2.BeginTransaction();`"
+          a: "`cmd.Transaction = tx;` (habiendo hecho `tx = con.BeginTransaction()` tras `con.Open()`)",
+          b: "`tx.Command = cmd;`",
+          c: "`cmd.Connection.Transaction = tx;`",
+          d: "`cmd.BeginTransaction(tx);`"
         },
         correct: "a",
-        explanation: "Una vez abierta la conexión, `con.BeginTransaction()` crea el objeto `SqlTransaction` y cada `SqlCommand` que participe debe recibirlo en su propiedad `Transaction` (o por constructor)."
+        explanation: "Cada `SqlCommand` que participe en la transacción debe tener asignada tanto su `Connection` abierta como su propiedad `Transaction = tx`."
       },
       {
         id: 69, section: 2, block: 7,
-        question: "Completá el bloque `catch` de una transacción para revertir las operaciones si falla el segundo comando:<pre class='code-block'>catch (Exception)\n{\n    // ¿Qué línea revierte de forma segura?\n    throw;\n}</pre>",
+        question: "Si ocurre un error dentro de una transacción iniciada con `tx = con.BeginTransaction()`, ¿qué método revierte todas las operaciones ejecutadas hasta el momento?",
         options: {
-          a: "`if (tx != null) tx.Rollback();`",
+          a: "`tx.Rollback();`",
           b: "`tx.Commit();`",
-          c: "`con.Reset();`",
-          d: "`tx.RejectChanges();`"
+          c: "`con.Dispose();`",
+          d: "`cmd.Cancel();`"
         },
         correct: "a",
-        explanation: "Si ocurre una excepción antes del `Commit()`, llamar a `if (tx != null) tx.Rollback();` deshace todas las operaciones ejecutadas dentro de esa transacción (Atomicidad)."
+        explanation: "`tx.Rollback()` deshace todos los cambios realizados dentro de la transacción, garantizando la propiedad ACID de Atomicidad (todo o nada)."
       },
       {
         id: 70, section: 2, block: 7,
-        question: "¿Qué cadena de conexión permite conectarse a una instancia local de SQL Server con autenticación integrada de Windows y cifrado local sin error de certificado?",
+        question: "¿Qué cadena de conexión local a SQL Server con autenticación de Windows y certificado de confianza local coincide con los ejemplos del material?",
         options: {
-          a: "`\"Data Source=.;Initial Catalog=LUG;Integrated Security=True;Trust Server Certificate=True\"`",
-          b: "`\"Data Source=LUG.xml;Mode=ReadWrite\"`",
-          c: "`\"Driver={ODBC};Server=localhost\"`",
-          d: "`\"Initial Catalog=LUG;User ID=sa\"` (sin Data Source)"
+          a: "`\"Data Source=.;Initial Catalog=Clase_21_08_2026;Integrated Security=True;Trust Server Certificate=True\"`",
+          b: "`\"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=base.mdb\"`",
+          c: "`\"Server=myServer;Database=myDB;Uid=root;Pwd=1234;\"`",
+          d: "`\"Data Source=:memory:;Version=3;\"`"
         },
         correct: "a",
-        explanation: "`Data Source=.` apunta al servidor local, `Initial Catalog` indica la base de datos, `Integrated Security=True` usa credenciales de Windows y `Trust Server Certificate=True` evita fallos de validación SSL en desarrollo local."
+        explanation: "En los ejemplos de clase con `Microsoft.Data.SqlClient` se utiliza `Data Source=.` (o `.\\SQLEXPRESS`), `Initial Catalog=...`, `Integrated Security=True` y `Trust Server Certificate=True`."
       },
 
-      // Bloque P3: Implementación ADO.NET Desconectado SQL (71-80)
+      // Bloque P3 (71-80): Implementación ADO.NET Desconectado SQL
       {
         id: 71, section: 2, block: 8,
-        question: "Querés traer la tabla `Alumno` desde SQL Server a un `DataSet ds` en modo desconectado usando `SqlDataAdapter da`. ¿Cuál es la implementación correcta?",
+        question: "¿Cómo llenás una tabla `\"Alumno\"` dentro de un `DataSet ds` usando un `SqlDataAdapter da`?",
         options: {
-          a: "<pre class='code-block'>SqlDataAdapter da = new SqlDataAdapter(\"SELECT * FROM Alumno\", con);\nDataSet ds = new DataSet();\nda.Fill(ds, \"Alumno\");</pre>",
-          b: "<pre class='code-block'>SqlDataAdapter da = new SqlDataAdapter(\"SELECT * FROM Alumno\", con);\nDataSet ds = da.ExecuteReader();</pre>",
-          c: "`ds.Tables.Add(da.SelectCommand);`",
-          d: "`da.Update(ds, \"Alumno\");` (antes de llenar)"
+          a: "`da.Fill(ds, \"Alumno\");`",
+          b: "`ds.Fill(da, \"Alumno\");`",
+          c: "`da.ExecuteReader(\"Alumno\");`",
+          d: "`ds.Tables.Load(da);`"
         },
         correct: "a",
-        explanation: "`da.Fill(ds, \"Alumno\")` abre la conexión si está cerrada, ejecuta el `SelectCommand`, crea/llena `ds.Tables[\"Alumno\"]` y cierra la conexión."
+        explanation: "`da.Fill(ds, \"Alumno\")` abre la conexión (si estaba cerrada), ejecuta el `SelectCommand`, crea/llena `ds.Tables[\"Alumno\"]` y cierra la conexión."
       },
       {
         id: 72, section: 2, block: 8,
-        question: "Tenés `SqlDataAdapter da = new SqlDataAdapter(\"SELECT * FROM Alumno\", con);` (donde `Alumno` tiene PK en la base) y querés que `da.Update(dt)` pueda insertar, actualizar y borrar automáticamente. ¿Qué código agregás?",
+        question: "¿Cómo generás automáticamente `InsertCommand`, `UpdateCommand` y `DeleteCommand` para un `SqlDataAdapter da` sobre una consulta simple de una tabla con PK?",
         options: {
-          a: "<pre class='code-block'>SqlCommandBuilder cb = new SqlCommandBuilder(da);\nda.InsertCommand = cb.GetInsertCommand();\nda.UpdateCommand = cb.GetUpdateCommand();\nda.DeleteCommand = cb.GetDeleteCommand();</pre>",
-          b: "`da.MissingSchemaAction = MissingSchemaAction.Ignore;`",
-          c: "`SqlCommandBuilder.DeriveParameters(da.SelectCommand);`",
-          d: "`dt.AcceptChanges();`"
+          a: "`var cb = new SqlCommandBuilder(da);`",
+          b: "`da.AutoGenerateCommands = true;`",
+          c: "`new SqlCommandBuilder().Build(da);`",
+          d: "`da.SelectCommand.Prepare();`"
         },
         correct: "a",
-        explanation: "Asociar un `SqlCommandBuilder` al `SqlDataAdapter` permite generar `InsertCommand`, `UpdateCommand` y `DeleteCommand` automáticamente a partir del `SelectCommand` de una sola tabla con clave primaria."
+        explanation: "Al instanciar `new SqlCommandBuilder(da)`, este inspecciona el `SelectCommand` del adaptador y le genera los comandos de inserción, actualización y borrado."
       },
       {
         id: 73, section: 2, block: 8,
-        question: "Cargaste `DataTable dta = ds.Tables[\"Alumno\"];` y querés habilitar búsquedas rápidas por clave primaria con `dta.Rows.Find(legajo)`. ¿Cómo asignás `PrimaryKey`?",
+        question: "¿Cómo definís la `PrimaryKey` de un `DataTable dt` sobre la columna `\"Legajo\"` para poder usar `dt.Rows.Find(valor)`?",
         options: {
-          a: "`dta.PrimaryKey = new DataColumn[] { dta.Columns[\"Legajo\"] };`",
-          b: "`dta.PrimaryKey = dta.Columns[\"Legajo\"];`",
-          c: "`dta.Columns[\"Legajo\"].Unique = false;`",
-          d: "`dta.DefaultView.Sort = \"Legajo\";`"
+          a: "`dt.PrimaryKey = new DataColumn[] { dt.Columns[\"Legajo\"] };`",
+          b: "`dt.Columns[\"Legajo\"].PrimaryKey = true;`",
+          c: "`dt.SetPrimaryKey(\"Legajo\");`",
+          d: "`dt.Rows.SetKey(\"Legajo\");`"
         },
         correct: "a",
-        explanation: "La propiedad `DataTable.PrimaryKey` es de tipo arreglo `DataColumn[]` (lo que también permite claves primarias compuestas)."
+        explanation: "`DataTable.PrimaryKey` es una propiedad de tipo `DataColumn[]` (arreglo, porque soporta claves compuestas)."
       },
       {
         id: 74, section: 2, block: 8,
-        question: "Tenés definida `PrimaryKey` en `dta` sobre `Legajo` y ejecutás `DataRow fila = dta.Rows.Find(9999);` donde `9999` no existe. ¿Cómo validás el resultado antes de modificarlo?",
+        question: "¿Qué devuelve `dt.Rows.Find(clave)` si **no** encuentra ninguna fila con esa clave (teniendo `PrimaryKey` definida)?",
         options: {
-          a: "`if (fila != null) { fila[\"Nombre\"] = \"Ana\"; }`",
-          b: "`if (fila.RowState != DataRowState.Detached)`",
-          c: "`if (fila.ItemArray.Length > 0)`",
-          d: "No hace falta validar porque `Find` siempre crea una fila nueva"
+          a: "Devuelve `null`",
+          b: "Lanza `KeyNotFoundException`",
+          c: "Devuelve una fila vacía en estado `Detached`",
+          d: "Devuelve `-1`"
         },
         correct: "a",
-        explanation: "Cuando `Rows.Find` no encuentra una coincidencia para la clave buscada, retorna `null` (solo lanza `MissingPrimaryKeyException` si la tabla no tiene `PrimaryKey` configurada)."
+        explanation: "Cuando `PrimaryKey` está definida, `Rows.Find` retorna el objeto `DataRow` coincidente o `null` si no existe ninguna fila con esa clave."
       },
       {
         id: 75, section: 2, block: 8,
-        question: "Observá estas 4 líneas en modo desconectado:<pre class='code-block'>DataRow nr = dta.NewRow();\nnr[\"Legajo\"] = 500;\nnr[\"Nombre\"] = \"Lucía\";\n// Todavía NO se ejecutó dta.Rows.Add(nr);</pre>¿En qué estado (`nr.RowState`) se encuentra `nr` en ese instante?",
+        question: "Creás una fila nueva con `DataRow dr = dt.NewRow();` pero todavía no llamaste a `dt.Rows.Add(dr);`. ¿Cuál es `dr.RowState`?",
         options: {
           a: "`DataRowState.Detached`",
           b: "`DataRowState.Added`",
@@ -1188,322 +1180,361 @@
           d: "`DataRowState.Modified`"
         },
         correct: "a",
-        explanation: "`NewRow()` crea la fila con el esquema de la tabla, pero permanece en `DataRowState.Detached` hasta que se incorpora a la colección mediante `dta.Rows.Add(nr)` (momento en que pasa a `Added`)."
+        explanation: "Recién creada con `NewRow()`, la fila tiene el esquema de columnas pero aún no pertenece a `dt.Rows`, por lo que su estado es `Detached` (pasa a `Added` tras `Rows.Add(dr)`)."
       },
       {
         id: 76, section: 2, block: 8,
-        question: "Una fila `r` tenía `r[\"Saldo\"] = 1000m` al traerla de SQL, y el usuario la editó en memoria a `r[\"Saldo\"] = 2500m`. Antes de llamar a `da.Update(dta)`, ¿cómo leés ambos valores?",
+        question: "Modificás `row[\"Nombre\"] = \"Nuevo\";` sobre una fila ya cargada (`Unchanged`). ¿Cómo obtenés el valor original antes de guardar?",
         options: {
-          a: "Original: `r[\"Saldo\", DataRowVersion.Original]` (`1000m`) y Actual: `r[\"Saldo\", DataRowVersion.Current]` o `r[\"Saldo\"]` (`2500m`)",
-          b: "Ambos devuelven `2500m` porque se pierde el historial",
-          c: "Original: `r.Original[\"Saldo\"]`",
-          d: "Hay que volver a hacer `da.Fill()` para ver el `1000m`"
+          a: "`row[\"Nombre\", DataRowVersion.Original]`",
+          b: "`row[\"Nombre\", DataRowVersion.Proposed]`",
+          c: "`row.GetOriginal(\"Nombre\")`",
+          d: "`row.Table.OriginalRows[0][\"Nombre\"]`"
         },
         correct: "a",
-        explanation: "Mientras la fila está en estado `Modified`, ADO.NET conserva las versiones `DataRowVersion.Original` y `DataRowVersion.Current`."
+        explanation: "El indexador sobrecargado `row[columna, DataRowVersion.Original]` permite consultar el valor previo a la modificación en memoria."
       },
       {
         id: 77, section: 2, block: 8,
-        question: "Querés eliminar la fila `r` de `dta` y que al hacer `da.Update(dta)` se borre el registro en SQL Server. ¿Qué código debés usar?",
+        question: "¿Qué hace `row.Delete()` vs. `dt.Rows.Remove(row)` en una fila cargada desde la BD?",
         options: {
-          a: "`r.Delete(); da.Update(dta);`",
-          b: "`dta.Rows.Remove(r); da.Update(dta);`",
-          c: "`r.AcceptChanges(); da.Update(dta);`",
-          d: "`dta.Rows.Clear(); da.Update(dta);`"
+          a: "`row.Delete()` marca la fila como `Deleted` para que `da.Update()` ejecute `DELETE`; `dt.Rows.Remove(row)` la quita físicamente y **no** genera `DELETE` en `Update()`",
+          b: "Hacen exactamente lo mismo al llamar a `da.Update()`",
+          c: "`dt.Rows.Remove(row)` genera `DELETE` y `row.Delete()` no hace nada",
+          d: "Ambas ejecutan `DELETE` inmediatamente en SQL Server sin esperar a `Update()`"
         },
         correct: "a",
-        explanation: "`r.Delete()` marca la fila con `DataRowState.Deleted` manteniendo su clave original para que `Update()` dispare el `DeleteCommand`. `Rows.Remove(r)` la quita de memoria sin rastro."
+        explanation: "`Delete()` es una baja lógica en memoria que deja la fila en estado `Deleted` para ser enviada por el `DeleteCommand` del adaptador; `Remove()` elimina el objeto de la colección sin dejar rastro."
       },
       {
         id: 78, section: 2, block: 8,
-        question: "¿Qué pasa si un compañero escribe este código al guardar en modo desconectado?<pre class='code-block'>dta.AcceptChanges();\nda.Update(dta);</pre>",
+        question: "¿Qué ocurre si llamás a `dt.AcceptChanges();` antes de `da.Update(dt);`?",
         options: {
-          a: "No se envía ningún `INSERT`, `UPDATE` ni `DELETE` a SQL Server porque `AcceptChanges()` reseteó todas las filas a `Unchanged` antes del `Update()`",
-          b: "Se guardan los cambios dos veces",
-          c: "Lanza `SqlException` por violación de clave primaria",
-          d: "Funciona correctamente y sincroniza todo"
+          a: "Todas las filas pasan a `Unchanged` y `da.Update(dt)` no detecta cambios pendientes para enviar a la BD",
+          b: "Se guarda más rápido en SQL Server",
+          c: "Se deshacen los cambios en memoria restaurando los valores originales",
+          d: "Se crea una copia de seguridad en XML"
         },
         correct: "a",
-        explanation: "Error clásico de parcial/final: `AcceptChanges()` confirma los cambios solo en memoria dejando todas las filas en `Unchanged`, por lo que `da.Update(dta)` no encuentra filas pendientes para persistir."
+        explanation: "`AcceptChanges()` confirma los cambios solo en memoria dejando todas las filas en `Unchanged`, por lo que `Update()` no encuentra filas `Added`, `Modified` ni `Deleted`."
       },
       {
         id: 79, section: 2, block: 8,
-        question: "Querés enlazar una grilla `dgvAgregados` para que muestre **únicamente** las filas recién agregadas en memoria (`Added`) de `dta`. ¿Cómo lo implementás?",
+        question: "¿Cómo configurás un `DataView dv` sobre `dt` para mostrar únicamente las filas modificadas (valor actual)?",
         options: {
-          a: "<pre class='code-block'>DataView dvAdded = new DataView(dta);\ndvAdded.RowStateFilter = DataViewRowState.Added;\ndgvAgregados.DataSource = dvAdded;</pre>",
-          b: "<pre class='code-block'>DataView dvAdded = new DataView(dta);\ndvAdded.RowFilter = \"RowState = 'Added'\";</pre>",
-          c: "`dgvAgregados.DataSource = dta.DefaultView.ToTable(true);`",
-          d: "`dta.RowStateFilter = DataRowState.Added;`"
+          a: "`var dv = new DataView(dt); dv.RowStateFilter = DataViewRowState.ModifiedCurrent;`",
+          b: "`var dv = new DataView(dt); dv.RowFilter = \"Modified\";`",
+          c: "`dt.RowStateFilter = DataViewRowState.ModifiedCurrent;`",
+          d: "`new DataView(dt, \"RowState = Modified\");`"
         },
         correct: "a",
-        explanation: "Se instancia un `DataView` sobre el `DataTable` y se filtra por estado mediante la propiedad `RowStateFilter = DataViewRowState.Added`."
+        explanation: "Para filtrar por estado de fila en un `DataView` se utiliza la propiedad `RowStateFilter` con el enum `DataViewRowState` (en este caso `ModifiedCurrent`)."
       },
       {
         id: 80, section: 2, block: 8,
-        question: "En memoria tenés `DataTable dta` con columnas `Legajo` (int) y `Apellido` (string). ¿Qué devuelve `DataRow[] res = dta.Select(\"Legajo >= 100 AND Apellido LIKE 'G*'\");`?",
+        question: "¿Qué hace `dt.Select(\"Edad > 20\")`?",
         options: {
-          a: "Un arreglo `DataRow[]` con las filas en memoria que cumplen esa expresión de filtro, sin ir a la base de datos",
-          b: "Ejecuta un `SELECT` directo en SQL Server",
-          c: "Un `SqlDataReader`",
-          d: "Lanza excepción porque `DataTable` no tiene método `Select`"
+          a: "Filtra filas en memoria sobre el `DataTable` y devuelve un arreglo `DataRow[]`",
+          b: "Ejecuta una nueva consulta `SELECT` en SQL Server",
+          c: "Borra de memoria las filas que no cumplen la condición",
+          d: "Exporta el `DataTable` a un archivo CSV"
         },
         correct: "a",
-        explanation: "`DataTable.Select(string filterExpression)` evalúa la expresión de filtro en memoria y devuelve un arreglo `DataRow[]` con las filas coincidentes."
+        explanation: "`DataTable.Select(expresion)` evalúa el filtro localmente sobre las filas en memoria y devuelve un array `DataRow[]`."
       },
 
-      // Bloque P4: Implementación XML y ADO Desconectado XML (81-90)
+      // Bloque P4 (81-90): Implementación XML y ADO Desconectado XML
       {
         id: 81, section: 2, block: 9,
-        question: "En la capa de persistencia XML, creás el `DataSet` para que el elemento raíz del archivo XML sea `<Gestion>`. ¿Cómo se instancia?",
+        question: "En el modelo desconectado con XML, ¿cómo instanciás el `DataSet` para que el nodo raíz del XML tenga un nombre explícito, por ejemplo `\"Gestion\"`?",
         options: {
-          a: "`DataSet ds = new DataSet(\"Gestion\");`",
-          b: "`DataSet ds = new DataSet(); ds.DataSetName = \"\";`",
-          c: "`XmlDocument ds = new XmlDocument(\"Gestion\");`",
-          d: "`DataTable ds = new DataTable(\"Gestion\");`"
+          a: "`var ds = new DataSet(\"Gestion\");`",
+          b: "`var ds = new DataSet(); ds.RootName = \"Gestion\";`",
+          c: "`var ds = DataSet.Create(\"Gestion\");`",
+          d: "`var ds = new XmlDataSet(\"Gestion\");`"
         },
         correct: "a",
-        explanation: "El constructor sobrecargado `new DataSet(\"Gestion\")` establece `DataSetName`, que pasa a ser la etiqueta raíz `<Gestion>...</Gestion>` al serializar con `WriteXml`."
+        explanation: "La sobrecarga `new DataSet(\"Gestion\")` establece el `DataSetName`, que al serializar con `WriteXml` se convierte en el elemento raíz `<Gestion>...</Gestion>`."
       },
       {
         id: 82, section: 2, block: 9,
-        question: "¿Cuál es la implementación correcta del método `Guardar()` en la DAO XML para persistir tanto los datos como el esquema (tipos, PK y relaciones) en `Datos.xml`?",
+        question: "¿Cómo guardás un `DataSet ds` en `\"datos.xml\"` incluyendo el esquema (columnas, tipos, claves y relaciones) además de los datos?",
         options: {
-          a: "`ds.WriteXml(\"Datos.xml\", XmlWriteMode.WriteSchema);`",
-          b: "`ds.WriteXml(\"Datos.xml\", XmlWriteMode.IgnoreSchema);`",
-          c: "`ds.WriteXmlSchema(\"Datos.xml\");` (solo guarda el esquema sin datos)",
-          d: "`File.WriteAllText(\"Datos.xml\", ds.ToString());`"
+          a: "`ds.WriteXml(\"datos.xml\", XmlWriteMode.WriteSchema);`",
+          b: "`ds.WriteXml(\"datos.xml\", XmlWriteMode.IgnoreSchema);`",
+          c: "`ds.Save(\"datos.xml\");`",
+          d: "`ds.ReadXml(\"datos.xml\", XmlWriteMode.WriteSchema);`"
         },
         correct: "a",
-        explanation: "`ds.WriteXml(\"Datos.xml\", XmlWriteMode.WriteSchema)` guarda el esquema XSD embebido junto con todos los registros de las tablas del `DataSet`."
+        explanation: "`XmlWriteMode.WriteSchema` incrusta el esquema XSD dentro del XML para que `ReadXml` reconstruya tablas, tipos, `PrimaryKey` y `DataRelation` automáticamente."
       },
       {
         id: 83, section: 2, block: 9,
-        question: "Completá la lógica de inicialización del `DataSet` XML cuando la aplicación arranca por primera vez y `Datos.xml` todavía no existe:<pre class='code-block'>if (File.Exists(\"Datos.xml\"))\n{\n    ds.ReadXml(\"Datos.xml\");\n}\nelse\n{\n    // ¿Qué hay que construir aquí antes de que el usuario opere?\n}</pre>",
+        question: "Si el archivo `\"datos.xml\"` **no existe** todavía en la primera ejecución, ¿dónde y cuándo conviene crear `DataTable`, `DataColumn`, `PrimaryKey` y `DataRelation`?",
         options: {
-          a: "Crear las `DataTable`, agregar sus `DataColumn` (con nombre y `Type`), definir `PrimaryKey`, agregarlas a `ds.Tables` y agregar la `DataRelation` a `ds.Relations`",
-          b: "No hacer nada y esperar a que `WriteXml` adivine las columnas",
-          c: "Ejecutar `CREATE TABLE` con `SqlCommand`",
-          d: "Llamar a `ds.ReadXml(\"Datos.xml\")` dentro del `else`"
+          a: "Al iniciar / cargar (`if (!File.Exists(ruta))` se crea la estructura en memoria; si existe, se hace `ds.ReadXml(ruta)`), para que existan las tablas antes de agregar filas (`NewRow()`) o enlazar controles",
+          b: "Recién dentro del método `Guardar()` justo antes de llamar a `WriteXml`",
+          c: "En el archivo `App.config` como cadena de conexión",
+          d: "No hace falta crear columnas si usás `DataSet`"
         },
         correct: "a",
-        explanation: "Si `Datos.xml` no existe aún, el `else` debe construir en memoria las `DataTable`, `DataColumn`, `PrimaryKey` y `DataRelation` para que el sistema pueda hacer `NewRow()` y enlazar grillas desde el primer momento."
+        explanation: "Si esperás a `Guardar()` para armar las tablas, cualquier operación previa en memoria (`dt.NewRow()`, `DataSource = dt`) fallará porque el `DataSet` todavía no tendría estructura."
       },
       {
         id: 84, section: 2, block: 9,
-        question: "Tenés `DataTable dt` (`Persona`, columna `DNI`) y `DataTable dtc` (`Contacto`, columna `Per_DNI`). ¿Cómo definís y registrás la relación `1:N` entre ambas en `ds`?",
+        question: "¿Cómo creás y agregás una `DataRelation` llamada `\"Persona_Contacto\"` entre `dtPersona.Columns[\"DNI\"]` (padre) y `dtContacto.Columns[\"Per_DNI\"]` (hija)?",
         options: {
-          a: "<pre class='code-block'>DataRelation drel = new DataRelation(\"Persona_Contacto\", dt.Columns[\"DNI\"], dtc.Columns[\"Per_DNI\"]);\nds.Relations.Add(drel);</pre>",
-          b: "<pre class='code-block'>DataRelation drel = new DataRelation(\"Persona_Contacto\", dtc.Columns[\"Per_DNI\"], dt.Columns[\"DNI\"]);\nds.Relations.Add(drel);</pre>",
-          c: "`ds.Relations.Add(\"DNI\", \"Per_DNI\");`",
-          d: "`dt.ChildRelations.Add(dtc);`"
+          a: "`var rel = new DataRelation(\"Persona_Contacto\", dtPersona.Columns[\"DNI\"], dtContacto.Columns[\"Per_DNI\"]); ds.Relations.Add(rel);`",
+          b: "`var rel = new DataRelation(\"Persona_Contacto\", dtContacto.Columns[\"Per_DNI\"], dtPersona.Columns[\"DNI\"]); ds.Relations.Add(rel);`",
+          c: "`dtPersona.Relations.Add(\"Persona_Contacto\", \"DNI\", \"Per_DNI\");`",
+          d: "`ds.AddRelation(\"DNI\", \"Per_DNI\");`"
         },
         correct: "a",
-        explanation: "En `new DataRelation(nombre, columnaPadre, columnaHija)`, el segundo argumento es la columna clave de la tabla padre (`dt.Columns[\"DNI\"]`) y el tercero es la clave foránea en la tabla hija (`dtc.Columns[\"Per_DNI\"]`)."
+        explanation: "El constructor `DataRelation(nombre, columnaPadre, columnaHija)` recibe primero la columna clave de la tabla padre y segundo la columna foránea de la tabla hija, y luego se agrega a `ds.Relations`."
       },
       {
         id: 85, section: 2, block: 9,
-        question: "Tenés el `DataRow drPersona` correspondiente a una persona seleccionada y la relación `drel`. ¿Cómo obtenés todas sus filas hijas de `Contacto`?",
+        question: "Dado un `DataRow filaPadre` de la tabla padre y una `DataRelation rel`, ¿qué método devuelve las filas hijas relacionadas?",
         options: {
-          a: "`DataRow[] contactos = drPersona.GetChildRows(drel);`",
-          b: "`DataRow[] contactos = drPersona.GetParentRows(drel);`",
-          c: "`DataRow[] contactos = dtc.Rows.Find(drPersona);`",
-          d: "`DataRow[] contactos = drel.ChildTable.Select();`"
+          a: "`filaPadre.GetChildRows(rel)`",
+          b: "`filaPadre.GetParentRows(rel)`",
+          c: "`rel.GetChildren(filaPadre)`",
+          d: "`filaPadre.ChildRows`"
         },
         correct: "a",
-        explanation: "`drPersona.GetChildRows(drel)` navega la `DataRelation` desde la fila padre hacia la tabla hija y devuelve el arreglo `DataRow[]` con los registros asociados."
+        explanation: "`filaPadre.GetChildRows(rel)` navega la relación maestro-detalle hacia la tabla hija y devuelve un `DataRow[]`."
       },
       {
         id: 86, section: 2, block: 9,
-        question: "En el evento `SelectionChanged` o `CellClick` de `dataGridView1` (enlazado a `dt` de `Persona`), ¿cómo obtenés el `DataRow` de la fila seleccionada?",
+        question: "Tenés una grilla `dgv` enlazada a un `DataTable` y querés obtener el `DataRow` subyacente de la fila seleccionada `dgv.SelectedRows[0]`. ¿Cómo se hace?",
         options: {
-          a: "<pre class='code-block'>var filaVista = dataGridView1.SelectedRows[0].DataBoundItem as DataRowView;\nDataRow dataRow = filaVista.Row;</pre>",
-          b: "`DataRow dataRow = (DataRow)dataGridView1.SelectedRows[0];`",
-          c: "`DataRow dataRow = dataGridView1.SelectedRows[0].Cells[0].Value as DataRow;`",
-          d: "`DataRow dataRow = dt.NewRow();`"
+          a: "`var row = ((DataRowView)dgv.SelectedRows[0].DataBoundItem).Row;`",
+          b: "`var row = (DataRow)dgv.SelectedRows[0].DataBoundItem;`",
+          c: "`var row = dgv.SelectedRows[0].Tag as DataRow;`",
+          d: "`var row = dgv.Rows[0] as DataRow;`"
         },
         correct: "a",
-        explanation: "Cada fila visual de un `DataGridView` enlazado a un `DataTable` expone en `DataBoundItem` un `DataRowView`, cuya propiedad `.Row` entrega el `DataRow` subyacente."
+        explanation: "Al enlazar un `DataTable` a un `DataGridView`, el `DataBoundItem` de cada fila es un `DataRowView`, cuya propiedad `.Row` expone el `DataRow`."
       },
       {
         id: 87, section: 2, block: 9,
-        question: "En el modelo XML de la cátedra, `dt` tiene 3 columnas: `DNI`, `Nombre`, `Apellido`. ¿Cómo agregás una nueva fila usando `ItemArray` y persistís en el archivo?",
+        question: "En el modelo XML visto en clase, ¿cómo se agrega una fila nueva usando `ItemArray` (asignación posicional) si las columnas son `DNI`, `Nombre`, `Apellido`?",
         options: {
-          a: "<pre class='code-block'>DataRow dr = dt.NewRow();\ndr.ItemArray = new object[] { dni, nombre, apellido };\ndt.Rows.Add(dr);\nGuardar();</pre>",
-          b: "<pre class='code-block'>DataRow dr = dt.NewRow();\ndr.ItemArray = new object[] { dni };\ndt.Rows.Add(dr);</pre>",
-          c: "`dt.Rows.InsertAt(dni, 0);`",
-          d: "`dr.ItemArray.Add(dni);`"
+          a: "`DataRow dr = dt.NewRow(); dr.ItemArray = new object[] { dni, nombre, apellido }; dt.Rows.Add(dr);`",
+          b: "`dt.Rows.Add(dni, nombre, apellido, extra);`",
+          c: "`dr.ItemArray = dni + nombre + apellido;`",
+          d: "`dt.NewRow(dni, nombre, apellido);`"
         },
         correct: "a",
-        explanation: "`dr.ItemArray` recibe un `object[]` con todos los valores de la fila en el orden exacto de las columnas de `dt`, luego se agrega con `dt.Rows.Add(dr)` y se reescribe el XML con `Guardar()`."
+        explanation: "`ItemArray` recibe un arreglo `object[]` con los valores en el mismo orden y cantidad que las columnas definidas en el `DataTable`."
       },
       {
         id: 88, section: 2, block: 9,
-        question: "Querés mostrar en `dataGridView3` los hijos de `dataRowPersona` usando `GetChildRows(drel).CopyToDataTable()`, evitando que explote si esa persona todavía no tiene contactos cargados. ¿Cuál es el código seguro?",
+        question: "¿Qué precaución debés tomar antes de hacer `filaPadre.GetChildRows(rel).CopyToDataTable()`?",
         options: {
-          a: "<pre class='code-block'>DataRow[] hijos = dataRowPersona.GetChildRows(drel);\ndataGridView3.DataSource = hijos.Length > 0 ? hijos.CopyToDataTable() : null;</pre>",
-          b: "`dataGridView3.DataSource = dataRowPersona.GetChildRows(drel).CopyToDataTable();`",
-          c: "`dataGridView3.DataSource = drel.ChildTable.Clone().CopyToDataTable();`",
-          d: "`dataGridView3.Rows.Add(dataRowPersona);`"
+          a: "Verificar que `GetChildRows(rel).Length > 0` (si está vacío, `CopyToDataTable()` lanza `InvalidOperationException`)",
+          b: "Llamar a `ds.AcceptChanges()` antes de consultar",
+          c: "Cerrar el archivo XML con `File.Close()`",
+          d: "Cambiar `ds.EnforceConstraints` a `false`"
         },
         correct: "a",
-        explanation: "`CopyToDataTable()` lanza `InvalidOperationException` si se invoca sobre un arreglo `DataRow[]` de longitud 0. Validar `hijos.Length > 0` evita esa excepción."
+        explanation: "Si el arreglo `DataRow[]` devuelto por `GetChildRows(rel)` no tiene elementos (`Length == 0`), `CopyToDataTable()` lanza una `InvalidOperationException`."
       },
       {
         id: 89, section: 2, block: 9,
-        question: "Si guardaste `Datos.xml` con `XmlWriteMode.IgnoreSchema` en lugar de `WriteSchema`, ¿qué ocurre cuando luego hacés `ds.ReadXml(\"Datos.xml\")` sobre un `DataSet` nuevo?",
+        question: "¿Qué diferencia hay entre `XmlWriteMode.WriteSchema` y `XmlWriteMode.IgnoreSchema`?",
         options: {
-          a: "Se infieren todas las columnas como `string` y se pierden tanto la `PrimaryKey` como las `DataRelation`",
-          b: "Se reconstruyen automáticamente las `DataRelation` y tipos `int`/`DateTime`",
-          c: "No carga ningún dato y deja `ds.Tables.Count == 0`",
-          d: "Convierte el archivo a SQLite"
+          a: "`WriteSchema` incluye el esquema XSD (tipos, claves, relaciones) junto con los datos; `IgnoreSchema` escribe solo los datos sin esquema",
+          b: "`IgnoreSchema` guarda tipos y relaciones y `WriteSchema` solo texto",
+          c: "No hay diferencia en el archivo generado",
+          d: "`WriteSchema` borra el archivo después de leerlo"
         },
         correct: "a",
-        explanation: "Sin el esquema XSD embebido (`WriteSchema`), `ReadXml` en modo `Auto` infiere todas las columnas como texto simple (`string`) y no conoce claves primarias ni relaciones."
+        explanation: "Con `IgnoreSchema` solo se escriben los nodos de datos, por lo que al leer luego se infiere todo como texto y se pierden claves y relaciones definidas."
       },
       {
         id: 90, section: 2, block: 9,
-        question: "Como alternativa a `GetChildRows`, filtrás `dtc` con un `DataView`:<pre class='code-block'>var vista = new DataView(dtc);\nvista.RowFilter = $\"Per_DNI = '{dni}'\";</pre>¿Qué debés hacer si `dni` (o un texto de filtro) pudiera contener una comilla simple `'`?",
+        question: "Si filtrás hijos con un `DataView` usando `RowFilter` sobre `\"Per_DNI\"` cuando el valor puede contener comillas simples, ¿qué cuidado corresponde?",
         options: {
-          a: "Duplicar las comillas simples con `dni.Replace(\"'\", \"''\")`",
-          b: "Reemplazarla por `\\'` con barra invertida",
-          c: "Usar `Regex.Escape(dni)`",
-          d: "No hacer nada, `RowFilter` ignora comillas simples"
+          a: "Escapar comillas simples duplicándolas (`valor.Replace(\"'\", \"''\")`)",
+          b: "Convertir el filtro a mayúsculas con `ToUpper()`",
+          c: "Llamar a `dt.Clear()` antes de filtrar",
+          d: "No se puede usar `RowFilter` con columnas `string`"
         },
         correct: "a",
-        explanation: "En la sintaxis de expresiones de `DataView.RowFilter` / `DataTable.Select`, las comillas simples dentro de un literal de cadena se escapan duplicándolas (`''`)."
+        explanation: "Las expresiones de filtro de `DataView.RowFilter` usan sintaxis tipo SQL donde los literales de texto van entre comillas simples, por lo que cualquier `'` interno debe duplicarse (`''`)."
       },
 
-      // Bloque P5: Implementación Regex y Controles Personalizados (91-100)
+      // Bloque P5 (91-100): Implementación Regex y Controles Personalizados
       {
         id: 91, section: 2, block: 10,
-        question: "Necesitás validar que una cadena completa sea una patente argentina de formato anterior (`3` letras mayúsculas seguidas de `3` dígitos, ej. `\"EKK344\"`). ¿Qué código en C# es correcto?",
+        question: "¿Qué expresión regular valida una cadena completa de patente formato anterior (`3` letras mayúsculas seguidas de `3` dígitos, ej. `EKK344`)?",
         options: {
-          a: "`bool ok = Regex.IsMatch(patente, @\"^[A-Z]{3}\\d{3}$\");`",
-          b: "`bool ok = Regex.IsMatch(patente, @\"[A-Z]{3}\\d{3}\");`",
-          c: "`bool ok = Regex.IsMatch(patente, @\"^\\d{3}[A-Z]{3}$\");`",
-          d: "`bool ok = Regex.IsMatch(patente, @\"^[A-Z]{2}\\d{3}[A-Z]{2}$\");`"
+          a: "`^[A-Z]{3}\\d{3}$`",
+          b: "`[A-Z]{3}\\d{3}` (sin anclas de inicio y fin)",
+          c: "`^\\d{3}[A-Z]{3}$`",
+          d: "`^[a-z]{3}\\d{3}$`"
         },
         correct: "a",
-        explanation: "`^[A-Z]{3}\\d{3}$` ancla inicio (`^`) y fin (`$`) exigiendo exactamente 3 letras mayúsculas y 3 dígitos (sin las anclas aceptaría `\"XXXEKK344YYY\"`)."
+        explanation: "Las anclas `^` y `$` garantizan que toda la cadena cumpla exactamente el formato de 3 letras mayúsculas `[A-Z]{3}` y 3 dígitos `\\d{3}`."
       },
       {
         id: 92, section: 2, block: 10,
-        question: "Dado un texto con varios precios (ej. `\"Total: 1500,50 y envío 300\"`), ¿qué código extrae todas las coincidencias de importes (enteros o con 2 decimales tras coma)?",
+        question: "Querés extraer todas las ocurrencias de importes numéricos con decimales opcionales con coma (ej. `1500` o `1500,50`) de un texto usando `Regex.Matches`. ¿Qué patrón encaja con el ejemplo del anexo?",
         options: {
-          a: "<pre class='code-block'>MatchCollection mc = Regex.Matches(texto, @\"\\d+(,\\d{2})?\");\nforeach (Match m in mc) { Console.WriteLine(m.Value); }</pre>",
-          b: "`Match m = Regex.Match(texto, @\"^\\d+,\\d{2}$\");`",
-          c: "`string[] partes = Regex.Split(texto, @\"\\d+\");`",
-          d: "`bool hay = Regex.IsMatch(texto, @\"^\\d+$\");`"
+          a: "`@\"\\d+(,\\d{2})?\"`",
+          b: "`@\"^[0-9]$\"`",
+          c: "`@\"\\s+\"`",
+          d: "`@\"^\\w+$\"`"
         },
         correct: "a",
-        explanation: "`Regex.Matches` con el patrón `@\"\\d+(,\\d{2})?\"` encuentra todas las ocurrencias de uno o más dígitos seguidos opcionalmente por coma y dos dígitos."
+        explanation: "`\\d+` captura la parte entera y `(,\\d{2})?` hace opcional la coma decimal seguida de dos dígitos, sin anclas `^`/`$` para poder extraer múltiples importes dentro de un texto."
       },
       {
         id: 93, section: 2, block: 10,
-        question: "Observá este código con grupos con nombre:<pre class='code-block'>Regex rx = new Regex(@\"^(?<dia>\\d{2})/(?<mes>\\d{2})/(?<anio>\\d{4})$\");\nMatch m = rx.Match(\"21/08/2026\");</pre>Si `m.Success` es `true`, ¿cómo extraés el año como entero?",
+        question: "Tenés `Regex rx = new Regex(@\"^(?<dia>\\d{2})/(?<mes>\\d{2})/(?<anio>\\d{4})$\");` y `Match m = rx.Match(\"21/08/2026\");`. Si `m.Success` es `true`, ¿cómo obtenés el año como `int`?",
         options: {
-          a: "`int anio = int.Parse(m.Groups[\"anio\"].Value);`",
-          b: "`int anio = int.Parse(m.Groups[0].Value);`",
-          c: "`int anio = m.Groups[\"anio\"].Index;`",
-          d: "`int anio = int.Parse(m.Value);`"
+          a: "`int.Parse(m.Groups[\"anio\"].Value)`",
+          b: "`int.Parse(m.Groups[0].Value)`",
+          c: "`int.Parse(m.Captures[\"anio\"].Value)`",
+          d: "`m.Groups[\"anio\"].Index`"
         },
         correct: "a",
-        explanation: "Los grupos nombrados `(?<anio>...)` se acceden por clave en `m.Groups[\"anio\"].Value` (mientras que `m.Groups[0].Value` contiene toda la fecha `\"21/08/2026\"`)."
+        explanation: "Los grupos con nombre `(?<nombre>...)` se indexan en `m.Groups[\"nombre\"].Value` y luego se parsean al tipo requerido."
       },
       {
         id: 94, section: 2, block: 10,
-        question: "Tenés cadenas con formato `\"Apellido, Nombre\"` (ej. `\"Perez, Juan\"`) y querés convertirlas a `\"Nombre Apellido\"` (`\"Juan Perez\"`) usando `Regex.Replace`. ¿Cuál es la implementación correcta?",
+        question: "Querés reordenar `\"Perez, Juan\"` a `\"Juan Perez\"` usando `Regex.Replace`. ¿Cuál es la llamada correcta?",
         options: {
-          a: "`string r = Regex.Replace(\"Perez, Juan\", @\"^(\\w+),\\s*(\\w+)$\", \"$2 $1\");`",
-          b: "`string r = Regex.Replace(\"Perez, Juan\", @\"^(\\w+),\\s*(\\w+)$\", \"$1 $2\");`",
-          c: "`string r = Regex.Replace(\"Perez, Juan\", @\"(\\w+)\", \"$0\");`",
-          d: "`string r = Regex.Replace(\"Perez, Juan\", \", \", \"$2$1\");`"
+          a: "`Regex.Replace(\"Perez, Juan\", @\"^(\\w+),\\s*(\\w+)$\", \"$2 $1\")`",
+          b: "`Regex.Replace(\"Perez, Juan\", @\"^(\\w+),\\s*(\\w+)$\", \"$1 $2\")`",
+          c: "`Regex.Replace(\"Perez, Juan\", \",\", \" \")`",
+          d: "`Regex.IsMatch(\"Perez, Juan\", \"$2 $1\")`"
         },
         correct: "a",
-        explanation: "El primer grupo `(\\w+)` captura `\"Perez\"` (`$1`) y el segundo `(\\w+)` captura `\"Juan\"` (`$2`). En la cadena de reemplazo, `\"$2 $1\"` invierte el orden a `\"Juan Perez\"`."
+        explanation: "El primer grupo `(\\w+)` captura `\"Perez\"` (`$1`) y el segundo captura `\"Juan\"` (`$2`), por lo que la plantilla de reemplazo `\"$2 $1\"` invierte el orden."
       },
       {
         id: 95, section: 2, block: 10,
-        question: "Un usuario escribe `\"(oferta) $50.00\"` en `txtBuscar` y querés comprobar si aparece literalmente (sin distinguir mayúsculas/minúsculas) dentro de `descripcion`. ¿Qué código evita excepciones por metacaracteres?",
+        question: "Un usuario ingresa en un `TextBox` de búsqueda el texto `\"[test]\"` y querés buscarlo literalmente dentro de una cadena sin que `[` o `]` rompan la expresión regular. ¿Cómo lo hacés?",
         options: {
-          a: "`bool hay = Regex.IsMatch(descripcion, Regex.Escape(txtBuscar.Text), RegexOptions.IgnoreCase);`",
-          b: "`bool hay = Regex.IsMatch(descripcion, txtBuscar.Text, RegexOptions.IgnoreCase);`",
-          c: "`bool hay = Regex.IsMatch(Regex.Escape(descripcion), txtBuscar.Text);`",
-          d: "`bool hay = Regex.Unescape(txtBuscar.Text) == descripcion;`"
+          a: "`Regex.IsMatch(texto, Regex.Escape(txtBuscar.Text))`",
+          b: "`Regex.IsMatch(texto, txtBuscar.Text)`",
+          c: "`Regex.Replace(texto, txtBuscar.Text, \"\")`",
+          d: "`Regex.Split(texto, txtBuscar.Text)`"
         },
         correct: "a",
-        explanation: "`Regex.Escape(txtBuscar.Text)` escapa los paréntesis, el signo `$` y el punto `.` ingresados por el usuario para que sean tratados como literales."
+        explanation: "`Regex.Escape(...)` escapa automáticamente los corchetes y cualquier otro metacarácter para que se busquen de forma literal."
       },
       {
         id: 96, section: 2, block: 10,
-        question: "En un control compuesto `public partial class CampoTexto : UserControl` que contiene un `Label` privado `lblTitulo` y un `TextBox` privado `txtValor`, ¿cómo exponés la propiedad `Valor` con atributos de diseño?",
+        question: "Estás construyendo un `UserControl` compuesto llamado `UcCampoTexto` con `lblTitulo` y `txtValor` (ambos privados). ¿Cómo exponés el texto del `TextBox` hacia el formulario?",
         options: {
-          a: "<pre class='code-block'>[Category(\"Datos\"), Description(\"Valor ingresado\"), DefaultValue(\"\")]\npublic string Valor { get => txtValor.Text; set => txtValor.Text = value; }</pre>",
-          b: "`public TextBox Valor => txtValor;` (exponiendo el control interno directamente)",
-          c: "`private string Valor { get; set; }`",
-          d: "Cambiando `txtValor` a `public static`"
+          a: "Mediante una propiedad pública en `UcCampoTexto` (ej. `public string Valor { get => txtValor.Text; set => txtValor.Text = value; }`)",
+          b: "Cambiando `txtValor` a `public` en `Designer.cs`",
+          c: "Leyendo `this.Controls[1].Text` desde el formulario",
+          d: "No se puede exponer el texto de un control interno"
         },
         correct: "a",
-        explanation: "Para mantener el encapsulamiento, `txtValor` queda privado y se expone una propiedad pública `Valor` decorada con `[Category]`, `[Description]` y `[DefaultValue]`."
+        explanation: "Encapsular los controles internos como privados y exponer únicamente propiedades y eventos públicos mantiene bajo acoplamiento y oculta la estructura interna del `UserControl`."
       },
       {
         id: 97, section: 2, block: 10,
-        question: "En un control ampliado `public class TextBoxRegex : TextBox` con propiedad `EsValido`, querés que al salir del foco (`OnValidating`) se pinte de rosa claro y cancele la salida si es inválido. ¿Cuál es la implementación correcta?",
+        question: "En un control ampliado `public class TextBoxRegex : TextBox`, sobrescribís `OnValidating(CancelEventArgs e)` para impedir que pierda el foco si `!EsValido`. ¿Qué escribís en `OnValidating`?",
         options: {
-          a: "<pre class='code-block'>protected override void OnValidating(CancelEventArgs e)\n{\n    base.OnValidating(e);\n    e.Cancel = !EsValido;\n    BackColor = EsValido ? SystemColors.Window : Color.MistyRose;\n}</pre>",
-          b: "<pre class='code-block'>protected override void OnValidating(CancelEventArgs e)\n{\n    e.Handled = true;\n}</pre>",
-          c: "`protected override void OnPaint(PaintEventArgs e) { e.Cancel = true; }`",
-          d: "`this.Validating += (s, e) => this.Close();`"
+          a: "`base.OnValidating(e); e.Cancel = !EsValido;`",
+          b: "`e.Handled = true;`",
+          c: "`this.Close();`",
+          d: "`Invalidate();`"
         },
         correct: "a",
-        explanation: "Se llama primero a `base.OnValidating(e)` para disparar los eventos externos, luego `e.Cancel = !EsValido` retiene el foco si falla la validación, y se actualiza `BackColor`."
+        explanation: "En `OnValidating(CancelEventArgs e)`, llamar a `base.OnValidating(e)` dispara el evento para suscriptores externos y asignar `e.Cancel = true` impide que el control pierda el foco."
       },
       {
         id: 98, section: 2, block: 10,
-        question: "En un `TextBoxNumerico : TextBox`, querés impedir que el usuario escriba letras o símbolos, permitiendo solo dígitos y teclas de control (como Backspace). ¿Cómo sobrescribís `OnKeyPress`?",
+        question: "En un control ampliado `TextBoxSoloDigitos : TextBox`, querés bloquear caracteres que no sean dígitos ni teclas de control (`BackSpace`, etc.) en `OnKeyPress(KeyPressEventArgs e)`. ¿Qué escribís?",
         options: {
-          a: "<pre class='code-block'>protected override void OnKeyPress(KeyPressEventArgs e)\n{\n    base.OnKeyPress(e);\n    if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))\n        e.Handled = true;\n}</pre>",
-          b: "<pre class='code-block'>protected override void OnKeyPress(KeyPressEventArgs e)\n{\n    if (char.IsDigit(e.KeyChar)) e.Handled = true;\n}</pre>",
-          c: "`protected override void OnKeyDown(KeyEventArgs e) { e.Cancel = true; }`",
-          d: "`this.ReadOnly = true;`"
+          a: "`base.OnKeyPress(e); if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) e.Handled = true;`",
+          b: "`e.Cancel = true;`",
+          c: "`this.Text = \"\";`",
+          d: "`e.Handled = false;`"
         },
         correct: "a",
-        explanation: "Cuando `e.Handled = true` en `OnKeyPress`, WinForms descarta el carácter pulsado. Se permite pasar si `char.IsControl(e.KeyChar)` (Backspace, etc.) o `char.IsDigit(e.KeyChar)` es verdadero."
+        explanation: "Al marcar `e.Handled = true` en `KeyPressEventArgs` cuando no es tecla de control ni dígito, Windows Forms descarta la pulsación antes de dibujarla en el `TextBox`."
       },
       {
         id: 99, section: 2, block: 10,
-        question: "Estás implementando un control personalizado `public class Led : Control`. Completá el setter de `Encendido` y el dibujo en `OnPaint`:<pre class='code-block'>public bool Encendido\n{\n    get => encendido;\n    set { if (encendido != value) { encendido = value; /* 1 */ } }\n}\nprotected override void OnPaint(PaintEventArgs e)\n{\n    base.OnPaint(e);\n    /* 2: dibujar círculo con SolidBrush */\n}</pre>",
+        question: "Creás un control gráfico heredando de `Control` (`public class Semaforo : Control`) con una propiedad `Color ColorLuz`. Al cambiar `ColorLuz`, querés que se redibuje el control. ¿Qué hacés en el setter?",
         options: {
-          a: "1: `Invalidate();` · 2: `using (Brush b = new SolidBrush(encendido ? colorEncendido : Color.DimGray)) { e.Graphics.FillEllipse(b, 1, 1, Width - 3, Height - 3); }`",
-          b: "1: `OnPaint(null);` · 2: `Graphics g = new Graphics(); g.FillEllipse(...);`",
-          c: "1: `GC.Collect();` · 2: `Brush b = new SolidBrush(Color.Red);` (sin `using` ni `Dispose`)",
-          d: "1: `this.Hide();` · 2: `MessageBox.Show(\"LED\");`"
+          a: "Llamar a `Invalidate();` (y en `OnPaint(PaintEventArgs e)` usar `e.Graphics` y liberar `Pen`/`Brush` con `using`)",
+          b: "Crear `new Graphics()` y llamar a `OnPaint(null)`",
+          c: "Modificar `ControlStyles.FixedWidth`",
+          d: "Llamar a `Application.DoEvents()` en bucle"
         },
         correct: "a",
-        explanation: "En el setter se llama a `Invalidate()` para encolar el repintado, y dentro de `OnPaint` se dibuja sobre `e.Graphics` usando medidas relativas (`Width`, `Height`) y liberando el `SolidBrush` con `using`."
+        explanation: "`Invalidate()` solicita al sistema operativo que invoque `OnPaint` de forma segura, donde se dibuja sobre `e.Graphics` liberando recursos GDI+ con `using`."
       },
       {
         id: 100, section: 2, block: 10,
-        question: "Querés armar una grilla de formulario adaptable en Windows Forms con una columna de etiquetas ajustadas a su texto y una columna de campos que ocupe el `100%` del ancho restante. ¿Cómo configurás `TableLayoutPanel`?",
+        question: "En un formulario o `UserControl` adaptable (responsive) en Windows Forms, ¿cómo lográs que una grilla o panel ocupe todo el espacio disponible dentro de su contenedor y que las etiquetas no corten su texto?",
         options: {
-          a: "<pre class='code-block'>var tabla = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };\ntabla.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));\ntabla.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));\ntabla.Controls.Add(new Label { Text = \"Nombre\", AutoSize = true }, 0, 0);\ntabla.Controls.Add(new TextBox { Dock = DockStyle.Fill }, 1, 0);</pre>",
-          b: "`tabla.Dock = DockStyle.None; label.Location = new Point(120, 45); textBox.Width = 350;`",
-          c: "`tabla.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50));` en ambas columnas",
-          d: "`textBox.Dock = DockStyle.Top; label.Dock = DockStyle.Fill;`"
+          a: "Usando `Dock = DockStyle.Fill` en la grilla/panel y `AutoSize = true` en las etiquetas (combinado con `TableLayoutPanel` / `FlowLayoutPanel` y `Anchor`)",
+          b: "Fijando `Location` y `Size` en píxeles fijos para 1920x1080",
+          c: "Usando `Visible = false` en los controles secundarios",
+          d: "Deshabilitando `AutoScaleMode`"
         },
         correct: "a",
-        explanation: "Usar `TableLayoutPanel` con `Dock = DockStyle.Fill`, primera columna `SizeType.AutoSize` para etiquetas con `AutoSize = true` y segunda columna `SizeType.Percent` al `100F` con controles `Dock = DockStyle.Fill` logra un diseño totalmente adaptativo sin píxeles fijos."
+        explanation: "Combinar contenedores dinámicos (`TableLayoutPanel`, `FlowLayoutPanel`), `Dock = DockStyle.Fill`, `Anchor` y `AutoSize = true` evita posiciones absolutas y adapta la interfaz a cualquier resolución o DPI."
       }
     ];
 
-    // Estado persistente
+    const LETTERS = ['a', 'b', 'c', 'd'];
+
+    // Algoritmo Fisher-Yates para mezclar un array sin sesgo
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Genera un mapeo aleatorio de opciones para todas las preguntas
+    // Retorna: { [questionId]: { options: { a, b, c, d }, correct: 'a'|'b'|'c'|'d' } }
+    function buildShuffledMap() {
+      const map = {};
+      RAW_QUESTIONS.forEach(q => {
+        const entries = LETTERS.map(origLetter => ({
+          text: q.options[origLetter],
+          isCorrect: origLetter === q.correct
+        }));
+        const mixed = shuffleArray(entries);
+        const newOptions = {};
+        let newCorrect = 'a';
+        LETTERS.forEach((newLetter, idx) => {
+          newOptions[newLetter] = mixed[idx].text;
+          if (mixed[idx].isCorrect) {
+            newCorrect = newLetter;
+          }
+        });
+        map[q.id] = {
+          options: newOptions,
+          correct: newCorrect
+        };
+      });
+      return map;
+    }
+
+    // Estado de la aplicación
     let state = {
-      section: 1,         // 1 | 2
-      mode: 'instant',    // 'instant' | 'exam'
+      activeSection: 1, // 1 | 2
+      mode: 'instant', // 'instant' | 'exam'
       selectedBlock: 'all', // 'all' | 1..10
       wrongOnly: false,
-      examSubmitted: { 1: false, 2: false },
-      answers: {}         // { questionId: 'a'|'b'|'c'|'d' }
+      examSubmitted: false,
+      answers: {}, // { [questionId]: 'a'|'b'|'c'|'d' }
+      shuffledMap: null
     };
 
     function loadState() {
@@ -1511,26 +1542,40 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            state = {
-              ...state,
-              ...parsed,
-              examSubmitted: { 1: false, 2: false, ...(parsed.examSubmitted || {}) },
-              answers: parsed.answers || {}
-            };
+          if (parsed && parsed.shuffledMap && Object.keys(parsed.shuffledMap).length === RAW_QUESTIONS.length) {
+            state = { ...state, ...parsed };
+            return;
           }
         }
       } catch (e) {
         console.warn('No se pudo leer localStorage:', e);
       }
+      state.shuffledMap = buildShuffledMap();
+      saveState();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeSection: state.activeSection,
+          mode: state.mode,
+          selectedBlock: state.selectedBlock,
+          answers: state.answers,
+          shuffledMap: state.shuffledMap
+        }));
       } catch (e) {
         console.warn('No se pudo guardar en localStorage:', e);
       }
+    }
+
+    // Devuelve la pregunta enriquecida con sus opciones ya mezcladas
+    function getQuestionView(q) {
+      const mapped = state.shuffledMap[q.id];
+      return {
+        ...q,
+        options: mapped.options,
+        correct: mapped.correct
+      };
     }
 
     function formatRichText(text) {
@@ -1552,42 +1597,36 @@
     }
 
     function getFilteredQuestions() {
-      return QUESTIONS.filter(q => {
-        if (q.section !== state.section) return false;
-        if (state.selectedBlock !== 'all' && q.block !== state.selectedBlock) return false;
-        if (state.wrongOnly) {
-          const userAns = state.answers[q.id];
-          return userAns && userAns !== q.correct;
-        }
-        return true;
-      });
+      return RAW_QUESTIONS
+        .map(getQuestionView)
+        .filter(q => {
+          if (q.section !== state.activeSection) return false;
+          if (state.selectedBlock !== 'all' && q.block !== state.selectedBlock) return false;
+          if (state.wrongOnly) {
+            const userAns = state.answers[q.id];
+            return userAns && userAns !== q.correct;
+          }
+          return true;
+        });
     }
 
     function renderSectionTabs() {
-      const sec1Qs = QUESTIONS.filter(q => q.section === 1);
-      const sec2Qs = QUESTIONS.filter(q => q.section === 2);
-      const sec1Ans = sec1Qs.filter(q => Boolean(state.answers[q.id])).length;
-      const sec2Ans = sec2Qs.filter(q => Boolean(state.answers[q.id])).length;
+      const tab1 = document.getElementById('tab-sec-1');
+      const tab2 = document.getElementById('tab-sec-2');
 
-      document.getElementById('tab-sec-1-badge').textContent = `${sec1Ans}/${sec1Qs.length}`;
-      document.getElementById('tab-sec-2-badge').textContent = `${sec2Ans}/${sec2Qs.length}`;
-
-      const t1 = document.getElementById('tab-sec-1');
-      const t2 = document.getElementById('tab-sec-2');
-
-      if (state.section === 1) {
-        t1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-gradient-to-r from-cyan-500/20 to-sky-500/15 text-cyan-200 border-cyan-500/50 shadow-sm';
-        t2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-slate-900/80 text-slate-400 hover:text-slate-200 border-slate-800';
+      if (state.activeSection === 1) {
+        tab1.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-cyan-500/15 to-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/10';
+        tab2.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700';
       } else {
-        t2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-gradient-to-r from-violet-500/20 to-fuchsia-500/15 text-violet-200 border-violet-500/50 shadow-sm';
-        t1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border cursor-pointer bg-slate-900/80 text-slate-400 hover:text-slate-200 border-slate-800';
+        tab1.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700';
+        tab2.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-violet-500/15 to-slate-900 border-violet-500/50 shadow-lg shadow-violet-500/10';
       }
     }
 
     function renderFilters() {
       const container = document.getElementById('block-filters');
-      const sectionBlocks = BLOCKS.filter(b => b.section === state.section);
-      const sectionTotal = QUESTIONS.filter(q => q.section === state.section).length;
+      const sectionBlocks = BLOCKS.filter(b => b.section === state.activeSection);
+      const secTotal = RAW_QUESTIONS.filter(q => q.section === state.activeSection).length;
 
       let html = `
         <button onclick="setBlock('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
@@ -1595,12 +1634,12 @@
             ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50'
             : 'bg-slate-900/90 text-slate-400 hover:text-slate-200 border border-slate-800'
         }">
-          Todos en esta sección (${sectionTotal})
+          Todos (${secTotal})
         </button>
       `;
 
       sectionBlocks.forEach(b => {
-        const count = QUESTIONS.filter(q => q.block === b.id).length;
+        const count = RAW_QUESTIONS.filter(q => q.block === b.id).length;
         const active = state.selectedBlock === b.id;
         html += `
           <button onclick="setBlock(${b.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
@@ -1616,91 +1655,63 @@
       container.innerHTML = html;
     }
 
-    function updateModeUI() {
-      const btnInstant = document.getElementById('btn-mode-instant');
-      const btnExam = document.getElementById('btn-mode-exam');
-      const btnGrade = document.getElementById('btn-grade-exam');
-      const bottomBar = document.getElementById('bottom-exam-bar');
-      const helper = document.getElementById('mode-helper-text');
-      const isSubmitted = Boolean(state.examSubmitted[state.section]);
-
-      if (state.mode === 'instant') {
-        btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer';
-        btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
-        btnGrade.classList.add('hidden');
-        bottomBar.classList.add('hidden');
-        helper.textContent = 'Ves la explicación técnica apenas elegís una opción.';
-      } else {
-        btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer';
-        btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
-        if (!isSubmitted) {
-          btnGrade.classList.remove('hidden');
-          bottomBar.classList.remove('hidden');
-          helper.textContent = 'Respondé libremente y corregí todo junto al finalizar la sección.';
-        } else {
-          btnGrade.classList.add('hidden');
-          bottomBar.classList.add('hidden');
-          helper.textContent = 'Simulacro corregido. Revisá tus respuestas y el diagnóstico.';
-        }
-      }
-
-      const btnWrong = document.getElementById('btn-review-wrong');
-      btnWrong.textContent = state.wrongOnly ? 'Mostrar todas de la sección' : 'Repasar solo incorrectas';
-    }
-
     function updateStats() {
-      const visible = getFilteredQuestions();
-      const total = visible.length;
-      let answered = 0;
-      let correct = 0;
-      let incorrect = 0;
+      const allViews = RAW_QUESTIONS.map(getQuestionView);
+      let globalAnswered = 0;
+      let globalCorrect = 0;
+      let globalIncorrect = 0;
+      let sec1Answered = 0;
+      let sec2Answered = 0;
 
-      visible.forEach(q => {
+      allViews.forEach(q => {
         const ans = state.answers[q.id];
         if (ans) {
-          answered++;
-          if (ans === q.correct) correct++;
-          else incorrect++;
+          globalAnswered++;
+          if (q.section === 1) sec1Answered++;
+          else sec2Answered++;
+
+          if (ans === q.correct) globalCorrect++;
+          else globalIncorrect++;
         }
       });
 
-      const globalAnswered = Object.keys(state.answers).length;
-      document.getElementById('stat-answered').textContent = answered;
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-global').textContent = globalAnswered;
+      const visible = getFilteredQuestions();
+      const visibleAnswered = visible.filter(q => Boolean(state.answers[q.id])).length;
 
-      const secQs = QUESTIONS.filter(q => q.section === state.section);
-      const secAnsCount = secQs.filter(q => Boolean(state.answers[q.id])).length;
-      document.getElementById('bottom-answered').textContent = secAnsCount;
-      document.getElementById('bottom-total').textContent = secQs.length;
+      document.getElementById('stat-answered').textContent = globalAnswered;
+      document.getElementById('sec1-badge').textContent = `${sec1Answered}/50`;
+      document.getElementById('sec2-badge').textContent = `${sec2Answered}/50`;
+      document.getElementById('bottom-answered').textContent = visibleAnswered;
+      document.getElementById('bottom-total').textContent = visible.length;
 
-      const showLiveScore = state.mode === 'instant' || Boolean(state.examSubmitted[state.section]);
-      document.getElementById('stat-correct').textContent = showLiveScore ? correct : '—';
-      document.getElementById('stat-incorrect').textContent = showLiveScore ? incorrect : '—';
+      const showLiveScore = state.mode === 'instant' || state.examSubmitted;
+      const gradePct = globalAnswered > 0 ? Math.round((globalCorrect / globalAnswered) * 100) : 0;
 
-      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('stat-correct').textContent = showLiveScore ? globalCorrect : '—';
+      document.getElementById('stat-incorrect').textContent = showLiveScore ? globalIncorrect : '—';
+      document.getElementById('stat-grade').textContent = showLiveScore ? `${gradePct}%` : '—';
+
+      const pct = Math.round((globalAnswered / RAW_QUESTIONS.length) * 100);
       document.getElementById('progress-bar').style.width = `${pct}%`;
 
-      renderSectionTabs();
-
-      if (!document.getElementById('results-panel').classList.contains('hidden')) {
-        renderResultsPanel();
-      } else if (state.mode === 'instant' && secAnsCount === secQs.length && secQs.length > 0) {
-        // Abrir diagnóstico automáticamente al completar las 50 de la sección
-        renderResultsPanel();
+      // Mostrar botón de repaso de incorrectas si existe al menos 1 error visible/revelado
+      const btnWrongTop = document.getElementById('btn-review-wrong');
+      if (showLiveScore && globalIncorrect > 0) {
+        btnWrongTop.classList.remove('hidden');
+      } else {
+        btnWrongTop.classList.add('hidden');
       }
     }
 
     function renderQuestions() {
       const container = document.getElementById('questions-container');
       const visible = getFilteredQuestions();
-      const isSectionSubmitted = Boolean(state.examSubmitted[state.section]);
 
       if (visible.length === 0) {
         container.innerHTML = `
           <div class="glass-card rounded-2xl p-8 text-center space-y-3">
             <p class="text-lg font-bold text-white">No hay preguntas para mostrar con este filtro</p>
-            <p class="text-sm text-slate-400">Probá quitando el filtro de "Repasar solo incorrectas" o seleccionando todos los bloques de la sección.</p>
+            <p class="text-sm text-slate-400">Probá quitando el filtro de "Repasar solo incorrectas" o seleccionando todos los bloques.</p>
             <button onclick="clearFilters()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer">
               Ver todas las preguntas de la sección
             </button>
@@ -1719,11 +1730,7 @@
           const bInfo = BLOCKS.find(b => b.id === q.block);
           html += `
             <div class="pt-2 pb-1 flex items-center gap-3">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold ${
-                q.section === 1
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                  : 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-              }">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 shrink-0">
                 ${bInfo.short}
               </span>
               <h2 class="text-base sm:text-lg font-bold text-slate-200">${bInfo.title}</h2>
@@ -1733,7 +1740,7 @@
         }
 
         const userAns = state.answers[q.id];
-        const reveal = Boolean(userAns) && (state.mode === 'instant' || isSectionSubmitted);
+        const reveal = Boolean(userAns) && (state.mode === 'instant' || state.examSubmitted);
         const isCorrect = userAns === q.correct;
 
         let cardBorder = 'border-slate-800/90';
@@ -1746,13 +1753,11 @@
         html += `
           <article id="q-card-${q.id}" class="glass-card rounded-2xl p-5 sm:p-6 border ${cardBorder} transition-all">
             <div class="flex items-start justify-between gap-3 mb-3.5">
-              <div class="flex items-start gap-3">
-                <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold ${
-                  q.section === 1 ? 'text-cyan-400' : 'text-violet-400'
-                }">
+              <div class="flex items-start gap-3 flex-1 min-w-0">
+                <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-cyan-400">
                   ${q.id}
                 </span>
-                <div class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
+                <div class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed flex-1 min-w-0">
                   ${formatRichText(q.question)}
                 </div>
               </div>
@@ -1772,7 +1777,7 @@
             </div>
 
             <div class="grid grid-cols-1 gap-2.5 mt-4">
-              ${['a', 'b', 'c', 'd'].map(letter => {
+              ${LETTERS.map(letter => {
                 const isSelected = userAns === letter;
                 const isRightOption = q.correct === letter;
                 let btnClasses = 'bg-slate-900/80 hover:bg-slate-800/90 border-slate-800 text-slate-300';
@@ -1794,7 +1799,7 @@
                   letterBadgeClasses = 'bg-cyan-500 text-slate-950 border-cyan-400 font-extrabold';
                 }
 
-                const disabledAttr = (state.mode === 'instant' && Boolean(userAns)) || isSectionSubmitted ? 'disabled' : '';
+                const disabledAttr = (state.mode === 'instant' && Boolean(userAns)) || state.examSubmitted ? 'disabled' : '';
 
                 return `
                   <button
@@ -1805,7 +1810,7 @@
                     <span class="shrink-0 w-6 h-6 rounded-md border flex items-center justify-center text-xs uppercase ${letterBadgeClasses}">
                       ${letter}
                     </span>
-                    <span class="text-xs sm:text-sm leading-relaxed flex-1">
+                    <span class="text-xs sm:text-sm leading-relaxed flex-1 min-w-0">
                       ${formatRichText(q.options[letter])}
                     </span>
                   </button>
@@ -1816,11 +1821,11 @@
             ${reveal ? `
               <div class="mt-4 p-4 rounded-xl bg-slate-950/90 border ${isCorrect ? 'border-emerald-500/30' : 'border-violet-500/35'} space-y-1">
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-400' : 'text-violet-300'}">
-                  <span>Fundamento técnico (Cátedra LUG)</span>
+                  <span>Fundamento técnico · Cátedra LUG</span>
                 </div>
-                <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   ${formatRichText(q.explanation)}
-                </div>
+                </p>
               </div>
             ` : ''}
           </article>
@@ -1832,23 +1837,25 @@
     }
 
     function selectOption(questionId, letter) {
-      const q = QUESTIONS.find(item => item.id === questionId);
-      if (!q) return;
-      if (state.examSubmitted[q.section]) return;
+      if (state.examSubmitted) return;
       if (state.mode === 'instant' && state.answers[questionId]) return;
 
       state.answers[questionId] = letter;
       saveState();
       renderQuestions();
+
+      if (!document.getElementById('results-panel').classList.contains('hidden')) {
+        renderResultsPanel();
+      }
     }
 
-    function setSection(sec) {
-      if (state.section === sec) return;
-      state.section = sec;
+    function setSection(sectionId) {
+      state.activeSection = sectionId;
       state.selectedBlock = 'all';
       state.wrongOnly = false;
+      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
       saveState();
-      updateModeUI();
+      renderSectionTabs();
       renderFilters();
       renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1857,9 +1864,31 @@
     function setMode(newMode) {
       if (state.mode === newMode) return;
       state.mode = newMode;
+      state.examSubmitted = false;
       state.wrongOnly = false;
+      document.getElementById('results-panel').classList.add('hidden');
+
+      const btnInstant = document.getElementById('btn-mode-instant');
+      const btnExam = document.getElementById('btn-mode-exam');
+      const btnGrade = document.getElementById('btn-grade-exam');
+      const bottomBar = document.getElementById('bottom-exam-bar');
+      const helper = document.getElementById('mode-helper-text');
+
+      if (newMode === 'instant') {
+        btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer';
+        btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
+        btnGrade.classList.add('hidden');
+        bottomBar.classList.add('hidden');
+        helper.textContent = 'Opciones mezcladas aleatoriamente. Ves la explicación apenas elegís.';
+      } else {
+        btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer';
+        btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
+        btnGrade.classList.remove('hidden');
+        bottomBar.classList.remove('hidden');
+        helper.textContent = 'Respondé libremente y corregí todo junto al finalizar.';
+      }
+
       saveState();
-      updateModeUI();
       renderQuestions();
     }
 
@@ -1873,41 +1902,43 @@
     function clearFilters() {
       state.selectedBlock = 'all';
       state.wrongOnly = false;
+      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
       saveState();
-      updateModeUI();
       renderFilters();
       renderQuestions();
     }
 
-    function gradeExam() {
-      state.examSubmitted[state.section] = true;
-      saveState();
-      updateModeUI();
-      renderQuestions();
-      renderResultsPanel();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleDiagnosticPanel() {
+    function toggleDiagnostic() {
       const panel = document.getElementById('results-panel');
       if (panel.classList.contains('hidden')) {
         renderResultsPanel();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         panel.classList.add('hidden');
       }
+    }
+
+    function gradeExam() {
+      state.examSubmitted = true;
+      document.getElementById('bottom-exam-bar').classList.add('hidden');
+      renderQuestions();
+      renderResultsPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderResultsPanel() {
       const panel = document.getElementById('results-panel');
       panel.classList.remove('hidden');
 
+      const allViews = RAW_QUESTIONS.map(getQuestionView);
       let totalCorrect = 0;
       let sec1Correct = 0;
       let sec2Correct = 0;
+      const dist = { a: 0, b: 0, c: 0, d: 0 };
       const wrongList = [];
 
-      QUESTIONS.forEach(q => {
+      allViews.forEach(q => {
+        dist[q.correct]++;
         const ans = state.answers[q.id];
         if (ans === q.correct) {
           totalCorrect++;
@@ -1918,65 +1949,61 @@
         }
       });
 
-      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
-      document.getElementById('res-score').textContent = `${totalCorrect}/${QUESTIONS.length}`;
+      const pct = Math.round((totalCorrect / RAW_QUESTIONS.length) * 100);
+      document.getElementById('res-score').textContent = `${totalCorrect}/${RAW_QUESTIONS.length}`;
       document.getElementById('res-percent').textContent = `(${pct}%)`;
-      document.getElementById('res-subscores').textContent =
-        `Sección 1 (Teoría): ${sec1Correct}/50 (${Math.round((sec1Correct / 50) * 100)}%)  ·  Sección 2 (Práctica C#): ${sec2Correct}/50 (${Math.round((sec2Correct / 50) * 100)}%)`;
+      document.getElementById('res-sec1').textContent = `${sec1Correct}/50`;
+      document.getElementById('res-sec2').textContent = `${sec2Correct}/50`;
+      document.getElementById('res-dist-badge').textContent =
+        `Distribución correctas: A:${dist.a} · B:${dist.b} · C:${dist.c} · D:${dist.d}`;
 
       let verdict = '';
       if (pct >= 85) {
-        verdict = 'Excelente nivel: dominás tanto los conceptos teóricos como la implementación práctica en .NET / C#.';
+        verdict = 'Excelente nivel: dominás tanto la teoría como la implementación en capas, ADO.NET, XML, Regex y controles.';
       } else if (pct >= 70) {
-        verdict = 'Buen piso de aprobación: repasá los bloques por debajo del 75% para blindar detalles de código.';
+        verdict = 'Buen piso de aprobación: reforzá los bloques por debajo del 75% para blindar detalles finos.';
       } else {
-        verdict = 'Seguí practicando bloque por bloque; enfocáte en los ejes con menor porcentaje antes de la mesa.';
+        verdict = 'Seguí practicando los bloques con menor porcentaje; cada pregunta tiene su fundamento técnico al responder.';
       }
       document.getElementById('res-verdict').textContent = verdict;
 
-      // Render de bloques por sección
-      const renderBlockCards = (secNum, containerId) => {
-        const el = document.getElementById(containerId);
-        el.innerHTML = BLOCKS.filter(b => b.section === secNum).map(b => {
-          const qs = QUESTIONS.filter(q => q.block === b.id);
-          const ok = qs.filter(q => state.answers[q.id] === q.correct).length;
-          const bPct = Math.round((ok / qs.length) * 100);
-          const barColor = bPct >= 80 ? 'bg-emerald-400' : (bPct >= 60 ? 'bg-cyan-400' : 'bg-rose-400');
+      // Desglose por los 10 bloques
+      const breakdownEl = document.getElementById('block-breakdown');
+      breakdownEl.innerHTML = BLOCKS.map(b => {
+        const qs = allViews.filter(q => q.block === b.id);
+        const ok = qs.filter(q => state.answers[q.id] === q.correct).length;
+        const bPct = Math.round((ok / qs.length) * 100);
+        const barColor = bPct >= 80 ? 'bg-emerald-400' : (bPct >= 60 ? 'bg-cyan-400' : 'bg-rose-400');
 
-          return `
-            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
-              <div class="flex items-center justify-between text-xs gap-2">
-                <span class="font-semibold text-slate-200">${b.short}: ${b.title}</span>
-                <span class="font-bold text-white shrink-0">${ok}/${qs.length} (${bPct}%)</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full ${barColor} transition-all duration-500" style="width: ${bPct}%"></div>
-              </div>
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-semibold text-slate-200 truncate">${b.short}: ${b.title}</span>
+              <span class="font-bold text-white shrink-0">${ok}/${qs.length} (${bPct}%)</span>
             </div>
-          `;
-        }).join('');
-      };
-
-      renderBlockCards(1, 'block-breakdown-sec1');
-      renderBlockCards(2, 'block-breakdown-sec2');
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-500" style="width: ${bPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       const btnWrongRes = document.getElementById('res-btn-wrong');
-      if (wrongList.length > 0) btnWrongRes.classList.remove('hidden');
-      else btnWrongRes.classList.add('hidden');
-
       const wrongContainer = document.getElementById('wrong-summary-container');
       const wrongListEl = document.getElementById('wrong-summary-list');
 
       if (wrongList.length === 0) {
+        btnWrongRes.classList.add('hidden');
         wrongContainer.classList.add('hidden');
       } else {
+        btnWrongRes.classList.remove('hidden');
         wrongContainer.classList.remove('hidden');
         wrongListEl.innerHTML = wrongList.map(q => {
           const userAns = state.answers[q.id];
           return `
             <div class="p-4 rounded-xl bg-slate-950/90 border border-rose-500/30 space-y-2">
               <div class="text-xs sm:text-sm font-semibold text-white">
-                <span class="text-rose-400 font-bold">#${q.id} (Sec. ${q.section})</span> · ${formatRichText(q.question)}
+                <span class="text-rose-400 font-bold">#${q.id}</span> · ${formatRichText(q.question)}
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200">
@@ -1986,9 +2013,9 @@
                   <strong>Correcta (${q.correct.toUpperCase()}):</strong> ${formatRichText(q.options[q.correct])}
                 </div>
               </div>
-              <div class="text-xs text-slate-300 leading-relaxed pt-1">
+              <p class="text-xs text-slate-300 leading-relaxed pt-1">
                 ${formatRichText(q.explanation)}
-              </div>
+              </p>
             </div>
           `;
         }).join('');
@@ -1997,35 +2024,55 @@
 
     function toggleWrongOnly() {
       state.wrongOnly = !state.wrongOnly;
-      saveState();
-      updateModeUI();
+      const btn = document.getElementById('btn-review-wrong');
+      btn.textContent = state.wrongOnly ? 'Mostrar todas las preguntas' : 'Repasar solo incorrectas';
       renderQuestions();
     }
 
     function practiceWrongOnly() {
-      // Toma las falladas de la sección actual (o cambia a la sección donde haya falladas)
-      let wrongInCurrent = QUESTIONS.filter(q => q.section === state.section && state.answers[q.id] && state.answers[q.id] !== q.correct);
-      if (wrongInCurrent.length === 0) {
-        const otherSec = state.section === 1 ? 2 : 1;
-        const wrongInOther = QUESTIONS.filter(q => q.section === otherSec && state.answers[q.id] && state.answers[q.id] !== q.correct);
-        if (wrongInOther.length > 0) {
-          state.section = otherSec;
-          wrongInCurrent = wrongInOther;
-        }
+      const allViews = RAW_QUESTIONS.map(getQuestionView);
+      const wrongIds = allViews
+        .filter(q => state.answers[q.id] && state.answers[q.id] !== q.correct)
+        .map(q => q.id);
+
+      if (wrongIds.length === 0) return;
+
+      // Borrar respuestas de las falladas y remezclar sus opciones
+      wrongIds.forEach(id => {
+        delete state.answers[id];
+        const orig = RAW_QUESTIONS.find(q => q.id === id);
+        const entries = LETTERS.map(l => ({ text: orig.options[l], isCorrect: l === orig.correct }));
+        const mixed = shuffleArray(entries);
+        const newOptions = {};
+        let newCorrect = 'a';
+        LETTERS.forEach((nl, idx) => {
+          newOptions[nl] = mixed[idx].text;
+          if (mixed[idx].isCorrect) newCorrect = nl;
+        });
+        state.shuffledMap[id] = { options: newOptions, correct: newCorrect };
+      });
+
+      // Cambiar a la sección donde haya errores pendientes
+      const firstWrong = RAW_QUESTIONS.find(q => wrongIds.includes(q.id));
+      if (firstWrong) {
+        state.activeSection = firstWrong.section;
       }
 
-      const wrongIds = wrongInCurrent.map(q => q.id);
-      wrongIds.forEach(id => delete state.answers[id]);
       state.selectedBlock = 'all';
       state.wrongOnly = false;
-      state.examSubmitted[state.section] = false;
+      state.examSubmitted = false;
       document.getElementById('results-panel').classList.add('hidden');
+      if (state.mode === 'exam') {
+        document.getElementById('bottom-exam-bar').classList.remove('hidden');
+      }
+
       saveState();
-      updateModeUI();
+      renderSectionTabs();
       renderFilters();
       renderQuestions();
 
-      QUESTIONS.filter(q => q.section === state.section).forEach(q => {
+      // Mostrar solo las tarjetas reintentadas dentro de la sección
+      RAW_QUESTIONS.filter(q => q.section === state.activeSection).forEach(q => {
         if (!wrongIds.includes(q.id)) {
           const card = document.getElementById(`q-card-${q.id}`);
           if (card) card.classList.add('hidden');
@@ -2033,38 +2080,57 @@
       });
     }
 
-    function resetCurrentSection() {
-      QUESTIONS.filter(q => q.section === state.section).forEach(q => {
-        delete state.answers[q.id];
+    function reshuffleAllOptions() {
+      // Mantiene las respuestas del usuario trasladándolas a la nueva letra donde cayó la misma opción
+      const newMap = {};
+      const newAnswers = {};
+
+      RAW_QUESTIONS.forEach(q => {
+        const oldMapped = state.shuffledMap[q.id];
+        const userChosenText = state.answers[q.id] ? oldMapped.options[state.answers[q.id]] : null;
+
+        const entries = LETTERS.map(origLetter => ({
+          text: q.options[origLetter],
+          isCorrect: origLetter === q.correct
+        }));
+        const mixed = shuffleArray(entries);
+        const newOptions = {};
+        let newCorrect = 'a';
+
+        LETTERS.forEach((newLetter, idx) => {
+          newOptions[newLetter] = mixed[idx].text;
+          if (mixed[idx].isCorrect) newCorrect = newLetter;
+          if (userChosenText !== null && mixed[idx].text === userChosenText) {
+            newAnswers[q.id] = newLetter;
+          }
+        });
+
+        newMap[q.id] = { options: newOptions, correct: newCorrect };
       });
-      state.examSubmitted[state.section] = false;
-      state.wrongOnly = false;
-      state.selectedBlock = 'all';
-      document.getElementById('results-panel').classList.add('hidden');
+
+      state.shuffledMap = newMap;
+      state.answers = newAnswers;
       saveState();
-      updateModeUI();
-      renderFilters();
       renderQuestions();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!document.getElementById('results-panel').classList.contains('hidden')) {
+        renderResultsPanel();
+      }
     }
 
-    function openResetAllModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
-
-    function closeResetAllModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
-
-    function confirmResetAll() {
+    function resetQuiz() {
       state.answers = {};
-      state.examSubmitted = { 1: false, 2: false };
+      state.examSubmitted = false;
       state.wrongOnly = false;
       state.selectedBlock = 'all';
+      state.shuffledMap = buildShuffledMap();
       document.getElementById('results-panel').classList.add('hidden');
-      closeResetAllModal();
+      document.getElementById('btn-review-wrong').classList.add('hidden');
+      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
+      if (state.mode === 'exam') {
+        document.getElementById('bottom-exam-bar').classList.remove('hidden');
+      }
       saveState();
-      updateModeUI();
+      renderSectionTabs();
       renderFilters();
       renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2072,9 +2138,16 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      updateModeUI();
-      renderFilters();
-      renderQuestions();
+      // Sincronizar UI de modo si venía guardado en localStorage
+      if (state.mode === 'exam') {
+        const savedMode = state.mode;
+        state.mode = 'instant';
+        setMode(savedMode);
+      } else {
+        renderSectionTabs();
+        renderFilters();
+        renderQuestions();
+      }
     });
   </script>
 </body>
