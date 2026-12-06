@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Integral Final LUG · 100 Preguntas</title>
+  <title>Simulador Integral Final LUG · 150 Preguntas + Compendio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,17 +43,75 @@
       color: #bae6fd;
       padding: 0.85rem 1rem;
       border-radius: 0.65rem;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.55;
       border: 1px solid rgba(139, 92, 246, 0.28);
       overflow-x: auto;
       margin-top: 0.65rem;
       margin-bottom: 0.35rem;
+      white-space: pre;
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 17, 32, 0.94) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(11, 17, 32, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+    .study-prose h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      border-left: 3px solid #8b5cf6;
+      padding-left: 0.75rem;
+    }
+    .study-prose h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .study-prose p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+    }
+    .study-prose ul {
+      list-style-type: disc;
+      padding-left: 1.35rem;
+      margin-bottom: 0.9rem;
+      space-y: 0.35rem;
+    }
+    .study-prose li {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.82rem;
+    }
+    .study-table th {
+      background-color: rgba(30, 41, 59, 0.95);
+      color: #38bdf8;
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-weight: 700;
+    }
+    .study-table td {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      vertical-align: top;
+    }
+    .study-table tr:nth-child(even) td {
+      background-color: rgba(15, 23, 42, 0.55);
     }
     ::-webkit-scrollbar {
       width: 8px;
@@ -74,8 +132,8 @@
 <body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200 pb-20">
 
   <!-- Barra superior fija con progreso y métricas -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090d16]/92 border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090d16]/95 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-cyan-500/20 shrink-0">
@@ -83,16 +141,16 @@
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
-              Simulador Integral Final LUG <span class="text-cyan-400">· 100 Preguntas</span>
+              Simulador Integral Final LUG <span class="text-cyan-400">· 150 Preguntas + Compendio</span>
             </h1>
-            <p class="text-xs text-slate-400">Opciones mezcladas aleatoriamente · Persistencia automática · Teoría + Práctica C#</p>
+            <p class="text-xs text-slate-400">Opciones mezcladas (Fisher-Yates) · Persistencia local · Teoría, Código, Reportería y Guía</p>
           </div>
         </div>
 
         <!-- Contadores globales en tiempo real -->
         <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
           <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700/70 text-slate-300">
-            Global: <strong id="stat-answered" class="text-white">0</strong>/100
+            Global: <strong id="stat-answered" class="text-white">0</strong>/150
           </span>
           <span class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/50 text-emerald-300">
             Aciertos: <strong id="stat-correct">0</strong>
@@ -113,31 +171,49 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-    <!-- Navegación principal por Secciones (Teoría vs Práctica) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <button id="tab-sec-1" onclick="setSection(1)" class="p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-cyan-500/15 to-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/10">
+    <!-- Navegación principal por 4 Secciones -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <button id="tab-sec-1" onclick="setSection(1)" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Parte 1 · Conceptual</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Sección 1 · Teoría</span>
           <span id="sec1-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">0/50</span>
         </div>
-        <div class="text-sm sm:text-base font-bold text-white">Sección 1 · Teoría y Conceptos (1–50)</div>
-        <div class="text-xs text-slate-400 mt-0.5">POO, Ensamblados, Capas, ADO Conectado/Desconectado, XML, Regex y Controles</div>
+        <div class="text-sm font-bold text-white">Conceptos Base (1–50)</div>
+        <div class="text-xs text-slate-400 mt-0.5 line-clamp-2">POO, Ensamblados, Capas, ADO.NET, XML, Regex y Controles</div>
       </button>
 
-      <button id="tab-sec-2" onclick="setSection(2)" class="p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700">
+      <button id="tab-sec-2" onclick="setSection(2)" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-violet-400">Parte 2 · Código C#</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Sección 2 · Código</span>
           <span id="sec2-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">0/50</span>
         </div>
-        <div class="text-sm sm:text-base font-bold text-white">Sección 2 · Práctica e Implementación C# (51–100)</div>
-        <div class="text-xs text-slate-400 mt-0.5">SQLKit, Mapper, Herencia BD, ExecuteScalar/Reader, DataSet, XML y OnPaint</div>
+        <div class="text-sm font-bold text-white">Práctica en C# (51–100)</div>
+        <div class="text-xs text-slate-400 mt-0.5 line-clamp-2">SQLKit, Mapper, Herencia BD, ExecuteScalar, DataSet y OnPaint</div>
+      </button>
+
+      <button id="tab-sec-3" onclick="setSection(3)" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Sección 3 · Ampliación</span>
+          <span id="sec3-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">0/50</span>
+        </div>
+        <div class="text-sm font-bold text-white">Avanzado y Reportería (101–150)</div>
+        <div class="text-xs text-slate-400 mt-0.5 line-clamp-2">PE/Reflection, XSD/DTD, ReDoS, RDLC, FastReport, QuestPDF, iText</div>
+      </button>
+
+      <button id="tab-sec-4" onclick="setSection(4)" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Sección 4 · Guía</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-300 border border-emerald-700/40">7 Módulos</span>
+        </div>
+        <div class="text-sm font-bold text-white">Compendio de Estudio</div>
+        <div class="text-xs text-slate-400 mt-0.5 line-clamp-2">Resumen académico profundo + cuadros comparativos y buscador</div>
       </button>
     </section>
 
-    <!-- Panel de configuración, mezcla y filtros -->
-    <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+    <!-- Panel de configuración, mezcla y filtros (solo visible en secciones 1, 2 y 3) -->
+    <section id="quiz-controls-panel" class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <!-- Selector de Modo -->
         <div class="space-y-1.5">
@@ -187,18 +263,21 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-800">
         <div>
           <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30 mb-2">
-            Diagnóstico Integral de Preparación
+            Diagnóstico Integral de Preparación (150 Preguntas)
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Puntaje Global: <span id="res-score" class="text-cyan-400">0/100</span>
+            Puntaje Global: <span id="res-score" class="text-cyan-400">0/150</span>
             <span id="res-percent" class="text-lg sm:text-xl font-bold text-slate-300 ml-1">(0%)</span>
           </h2>
-          <div class="flex flex-wrap gap-3 mt-2 text-xs font-semibold">
+          <div class="flex flex-wrap gap-2.5 mt-2.5 text-xs font-semibold">
             <span class="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">
-              Sección 1 (Teoría): <strong id="res-sec1">0/50</strong>
+              Sec. 1 (Teoría Base): <strong id="res-sec1">0/50</strong>
             </span>
             <span class="px-2.5 py-1 rounded-lg bg-violet-950/60 border border-violet-500/30 text-violet-300">
-              Sección 2 (Práctica C#): <strong id="res-sec2">0/50</strong>
+              Sec. 2 (Práctica C#): <strong id="res-sec2">0/50</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-950/60 border border-sky-500/30 text-sky-300">
+              Sec. 3 (Ampliación/Rep.): <strong id="res-sec3">0/50</strong>
             </span>
             <span id="res-dist-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
               Distribución correctas: A:0 · B:0 · C:0 · D:0
@@ -217,10 +296,10 @@
         </div>
       </div>
 
-      <!-- Desglose por los 10 bloques -->
+      <!-- Desglose por los 15 bloques -->
       <div>
-        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Desglose por Eje Temático (10 Bloques)</h3>
-        <div id="block-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Desglose por Eje Temático (15 Bloques)</h3>
+        <div id="block-breakdown" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- Listado detallado de errores -->
@@ -230,7 +309,7 @@
       </div>
     </section>
 
-    <!-- Contenedor de Preguntas -->
+    <!-- Contenedor de Preguntas (Secciones 1, 2 y 3) -->
     <section id="questions-container" class="space-y-5"></section>
 
     <!-- Barra inferior para corregir en modo simulacro -->
@@ -243,13 +322,46 @@
       </button>
     </div>
 
+    <!-- SECCIÓN 4: COMPENDIO EXTENSO DE ESTUDIO -->
+    <section id="study-guide-section" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-1.5">
+              Compendio Académico Completo · LUG
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Guía Integral de Estudio (7 Módulos)</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Síntesis estructurada con código de referencia, reglas de examen y comparativa de reportería vista en clase.</p>
+          </div>
+          <div class="w-full md:w-80">
+            <label for="study-search" class="sr-only">Buscar en el compendio</label>
+            <div class="relative">
+              <input
+                id="study-search"
+                type="text"
+                oninput="filterStudyGuide(this.value)"
+                placeholder="Buscar término (ej. RDLC, XSD, SQLKit, OnPaint...)"
+                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+              />
+              <span class="absolute left-3 top-2.5 text-slate-500 text-sm">🔍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector de Módulo del Compendio -->
+        <div id="study-module-tabs" class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80"></div>
+      </div>
+
+      <div id="study-content-container" class="space-y-5"></div>
+    </section>
+
   </main>
 
   <script>
-    const STORAGE_KEY = 'lug_simulador_100_v2';
+    const STORAGE_KEY = 'lug_simulador_150_v1';
 
     const BLOCKS = [
-      // Sección 1: Teoría (1-50)
+      // Sección 1: Teoría Base (1-50)
       { id: 1, section: 1, short: 'Bloque 1 (1–10)', title: 'POO, Ensamblados y Arquitectura' },
       { id: 2, section: 1, short: 'Bloque 2 (11–20)', title: 'Modelo 1 — ADO.NET Conectado' },
       { id: 3, section: 1, short: 'Bloque 3 (21–30)', title: 'Modelo 2 — ADO.NET Desconectado SQL' },
@@ -260,12 +372,17 @@
       { id: 7, section: 2, short: 'Bloque P2 (61–70)', title: 'Implementación ADO.NET Conectado' },
       { id: 8, section: 2, short: 'Bloque P3 (71–80)', title: 'Implementación ADO.NET Desconectado SQL' },
       { id: 9, section: 2, short: 'Bloque P4 (81–90)', title: 'Implementación XML y ADO Desconectado XML' },
-      { id: 10, section: 2, short: 'Bloque P5 (91–100)', title: 'Implementación Regex y Controles Personalizados' }
+      { id: 10, section: 2, short: 'Bloque P5 (91–100)', title: 'Implementación Regex y Controles Personalizados' },
+      // Sección 3: Ampliación Conceptual y Reportería (101-150)
+      { id: 11, section: 3, short: 'Bloque A1 (101–110)', title: 'Entorno .NET Avanzado, Reflection y POO' },
+      { id: 12, section: 3, short: 'Bloque A2 (111–120)', title: 'Arquitectura, Proveedores y Stored Procedures' },
+      { id: 13, section: 3, short: 'Bloque A3 (121–130)', title: 'XML Formal, XSD, DTD y Serialización' },
+      { id: 14, section: 3, short: 'Bloque A4 (131–140)', title: 'Regex Avanzado y Controles en Tiempo de Diseño' },
+      { id: 15, section: 3, short: 'Bloque A5 (141–150)', title: 'Reportería en .NET (RDLC, FastReport, QuestPDF, PDFsharp, iText)' }
     ];
 
-    // Base de preguntas (la opción correcta base se mezclará aleatoriamente con Fisher-Yates al iniciar)
     const RAW_QUESTIONS = [
-      // ==================== SECCIÓN 1: TEORÍA Y CONCEPTOS (1–50) ====================
+      // ==================== SECCIÓN 1: TEORÍA BASE (1–50) ====================
       // Bloque 1 (1-10)
       {
         id: 1, section: 1, block: 1,
@@ -361,7 +478,7 @@
           d: "Una tabla `Vehiculo` y un XML embebido en una columna `varchar`"
         },
         correct: "a",
-        explanation: "Tal como explicó el profesor en la última clase: si las subclases poseen atributos propios, se crea una tabla base con los datos comunes y una tabla por cada subclase con relación `1` a `0..1`, evitando campos vacíos/nulos y respetando la normalización."
+        explanation: "Si las subclases poseen atributos propios, se crea una tabla base con los datos comunes y una tabla por cada subclase con relación `1` a `0..1`, evitando campos vacíos/nulos y respetando la normalización."
       },
       {
         id: 9, section: 1, block: 1,
@@ -487,7 +604,7 @@
       },
       {
         id: 19, section: 1, block: 2,
-        question: "Aunque el profesor aclaró que transacciones va más a teoría que a código, si te piden el orden correcto en una pregunta teórica sobre `SqlTransaction`, ¿cuál es la secuencia válida?",
+        question: "En una pregunta teórica sobre `SqlTransaction`, ¿cuál es la secuencia válida de ejecución en ADO.NET?",
         options: {
           a: "`con.Open()` → `tx = con.BeginTransaction()` → asociar `cmd.Transaction = tx` → ejecutar comandos → `tx.Commit()` (o `tx.Rollback()` en `catch`)",
           b: "`BeginTransaction()` → `con.Open()` → ejecutar comandos → `Commit()`",
@@ -659,7 +776,7 @@
       },
       {
         id: 33, section: 1, block: 4,
-        question: "En una arquitectura por capas que persiste en XML, según lo explicado por el profesor en la última clase:",
+        question: "En una arquitectura por capas que persiste en XML, según lo explicado en clase:",
         options: {
           a: "La DAO/DAL se encarga exclusivamente de leer y escribir el `DataSet` (`ReadXml` / `WriteXml`), mientras que el armado de estructura (`DataTable`, `DataColumn`, `DataRelation`) se resuelve en el Mapper (o al inicializar cuando `!File.Exists(...)`)",
           b: "La UI lee el XML directamente y se lo pasa al DAO",
@@ -667,7 +784,7 @@
           d: "No existe capa Mapper cuando se trabaja con XML"
         },
         correct: "a",
-        explanation: "El profesor remarcó en clase que con XML la DAO se simplifica a dos operaciones (`ReadXml` y `WriteXml` sobre un `DataSet`), mientras que el Mapper define la estructura de tablas/relaciones y traduce entre el `DataSet` y los objetos de negocio."
+        explanation: "Con XML la DAO se simplifica a dos operaciones (`ReadXml` y `WriteXml` sobre un `DataSet`), mientras que el Mapper define la estructura de tablas/relaciones y traduce entre el `DataSet` y los objetos de negocio."
       },
       {
         id: 34, section: 1, block: 4,
@@ -751,7 +868,7 @@
           d: "Porque en C# `if` solo puede usarse en el constructor"
         },
         correct: "a",
-        explanation: "¡Detalle clave! Si el archivo XML aún no existe en la primera ejecución y no armás las `DataTable` y `DataColumn` al cargar, cualquier intento previo de hacer `dt.NewRow()` o enlazar grillas antes de guardar fallará porque el `DataSet` estaría vacío."
+        explanation: "Si el archivo XML aún no existe en la primera ejecución y no armás las `DataTable` y `DataColumn` al cargar, cualquier intento previo de hacer `dt.NewRow()` o enlazar grillas antes de guardar fallará porque el `DataSet` estaría vacío."
       },
 
       // Bloque 5 (41-50)
@@ -877,7 +994,7 @@
       },
 
       // ==================== SECCIÓN 2: PRÁCTICA E IMPLEMENTACIÓN C# (51–100) ====================
-      // Bloque P1 (51-60): Capas, SQLKit, Mapper y Herencia en BD
+      // Bloque P1 (51-60)
       {
         id: 51, section: 2, block: 6,
         question: "En `SQLKit` (`DAL` / `DAO`), tenés un `SqlCommand` reutilizable (`Comando`) y `SqlConnection` (`Conexion`). Antes de ejecutar un `INSERT` nuevo, ¿qué líneas son las correctas en C#?",
@@ -888,7 +1005,7 @@
           d: "`SqlConnection.ClearPool(Conexion);`"
         },
         correct: "a",
-        explanation: "Como `Comando` es reutilizable dentro de `SQLKit`, siempre debe ejecutarse `Comando.Parameters.Clear()` antes de asignar `CommandText` y cargar los nuevos parámetros con `Parameters.AddWithValue` o `Parameters.Add`."
+        explanation: "Como `Comando` es reutilizable dentro de `SQLKit`, siempre debe ejecutarse `Comando.Parameters.Clear()` antes de asignar `CommandText` y cargar los nuevos parámetros."
       },
       {
         id: 52, section: 2, block: 6,
@@ -924,7 +1041,7 @@
           d: "No usar base de datos y guardar en `Tag` de un botón"
         },
         correct: "a",
-        explanation: "Como explicó el profesor en la última clase, si la especialización solo existe para el comportamiento polimórfico y no agrega propiedades propias, alcanza una única tabla `Producto` con un campo discriminador de tipo."
+        explanation: "Si la especialización solo existe para el comportamiento polimórfico y no agrega propiedades propias, alcanza una única tabla `Producto` con un campo discriminador de tipo."
       },
       {
         id: 55, section: 2, block: 6,
@@ -999,7 +1116,7 @@
         explanation: "`BE` representa los objetos de dominio planos (POCO) que circulan entre `UI`, `BLL` y `Mapper` sin depender de ADO.NET ni de la interfaz gráfica."
       },
 
-      // Bloque P2 (61-70): Implementación ADO.NET Conectado
+      // Bloque P2 (61-70)
       {
         id: 61, section: 2, block: 7,
         question: "¿Cuál es la forma correcta de configurar `SqlCommand cmd` para invocar un Stored Procedure llamado `sp_Alumno_Alta`?",
@@ -1121,7 +1238,7 @@
         explanation: "En los ejemplos de clase con `Microsoft.Data.SqlClient` se utiliza `Data Source=.` (o `.\\SQLEXPRESS`), `Initial Catalog=...`, `Integrated Security=True` y `Trust Server Certificate=True`."
       },
 
-      // Bloque P3 (71-80): Implementación ADO.NET Desconectado SQL
+      // Bloque P3 (71-80)
       {
         id: 71, section: 2, block: 8,
         question: "¿Cómo llenás una tabla `\"Alumno\"` dentro de un `DataSet ds` usando un `SqlDataAdapter da`?",
@@ -1243,7 +1360,7 @@
         explanation: "`DataTable.Select(expresion)` evalúa el filtro localmente sobre las filas en memoria y devuelve un array `DataRow[]`."
       },
 
-      // Bloque P4 (81-90): Implementación XML y ADO Desconectado XML
+      // Bloque P4 (81-90)
       {
         id: 81, section: 2, block: 9,
         question: "En el modelo desconectado con XML, ¿cómo instanciás el `DataSet` para que el nodo raíz del XML tenga un nombre explícito, por ejemplo `\"Gestion\"`?",
@@ -1365,7 +1482,7 @@
         explanation: "Las expresiones de filtro de `DataView.RowFilter` usan sintaxis tipo SQL donde los literales de texto van entre comillas simples, por lo que cualquier `'` interno debe duplicarse (`''`)."
       },
 
-      // Bloque P5 (91-100): Implementación Regex y Controles Personalizados
+      // Bloque P5 (91-100)
       {
         id: 91, section: 2, block: 10,
         question: "¿Qué expresión regular valida una cadena completa de patente formato anterior (`3` letras mayúsculas seguidas de `3` dígitos, ej. `EKK344`)?",
@@ -1392,15 +1509,15 @@
       },
       {
         id: 93, section: 2, block: 10,
-        question: "Tenés `Regex rx = new Regex(@\"^(?<dia>\\d{2})/(?<mes>\\d{2})/(?<anio>\\d{4})$\");` y `Match m = rx.Match(\"21/08/2026\");`. Si `m.Success` es `true`, ¿cómo obtenés el año como `int`?",
+        question: "Observá este código con grupos con nombre:<pre class='code-block'>Regex rx = new Regex(@\"^(?&lt;dia&gt;\\d{2})/(?&lt;mes&gt;\\d{2})/(?&lt;anio&gt;\\d{4})$\");\nMatch m = rx.Match(\"21/08/2026\");</pre>Si `m.Success` es `true`, ¿cómo extraés el año como entero?",
         options: {
-          a: "`int.Parse(m.Groups[\"anio\"].Value)`",
-          b: "`int.Parse(m.Groups[0].Value)`",
-          c: "`int.Parse(m.Captures[\"anio\"].Value)`",
-          d: "`m.Groups[\"anio\"].Index`"
+          a: "`int anio = int.Parse(m.Groups[\"anio\"].Value);`",
+          b: "`int anio = int.Parse(m.Groups[0].Value);`",
+          c: "`int anio = m.Groups[\"anio\"].Index;`",
+          d: "`int anio = int.Parse(m.Value);`"
         },
         correct: "a",
-        explanation: "Los grupos con nombre `(?<nombre>...)` se indexan en `m.Groups[\"nombre\"].Value` y luego se parsean al tipo requerido."
+        explanation: "Los grupos nombrados `(?<anio>...)` se acceden por clave en `m.Groups[\"anio\"].Value` (mientras que `m.Groups[0].Value` contiene toda la fecha `\"21/08/2026\"`)."
       },
       {
         id: 94, section: 2, block: 10,
@@ -1485,12 +1602,982 @@
         },
         correct: "a",
         explanation: "Combinar contenedores dinámicos (`TableLayoutPanel`, `FlowLayoutPanel`), `Dock = DockStyle.Fill`, `Anchor` y `AutoSize = true` evita posiciones absolutas y adapta la interfaz a cualquier resolución o DPI."
+      },
+
+      // ==================== SECCIÓN 3: AMPLIACIÓN CONCEPTUAL Y REPORTERÍA (101–150) ====================
+      // Bloque A1 (101-110): Entorno .NET Avanzado, Reflection y POO
+      {
+        id: 101, section: 3, block: 11,
+        question: "¿Qué función cumple el **Encabezado PE** (Portable Executable) con su instrucción inicial `JMP` dentro de un módulo administrado `.exe` en Windows?",
+        options: {
+          a: "Permite que el sistema operativo Windows cargue el archivo y salte al punto de entrada del CLR (`_CorExeMain` en `mscoree.dll`) para iniciar la ejecución administrada",
+          b: "Almacena la cadena de conexión encriptada a SQL Server",
+          c: "Contiene el código nativo x64 definitivo sin intervención del compilador JIT",
+          d: "Guarda únicamente los recursos gráficos de Windows Forms"
+        },
+        correct: "a",
+        explanation: "Todo módulo administrado tiene un encabezado PE compatible con Windows cuya instrucción inicial `JMP` redirige la ejecución al motor CLR (`mscoree.dll`) antes de compilar con JIT el código MSIL."
+      },
+      {
+        id: 102, section: 3, block: 11,
+        question: "¿Cuál es la diferencia entre un **ensamblado estático** y un **ensamblado dinámico** en .NET?",
+        options: {
+          a: "Los estáticos se generan al compilar y se persisten en disco (`.dll` / `.exe`); los dinámicos se crean en memoria en tiempo de ejecución (ej. mediante `System.Reflection.Emit`) sin requerir grabación previa en disco",
+          b: "Los estáticos solo contienen interfaces y los dinámicos solo clases `sealed`",
+          c: "Los estáticos no tienen manifiesto y los dinámicos no tienen metadatos",
+          d: "Los dinámicos solo existen en Visual Basic 6"
+        },
+        correct: "a",
+        explanation: "Los ensamblados estáticos son el producto habitual de `csc.exe` o MSBuild almacenados en disco; los dinámicos se emiten directamente en memoria durante la ejecución para escenarios de generación dinámica de código."
+      },
+      {
+        id: 103, section: 3, block: 11,
+        question: "Dado que el código **MSIL** conserva metadatos ricos de clases, métodos y variables, puede ser inspeccionado fácilmente con `ILDASM` o decompiladores. ¿Qué técnica se emplea para proteger la propiedad intelectual de un ensamblado comercial?",
+        options: {
+          a: "Ofuscación (renombrar símbolos privados/internos a identificadores ilegibles y alterar el flujo sin cambiar la semántica para el CLR)",
+          b: "Eliminar la sección de Metadatos del archivo `.dll`",
+          c: "Guardar el `.dll` dentro de un archivo `.xsd`",
+          d: "Cambiar la extensión `.dll` por `.bak`"
+        },
+        correct: "a",
+        explanation: "Como los metadatos son obligatorios para el CLR, no se pueden borrar; los ofuscadores transforman nombres de tipos/miembros internos y estructuras de control para dificultar la ingeniería inversa con `ILDASM`."
+      },
+      {
+        id: 104, section: 3, block: 11,
+        question: "¿Para qué sirve la utilidad `FUSLOGVW.exe` (Assembly Binding Log Viewer) del SDK de .NET?",
+        options: {
+          a: "Diagnosticar y registrar fallos cuando el CLR intenta localizar, enlazar y cargar ensamblados en tiempo de ejecución",
+          b: "Generar claves públicas y privadas `.snk`",
+          c: "Compilar archivos `.cs` desde la línea de comandos",
+          d: "Convertir esquemas DTD a XSD"
+        },
+        correct: "a",
+        explanation: "`FUSLOGVW` (Fusion Log Viewer) muestra el registro detallado de las rutas y versiones donde el cargador del CLR buscó un ensamblado y por qué falló el enlace."
+      },
+      {
+        id: 105, section: 3, block: 11,
+        question: "Si necesitás construir una ruta relativa confiable hacia un archivo `datos.xml` ubicado en la carpeta de ejecución de tu aplicación .NET (sin depender del directorio actual que pueda cambiar un `OpenFileDialog`), ¿qué propiedad de `AppDomain` usás?",
+        options: {
+          a: "`AppDomain.CurrentDomain.BaseDirectory`",
+          b: "`AppDomain.CurrentDomain.ShadowCopyFiles`",
+          c: "`AppDomain.CurrentDomain.FriendlyName`",
+          d: "`AppDomain.CurrentDomain.Id`"
+        },
+        correct: "a",
+        explanation: "`AppDomain.CurrentDomain.BaseDirectory` devuelve siempre el directorio base donde reside el ensamblado principal de la aplicación, a diferencia de `Environment.CurrentDirectory` que puede alterarse al abrir diálogos de archivo."
+      },
+      {
+        id: 106, section: 3, block: 11,
+        question: "Mediante `System.Reflection`, querés cargar dinámicamente un ensamblado externo en tiempo de ejecución e inspeccionar todas las clases que contiene. ¿Qué secuencia de llamadas corresponde?",
+        options: {
+          a: "`Assembly asm = Assembly.LoadFrom(rutaDll); Type[] tipos = asm.GetTypes();`",
+          b: "`Assembly asm = new Assembly(rutaDll); MethodInfo[] m = asm.GetMethods();`",
+          c: "`Type.GetType(rutaDll).ExecuteAssembly();`",
+          d: "`SqlCommandBuilder.DeriveParameters(rutaDll);`"
+        },
+        correct: "a",
+        explanation: "`Assembly.LoadFrom(ruta)` carga el ensamblado desde su ruta y `asm.GetTypes()` consulta los metadatos para devolver todos los tipos (`Type[]`) definidos en él."
+      },
+      {
+        id: 107, section: 3, block: 11,
+        question: "Según los principios fundamentales de la Orientación a Objetos formulados por **Alan Kay**, ¿cómo se realiza toda computación entre objetos?",
+        options: {
+          a: "Todo es un objeto, cada objeto tiene su propia memoria en términos de otros objetos y los objetos se comunican exclusivamente enviándose **mensajes**",
+          b: "Los objetos comparten una única memoria global modificada por funciones libres",
+          c: "La herencia múltiple es el único mecanismo válido de comunicación",
+          d: "Los datos deben ser públicos para evitar sobrecarga de métodos"
+        },
+        correct: "a",
+        explanation: "Alan Kay definió la POO como un universo de objetos autónomos con estado interno propio que colaboran enviándose mensajes (invocando operaciones de su interfaz pública)."
+      },
+      {
+        id: 108, section: 3, block: 11,
+        question: "Dentro de los criterios de calidad en el diseño de clases (además de cohesión y acoplamiento), ¿qué exigen la **Suficiencia** y la **Complexión** (completitud)?",
+        options: {
+          a: "Suficiencia: que la clase capture las características mínimas necesarias para una interacción útil; Complexión: que su interfaz cubra todos los aspectos razonables y esperados de la abstracción",
+          b: "Suficiencia: que tenga al menos 20 métodos; Complexión: que herede de `Form`",
+          c: "Suficiencia: que todos sus atributos sean `static`; Complexión: que no tenga constructores",
+          d: "Son sinónimos de herencia y polimorfismo"
+        },
+        correct: "a",
+        explanation: "Una clase bien diseñada debe ser *suficiente* (ofrecer lo mínimo indispensable para ser usable) y *completa* (no dejar operaciones esenciales de esa abstracción fuera de su contrato)."
+      },
+      {
+        id: 109, section: 3, block: 11,
+        question: "¿Qué establece el criterio de **Ser primitivo** (primitivismo) en el diseño de una clase?",
+        options: {
+          a: "Que las operaciones de la interfaz pública sean atómicas y esenciales, implementables únicamente accediendo directamente a la representación interna de la clase (sin operaciones redundantes combinadas que puedan construirse encima)",
+          b: "Que la clase solo pueda contener tipos de datos primitivos como `int` y `bool`",
+          c: "Que la clase no pueda implementar interfaces",
+          d: "Que la clase no use encapsulamiento"
+        },
+        correct: "a",
+        explanation: "Las operaciones primitivas son aquellas que requieren acceso directo al estado interno de la clase; las operaciones derivadas de alto nivel deberían construirse usando las primitivas."
+      },
+      {
+        id: 110, section: 3, block: 11,
+        question: "Al compilar por línea de comandos con `csc.exe`, ¿qué parámetro permite firmar un ensamblado con un archivo de clave `.snk` para darle nombre seguro?",
+        options: {
+          a: "`csc /target:library /keyfile:miClave.snk MiClase.cs`",
+          b: "`csc /gac:install MiClase.cs`",
+          c: "`csc /unsafe /debug MiClase.cs`",
+          d: "`ildasm /keyfile:miClave.snk MiClase.dll`"
+        },
+        correct: "a",
+        explanation: "La opción `/keyfile:<archivo.snk>` del compilador `csc.exe` firma el ensamblado con el par de claves generado previamente por `sn -k`."
+      },
+
+      // Bloque A2 (111-120): Arquitectura, Proveedores y Stored Procedures
+      {
+        id: 111, section: 3, block: 12,
+        question: "¿Qué diferencia existe entre **requisitos funcionales** y **requisitos no funcionales** (atributos de calidad) al definir la arquitectura de un sistema?",
+        options: {
+          a: "Los funcionales definen **qué** debe hacer el sistema (casos de uso, reglas de negocio); los no funcionales definen **cómo** debe comportarse (escalabilidad, rendimiento, disponibilidad, seguridad) y son los que más condicionan la arquitectura",
+          b: "Los funcionales los define el DBA y los no funcionales el usuario final exclusivamente",
+          c: "Los no funcionales son opcionales y no afectan la elección de capas o tecnologías",
+          d: "Los funcionales se programan en C# y los no funcionales en HTML"
+        },
+        correct: "a",
+        explanation: "La arquitectura de software está fuertemente guiada por los requisitos no funcionales (concurrencia, latencia, seguridad, tolerancia a fallos, mantenibilidad), más allá de las funcionalidades puntuales."
+      },
+      {
+        id: 112, section: 3, block: 12,
+        question: "En normalización de bases de datos relacionales (tema destacado en el repaso final), ¿qué exige la **Segunda Forma Normal (2FN)** respecto de una clave primaria compuesta?",
+        options: {
+          a: "Estar en 1FN y que todo atributo no clave dependa funcionalmente de la **totalidad** de la clave primaria (sin dependencias parciales de solo una parte de la clave)",
+          b: "No tener ninguna clave foránea en la tabla",
+          c: "Que todas las columnas acepten valores `NULL`",
+          d: "Guardar los detalles de factura concatenados en una sola columna"
+        },
+        correct: "a",
+        explanation: "En una tabla con PK compuesta `(IdPedido, IdProducto)`, un atributo como `NombreCliente` depende solo de `IdPedido` (dependencia parcial), violando 2FN y generando redundancia y anomalías."
+      },
+      {
+        id: 113, section: 3, block: 12,
+        question: "Al comparar proveedores de datos en ADO.NET (`SqlClient`, `OleDb` y `Odbc`), ¿por qué `Microsoft.Data.SqlClient` / `System.Data.SqlClient` ofrece el mejor rendimiento contra SQL Server?",
+        options: {
+          a: "Porque es un proveedor nativo gestionado que habla directamente el protocolo tabular TDS de SQL Server sin capas intermedias COM ni puentes ODBC",
+          b: "Porque utiliza el motor de Microsoft Access internamente",
+          c: "Porque convierte todas las consultas a XML antes de enviarlas",
+          d: "Porque no requiere cadena de conexión"
+        },
+        correct: "a",
+        explanation: "`SqlClient` está optimizado específicamente para SQL Server comunicándose directo sobre TDS, mientras que `OleDb` (basado en COM) y `Odbc` (puente genérico) agregan capas de abstracción que penalizan el rendimiento."
+      },
+      {
+        id: 114, section: 3, block: 12,
+        question: "¿Cuál es una **desventaja arquitectónica** señalada en los apuntes al abusar de **Procedimientos Almacenados** para alojar toda la lógica de negocio?",
+        options: {
+          a: "Genera fuerte acoplamiento/dependencia del motor de base de datos (\"esclavitud\" al SGBD), dispersa las reglas de negocio entre C# y T-SQL y dificulta el versionado y las pruebas unitarias",
+          b: "Impide el uso de parámetros de entrada",
+          c: "Hace que las consultas sean más vulnerables a SQL Injection que concatenar strings",
+          d: "No permite ejecutar transacciones"
+        },
+        correct: "a",
+        explanation: "Aunque los Stored Procedures ofrecen planes precompilados y seguridad granular, poner reglas de negocio complejas en T-SQL ata la aplicación a un motor específico y fragmenta la lógica fuera de la capa BLL."
+      },
+      {
+        id: 115, section: 3, block: 12,
+        question: "Ejecutás un Procedimiento Almacenado mediante `cmd.ExecuteNonQuery()` que devuelve un valor a través de un parámetro de salida `@TotalRegistros`. ¿Cómo configurás y leés ese parámetro en ADO.NET?",
+        options: {
+          a: "`SqlParameter p = cmd.Parameters.Add(\"@TotalRegistros\", SqlDbType.Int); p.Direction = ParameterDirection.Output; cmd.ExecuteNonQuery(); int total = (int)p.Value;`",
+          b: "`int total = cmd.ExecuteNonQuery();` (siempre retorna el parámetro `OUTPUT`)",
+          c: "`p.Direction = ParameterDirection.Input;` y se lee antes de `ExecuteNonQuery()`",
+          d: "Los parámetros `OUTPUT` solo pueden leerse con `SqlDataAdapter`"
+        },
+        correct: "a",
+        explanation: "Debe marcarse `Direction = ParameterDirection.Output` (o `ReturnValue` para el `RETURN` del SP) y leer `p.Value` **después** de ejecutar `ExecuteNonQuery()` (o tras cerrar el `SqlDataReader` si lo hubiera)."
+      },
+      {
+        id: 116, section: 3, block: 12,
+        question: "¿Qué diferencia estructural hay entre la **arquitectura de 3 capas** tradicional (`UI` → `BLL` → `DAL`) y la **arquitectura de 5 capas** del material (`Vista` → `BLL` → `Mapper` → `DAL` → `DAO` + `BE`)?",
+        options: {
+          a: "La de 5 capas desdobla el acceso a datos separando una clase base abstracta de conexión/comandos (`DAO`/`SQLKit`), la construcción de consultas por entidad (`DAL`) y la traducción de `DataTable`/`DataRow` a objetos `BE` (`Mapper`)",
+          b: "La de 5 capas elimina la capa de negocio `BLL`",
+          c: "La de 3 capas prohíbe usar clases de entidad",
+          d: "La de 5 capas solo funciona con bases de datos NoSQL"
+        },
+        correct: "a",
+        explanation: "Desacoplar `DAO` (infraestructura ADO pura), `DAL` (sentencias por entidad) y `Mapper` (conversión relacional ↔ objetos `BE`) aumenta la cohesión y evita repetir código de conexión en cada clase."
+      },
+      {
+        id: 117, section: 3, block: 12,
+        question: "En el modelo desconectado, ¿en qué se diferencian la estrategia de concurrencia **\"el último gana\"** y la **concurrencia optimista**?",
+        options: {
+          a: "En \"el último gana\" el `UPDATE` filtra solo por PK sobrescribiendo cambios ajenos; en la concurrencia optimista el `UPDATE` incluye los valores `Original` en el `WHERE` y lanza `DBConcurrencyException` si otra sesión modificó la fila antes",
+          b: "La concurrencia optimista bloquea toda la tabla en SQL Server mientras el usuario edita el formulario",
+          c: "\"El último gana\" cancela siempre la operación si hay dos usuarios conectados",
+          d: "Son exactamente el mismo mecanismo"
+        },
+        correct: "a",
+        explanation: "`SqlCommandBuilder` genera por defecto concurrencia optimista verificando en el `WHERE` los valores `DataRowVersion.Original`; si la fila cambió en BD, `Update` afecta 0 filas y dispara `DBConcurrencyException`."
+      },
+      {
+        id: 118, section: 3, block: 12,
+        question: "Un usuario realizó múltiples altas, bajas y modificaciones en un `DataTable` en memoria, pero decide cancelar toda la edición antes de llamar a `da.Update(dt)`. ¿Qué método revierte todas las filas a su estado `Unchanged` y valores `Original`?",
+        options: {
+          a: "`dt.RejectChanges();`",
+          b: "`dt.AcceptChanges();`",
+          c: "`dt.Clear();`",
+          d: "`dt.EndInit();`"
+        },
+        correct: "a",
+        explanation: "`RejectChanges()` descarta todas las modificaciones pendientes en memoria: elimina las filas `Added`, restaura las `Deleted` a `Unchanged` y revierte las `Modified` a sus valores `Original`."
+      },
+      {
+        id: 119, section: 3, block: 12,
+        question: "Si en `Mapper` necesitás hidratar objetos polimórficos `ProductoNacional` y `ProductoInternacional` a partir de una tabla `Producto` con columna discriminadora `Tipo` (`\"N\"` / `\"I\"`), ¿cómo se implementa correctamente?",
+        options: {
+          a: "Evaluando `dr.Field<string>(\"Tipo\")` dentro del `Mapper` para instanciar `new ProductoNacional(...)` o `new ProductoInternacional(...)` y devolver una colección tipada como `List<Producto>`",
+          b: "Devolviendo siempre `new Producto()` y dejando que el `DataGridView` cambie el tipo solo",
+          c: "Creando dos bases de datos separadas, una para nacionales y otra para internacionales",
+          d: "Haciendo el mapeo dentro del evento `Form_Paint`"
+        },
+        correct: "a",
+        explanation: "El `Mapper` centraliza la lógica de reconstrucción polimórfica: lee el discriminador (o las columnas del `LEFT JOIN`), instancia la subclase concreta y las agrupa bajo la abstracción `List<Producto>`."
+      },
+      {
+        id: 120, section: 3, block: 12,
+        question: "En una consulta SQL parametrizada de búsqueda parcial con `LIKE`, ¿cuál es la forma segura de pasar el parámetro `@Nombre` en C#?",
+        options: {
+          a: "`cmd.CommandText = \"SELECT * FROM Clientes WHERE Nombre LIKE @Nombre\"; cmd.Parameters.AddWithValue(\"@Nombre\", \"%\" + filtro + \"%\");`",
+          b: "`cmd.CommandText = \"SELECT * FROM Clientes WHERE Nombre LIKE '%@Nombre%'\";`",
+          c: "`cmd.CommandText = $\"SELECT * FROM Clientes WHERE Nombre LIKE '%{filtro}%'\";`",
+          d: "`cmd.Parameters.AddWithValue(\"%@Nombre%\", filtro);`"
+        },
+        correct: "a",
+        explanation: "Dentro de comillas simples (`'%@Nombre%'`), SQL interpreta `@Nombre` como texto literal y no como parámetro; los comodines `%` deben concatenarse al valor del parámetro en C#."
+      },
+
+      // Bloque A3 (121-130): XML Formal, XSD, DTD y Serialización
+      {
+        id: 121, section: 3, block: 13,
+        question: "¿Cuál de los siguientes fragmentos XML está **mal formado** según las reglas sintácticas estrictas del W3C?",
+        options: {
+          a: "`<Alumno id=10><Nombre>Ana</nombre></Alumno>`",
+          b: "`<?xml version=\"1.0\" encoding=\"utf-8\"?><Alumno id=\"10\"><Nombre>Ana</Nombre></Alumno>`",
+          c: "`<Alumno id=\"10\"><Observacion/></Alumno>`",
+          d: "`<Alumno><Formula>5 &lt; 10 &amp; 20 &gt; 5</Formula></Alumno>`"
+        },
+        correct: "a",
+        explanation: "Comete dos errores fatales de sintaxis XML: el valor del atributo `id=10` no está entre comillas y la etiqueta de cierre `</nombre>` no respeta la sensibilidad a mayúsculas/minúsculas de `<Nombre>`."
+      },
+      {
+        id: 122, section: 3, block: 13,
+        question: "¿Cuáles son las **5 entidades predefinidas** de XML para escapar caracteres reservados dentro del texto de un elemento o atributo?",
+        options: {
+          a: "`&lt;` (`<`), `&gt;` (`>`), `&amp;` (`&`), `&quot;` (`\"`) y `&apos;` (`'`)",
+          b: "`&lt;`, `&gt;`, `&nbsp;`, `&copy;` y `&euro;`",
+          c: "`\\<`, `\\>`, `\\&`, `\\\"` y `\\'`",
+          d: "`%3C`, `%3E`, `%26`, `%22` y `%27`"
+        },
+        correct: "a",
+        explanation: "XML define exactamente esas cinco entidades predefinidas; a diferencia de HTML, entidades como `&nbsp;` no existen en XML salvo que se declaren en un DTD."
+      },
+      {
+        id: 123, section: 3, block: 13,
+        question: "En diseño de documentos XML, ¿cuándo conviene modelar un dato como **elemento hijo** en lugar de **atributo**?",
+        options: {
+          a: "Cuando el dato puede repetirse (cardinalidad múltiple), tiene estructura interna jerárquica, contiene texto extenso o se espera que evolucione con subelementos",
+          b: "Cuando es un identificador único atómico como `id=\"101\"`",
+          c: "Nunca, en XML todos los datos deben ir como atributos",
+          d: "Únicamente cuando el valor es booleano"
+        },
+        correct: "a",
+        explanation: "Los atributos no pueden repetirse en una misma etiqueta, no admiten estructura anidada y no preservan orden; por eso los datos complejos, repetibles o extensibles se modelan como elementos hijos."
+      },
+      {
+        id: 124, section: 3, block: 13,
+        question: "En una definición **DTD**, ¿qué significa la declaración `<!ELEMENT Curso (Codigo, Titulo, Docente+, Descripcion?)>`?",
+        options: {
+          a: "`Curso` contiene en secuencia obligatoria `Codigo` (1), `Titulo` (1), al menos un `Docente` (1 o más) y `Descripcion` opcional (0 o 1)",
+          b: "`Curso` puede contener cualquiera de esos 4 elementos en cualquier orden",
+          c: "`Docente` es opcional y `Descripcion` puede repetirse infinitas veces",
+          d: "Todos los elementos son de tipo numérico entero"
+        },
+        correct: "a",
+        explanation: "En DTD, la coma `,` indica secuencia estricta, `+` significa uno o más, `?` cero o uno, y `*` cero o más."
+      },
+      {
+        id: 125, section: 3, block: 13,
+        question: "¿Qué limitación importante tiene **DTD** frente a **XSD (XML Schema Definition)**?",
+        options: {
+          a: "DTD no usa sintaxis XML, carece de tipos de datos fuertes (como `xs:integer`, `xs:date`, `xs:decimal`), no soporta espacios de nombres (namespaces) ni restricciones precisas de cardinalidad `minOccurs`/`maxOccurs`",
+          b: "DTD solo funciona en Linux y XSD solo en Windows",
+          c: "DTD permite validar expresiones regulares y XSD no",
+          d: "XSD no permite definir elementos complejos"
+        },
+        correct: "a",
+        explanation: "XSD es el estándar moderno escrito en el mismo formato XML, con tipado fuerte, namespaces y facetas de restricción (`xs:restriction`, `xs:pattern`, `minOccurs`/`maxOccurs`)."
+      },
+      {
+        id: 126, section: 3, block: 13,
+        question: "Dentro de un esquema **XSD**, estás definiendo una restricción de patrón `<xs:pattern value=\"[A-Z]{3}\\d{3}\"/>`. ¿Por qué **no** se escriben las anclas `^` y `$` dentro de `xs:pattern`?",
+        options: {
+          a: "Porque en XML Schema (XSD) los patrones de `<xs:pattern>` están implícitamente anclados al inicio y al final de todo el valor del elemento o atributo",
+          b: "Porque XSD no soporta llaves `{3}` ni clases de caracteres `[A-Z]`",
+          c: "Porque `^` en XSD significa suma aritmética",
+          d: "Porque `<xs:pattern>` valida solo los primeros 3 caracteres"
+        },
+        correct: "a",
+        explanation: "A diferencia de `System.Text.RegularExpressions.Regex`, las expresiones regulares de XSD siempre evalúan la totalidad de la cadena por defecto sin necesidad de `^` ni `$`."
+      },
+      {
+        id: 127, section: 3, block: 13,
+        question: "En C#, querés validar un archivo `pedidos.xml` contra su esquema `pedidos.xsd` antes de procesarlo. ¿Qué clases del espacio de nombres `System.Xml` utilizás?",
+        options: {
+          a: "`XmlReaderSettings` con `ValidationType = ValidationType.Schema`, agregando el `.xsd` a `settings.Schemas.Add(...)`, y leyendo el XML con `XmlReader.Create(rutaXml, settings)`",
+          b: "`SqlDataAdapter` con `MissingSchemaAction.AddWithKey`",
+          c: "`DataSet.WriteXml(rutaXml, XmlWriteMode.IgnoreSchema)`",
+          d: "`Regex.IsMatch(rutaXml, rutaXsd)`"
+        },
+        correct: "a",
+        explanation: "La validación formal contra XSD en .NET se realiza configurando `XmlReaderSettings` (`ValidationType.Schema`, evento `ValidationEventHandler`) e iterando el documento mediante `XmlReader`."
+      },
+      {
+        id: 128, section: 3, block: 13,
+        question: "¿Qué requisitos debe cumplir una clase C# `Factura` para poder ser serializada y deserializada directamente mediante `System.Xml.Serialization.XmlSerializer`?",
+        options: {
+          a: "Ser una clase `public` y contar con un **constructor público sin parámetros**, serializando únicamente sus propiedades y campos públicos de lectura/escritura",
+          b: "Heredar obligatoriamente de `DataSet`",
+          c: "Tener todos sus campos marcados como `private readonly`",
+          d: "Implementar `IDisposable` y `IComparable`"
+        },
+        correct: "a",
+        explanation: "`XmlSerializer` utiliza reflexión pública: exige que la clase sea `public`, tenga un constructor sin parámetros para poder instanciarla al deserializar y solo exporta miembros públicos."
+      },
+      {
+        id: 129, section: 3, block: 13,
+        question: "En XSD, ¿qué diferencia existe entre los compositores `<xs:all>` y `<xs:choice>`?",
+        options: {
+          a: "`<xs:all>` permite que todos los elementos declarados aparezcan como máximo una vez en **cualquier orden**; `<xs:choice>` permite que aparezca **únicamente uno** de los elementos listados",
+          b: "`<xs:all>` obliga a un orden estricto y `<xs:choice>` permite todos a la vez",
+          c: "Ambos permiten repetir cada elemento infinitas veces",
+          d: "`<xs:choice>` solo se aplica a atributos y `<xs:all>` a texto"
+        },
+        correct: "a",
+        explanation: "`xs:sequence` = orden fijo; `xs:all` = todos sin importar el orden; `xs:choice` = selección exclusiva (XOR) entre alternativas."
+      },
+      {
+        id: 130, section: 3, block: 13,
+        question: "En ADO.NET Desconectado con XML, ¿qué efecto tiene configurar `ds.EnforceConstraints = false;` antes de cargar datos desordenados y volver a ponerlo en `true` después?",
+        options: {
+          a: "Suspende temporalmente la verificación de claves primarias, únicas y foráneas durante la carga masiva y las valida todas juntas al reactivar `true`",
+          b: "Borra definitivamente todas las `DataRelation` del `DataSet`",
+          c: "Convierte el `DataSet` a modo conectado contra SQL Server",
+          d: "Impide guardar el archivo con `WriteXml`"
+        },
+        correct: "a",
+        explanation: "Desactivar temporalmente `EnforceConstraints` evita excepciones cuando se cargan filas hijas antes que las padres, validando la integridad referencial completa al volver a `true`."
+      },
+
+      // Bloque A4 (131-140): Regex Avanzado y Controles en Tiempo de Diseño
+      {
+        id: 131, section: 3, block: 14,
+        question: "En .NET, `Match` hereda de `Group`, y `Group` hereda de `Capture`. Si aplicás el patrón `@\"^(\\d)+$\"` sobre la cadena `\"789\"`, ¿qué contienen `m.Groups[1].Value` y `m.Groups[1].Captures`?",
+        options: {
+          a: "`m.Groups[1].Value` vale `\"9\"` (la última iteración del grupo), mientras que `m.Groups[1].Captures` conserva las 3 capturas individuales: `\"7\"`, `\"8\"` y `\"9\"`",
+          b: "`m.Groups[1].Value` vale `\"789\"` y `Captures` está vacío",
+          c: "`m.Groups[1].Value` vale `\"7\"` (la primera captura) y descarta el resto",
+          d: "Lanza excepción porque no se puede poner `+` fuera de un paréntesis"
+        },
+        correct: "a",
+        explanation: "Cuando un grupo de captura tiene un cuantificador externo (`(\\d)+`), el `Group` expone solo la última coincidencia (`\"9\"`), pero su colección `Captures` guarda el historial completo de cada paso (`\"7\"`, `\"8\"`, `\"9\"`)."
+      },
+      {
+        id: 132, section: 3, block: 14,
+        question: "¿Qué diferencia existe entre un grupo sin captura `(?:...)` y una aserción de búsqueda anticipada positiva (**positive lookahead**) `(?=...)`?",
+        options: {
+          a: "`(?:...)` agrupa sin crear grupo numerado pero **consume** caracteres; `(?=...)` verifica que lo que sigue coincida **sin consumir** caracteres (ancho cero)",
+          b: "Ambos crean grupos numerados en `m.Groups[1]`",
+          c: "`(?=...)` busca hacia atrás y `(?:...)` busca hacia adelante",
+          d: "No hay diferencia, ambos consumen la misma cantidad de caracteres"
+        },
+        correct: "a",
+        explanation: "Los *lookarounds* (`(?=...)`, `(?!...)`, `(?<=...)`, `(?<!...)`) son aserciones de ancho cero ideales para validar múltiples condiciones simultáneas (ej. políticas de contraseñas) sin avanzar el cursor."
+      },
+      {
+        id: 133, section: 3, block: 14,
+        question: "Querés detectar palabras repetidas consecutivas en un texto (ej. `\"el el\"` o `\"casa casa\"`) usando una **referencia hacia atrás (backreference)**. ¿Qué patrón es correcto?",
+        options: {
+          a: "`@\"\\b(\\w+)\\s+\\1\\b\"` (con `RegexOptions.IgnoreCase`)",
+          b: "`@\"\\b(\\w+)\\s+$1\\b\"`",
+          c: "`@\"\\b(?:\\w+)\\s+\\1\\b\"`",
+          d: "`@\"^(\\w+)=\\1$\"`"
+        },
+        correct: "a",
+        explanation: "Dentro del patrón de búsqueda, `\\1` (o `\\k<nombre>`) exige coincidir exactamente con el mismo texto capturado por el grupo 1 (mientras que `$1` se usa en la cadena de reemplazo de `Regex.Replace`)."
+      },
+      {
+        id: 134, section: 3, block: 14,
+        question: "¿Qué efecto tiene `RegexOptions.Multiline` frente a `RegexOptions.Singleline` en el motor de Regex de .NET?",
+        options: {
+          a: "`Multiline` hace que `^` y `$` coincidan al inicio y fin de **cada línea** (además del texto); `Singleline` hace que el punto `.` coincida también con el salto de línea `\\n`",
+          b: "`Multiline` permite escribir la expresión regular en varias líneas con comentarios",
+          c: "`Singleline` prohíbe el uso de cuantificadores `*` y `+`",
+          d: "Ambos desactivan la distinción entre mayúsculas y minúsculas"
+        },
+        correct: "a",
+        explanation: "Por defecto `.` no captura `\\n` y `^`/`$` marcan inicio/fin de toda la cadena. `Singleline` cambia el comportamiento de `.`, mientras que `Multiline` cambia el comportamiento de `^` y `$`."
+      },
+      {
+        id: 135, section: 3, block: 14,
+        question: "¿Cómo se previene un ataque o bloqueo de CPU por **catastrophic backtracking (ReDoS)** al evaluar expresiones regulares complejas sobre entradas de usuario en .NET?",
+        options: {
+          a: "Pasando un `TimeSpan` de `matchTimeout` al constructor/método de `Regex` (capturando `RegexMatchTimeoutException`) y evitando cuantificadores anidados ambiguos",
+          b: "Activando `RegexOptions.IgnoreCase`",
+          c: "Usando `Regex.Split` en lugar de `Regex.IsMatch`",
+          d: "Ejecutando la validación dentro de `OnPaint`"
+        },
+        correct: "a",
+        explanation: "El parámetro `matchTimeout` (por ejemplo `TimeSpan.FromMilliseconds(250)`) corta la evaluación si el motor entra en retroceso exponencial y lanza `RegexMatchTimeoutException`."
+      },
+      {
+        id: 136, section: 3, block: 14,
+        question: "En .NET moderno (C# 11 / .NET 7+), ¿qué ventaja aporta decorar un método parcial con `[GeneratedRegex(@\"^[A-Z]{3}\\d{3}$\")]` frente a `new Regex(...)`?",
+        options: {
+          a: "Genera el código C# optimizado de la máquina de estados en **tiempo de compilación** (Source Generator), eliminando el costo de parseo/JIT en arranque y soportando Native AOT",
+          b: "Convierte la expresión regular en una consulta SQL",
+          c: "Evita tener que validar nulos en `SqlDataReader`",
+          d: "Genera automáticamente un `UserControl` visual"
+        },
+        correct: "a",
+        explanation: "El generador de código fuente `[GeneratedRegex]` emite código C# estático y altamente optimizado al compilar, sin reflexión ni emisión IL en tiempo de ejecución."
+      },
+      {
+        id: 137, section: 3, block: 14,
+        question: "En un control personalizado tenés una propiedad calculada de solo lectura `public bool EsValido => Regex.IsMatch(Text, Patron);`. ¿Qué atributos debés colocarle para que **no** aparezca en la ventana Propiedades ni intente serializarse en `.Designer.cs`?",
+        options: {
+          a: "`[Browsable(false)]` y `[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]`",
+          b: "`[DefaultValue(true)]` y `[Category(\"Datos\")]`",
+          c: "`[DefaultProperty(\"EsValido\")]`",
+          d: "`[ToolboxItem(true)]`"
+        },
+        correct: "a",
+        explanation: "`[Browsable(false)]` oculta la propiedad del `PropertyGrid`, y `[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]` evita que el diseñador genere código de asignación para ella."
+      },
+      {
+        id: 138, section: 3, block: 14,
+        question: "Dentro del constructor o evento `Load` de tu `UserControl`, necesitás evitar que se ejecute una consulta a base de datos o lógica de red cuando abrís el formulario en el **Diseñador de Visual Studio**. ¿Cómo detectás el modo diseño?",
+        options: {
+          a: "Verificando `if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;`",
+          b: "Verificando `if (Debugger.IsAttached) return;`",
+          c: "Verificando `if (this.Visible == false) return;`",
+          d: "Verificando `if (Application.OpenForms.Count == 0) return;`"
+        },
+        correct: "a",
+        explanation: "Durante el constructor de un control hijo `this.DesignMode` todavía puede valer `false`, por lo que combinarlo con `LicenseManager.UsageMode == LicenseUsageMode.Designtime` protege de forma confiable el diseñador."
+      },
+      {
+        id: 139, section: 3, block: 14,
+        question: "Para distribuir tus controles personalizados a otros proyectos Windows Forms de una solución (o equipos de desarrollo), ¿cuál es el flujo estándar en Visual Studio?",
+        options: {
+          a: "Crear un proyecto de **Biblioteca de controles de Windows Forms**, compilarlo para generar el ensamblado `.dll`, referenciarlo desde la capa `UI` e incorporarlo al **Cuadro de herramientas** (Elegir elementos)",
+          b: "Copiar y pegar el código `.Designer.cs` dentro de `Program.cs`",
+          c: "Instalar el control en SQL Server como Stored Procedure",
+          d: "Exportar el control como archivo `.xsd`"
+        },
+        correct: "a",
+        explanation: "Empaquetar los controles en una biblioteca de clases/controles (`.dll`) permite reutilizarlos visualmente desde el Toolbox en cualquier proyecto `UI` respetando la separación en capas."
+      },
+      {
+        id: 140, section: 3, block: 14,
+        question: "En diseño adaptativo (responsive) de Windows Forms, ¿cómo se comportan `Dock` frente a `Anchor`, y qué función cumple `AutoScaleMode.Dpi`?",
+        options: {
+          a: "`Dock` tiene prioridad y anula `Anchor` (el orden de acoplamiento depende del z-order / `BringToFront()`); `AutoScaleMode.Dpi` escala automáticamente fuentes y dimensiones según la densidad de píxeles del monitor",
+          b: "`Anchor` siempre sobrescribe a `Dock`",
+          c: "`AutoScaleMode.Dpi` fija el formulario a 800x600 píxeles en cualquier pantalla",
+          d: "`TableLayoutPanel` no admite controles con `Dock = DockStyle.Fill`"
+        },
+        correct: "a",
+        explanation: "En WinForms `Dock` prevalece sobre `Anchor` (resolviéndose según el orden z de los controles en el contenedor), y `AutoScaleMode.Dpi` evita interfaces cortadas o diminutas en pantallas HD/4K."
+      },
+
+      // Bloque A5 (141-150): Reportería en .NET (Exposiciones de clase)
+      {
+        id: 141, section: 3, block: 15,
+        question: "Según lo expuesto en clase sobre sistemas de **Reporting**, ¿qué diferencia conceptual existe entre los **Dashboards / BI** (ej. Power BI) y los **Informes Paginados** (ej. RDLC, FastReport, QuestPDF)?",
+        options: {
+          a: "Los Dashboards están orientados a monitorización interactiva de KPIs y métricas gerenciales en pantalla; los Informes Paginados están diseñados para estructurar documentos estandarizados listos para imprimir o exportar (PDF/Excel/Word) con saltos de página controlados",
+          b: "Los Dashboards solo funcionan sin conexión y los Informes Paginados solo en la nube",
+          c: "Los Informes Paginados no pueden mostrar tablas ni totales",
+          d: "Son exactamente la misma herramienta con distinto nombre comercial"
+        },
+        correct: "a",
+        explanation: "En las presentaciones se diferenciaron ambos enfoques: dashboards para análisis visual de KPIs y reportes paginados para comprobantes, facturas, listados y resúmenes imprimibles/exportables."
+      },
+      {
+        id: 142, section: 3, block: 15,
+        question: "¿Cuál es la diferencia fundamental entre **RDL** (2004) y **RDLC** (*Report Definition Language Client-Side*, 2005) vista en la exposición del Grupo 1?",
+        options: {
+          a: "**RDL** se ejecuta en el servidor (SQL Server Reporting Services) consultando directo la base; **RDLC** se ejecuta localmente en la memoria del cliente (WinForms/ASP.NET), desacoplándose del motor de BD al recibir listas/DataTables ya armados por la aplicación",
+          b: "RDL es gratuito y RDLC requiere licencia empresarial por núcleo",
+          c: "RDLC solo genera gráficos 3D y RDL solo archivos CSV",
+          d: "RDL usa sintaxis C# y RDLC usa Python"
+        },
+        correct: "a",
+        explanation: "El sufijo *Client-Side* de RDLC nació precisamente para procesar el reporte en memoria del cliente a partir de objetos o `DataTable` entregados por las capas de la aplicación, sin depender de un servidor SSRS."
+      },
+      {
+        id: 143, section: 3, block: 15,
+        question: "En la anatomía interna de un archivo `.rdlc` (que es un archivo XML), ¿qué roles cumplen el **DataSet**, el **DataSource**, el control **Tablix** y las expresiones internas?",
+        options: {
+          a: "`DataSet` actúa como el molde/esquema de campos dentro del reporte; `DataSource` aporta los datos reales en ejecución; `Tablix` combina tabla y matriz dinámica; y las expresiones internas se escriben en **Visual Basic** (ej. `IIf`, `IsNothing`)",
+          b: "`DataSet` contiene la cadena de conexión SQL y las expresiones se escriben en C#",
+          c: "`Tablix` sirve únicamente para dibujar el pie de página (`Footer`)",
+          d: "El `.rdlc` es un binario compilado que no puede abrirse como XML"
+        },
+        correct: "a",
+        explanation: "Tal como mostró el Grupo 1, en `.rdlc` se separa el molde (`DataSet`) de los datos inyectados (`ReportDataSource`), se organiza en `Header`, `Body` (con `Tablix`) y `Footer`, y las fórmulas usan sintaxis VB (`IIf`, `IsNothing`)."
+      },
+      {
+        id: 144, section: 3, block: 15,
+        question: "Para desarrollar y ejecutar reportes **RDLC** en Visual Studio, ¿qué dos piezas distintas se necesitan según la exposición y qué ocurre al renderizar sin interfaz gráfica?",
+        options: {
+          a: "La **extensión de Visual Studio** (*Microsoft RDLC Report Designer*) para tiempo de diseño visual, y el **paquete NuGet** (`ReportViewerCore` / comunidad) para tiempo de ejecución; además `LocalReport.Render(\"PDF\")` permite obtener directamente un `byte[]` para guardar o enviar por mail",
+          b: "Solo instalar Adobe Acrobat Reader en el servidor",
+          c: "Únicamente agregar `using System.Drawing;` sin paquetes externos",
+          d: "Instalar Crystal Reports Server"
+        },
+        correct: "a",
+        explanation: "Sin la extensión de diseñador, Visual Studio abre el `.rdlc` como XML crudo; en runtime el paquete NuGet (`ReportViewer` / `LocalReport`) bindea datos y permite renderizar a `byte[]` (PDF, Word, Excel)."
+      },
+      {
+        id: 145, section: 3, block: 15,
+        question: "En **FastReport Open Source** (expuesto por el Grupo 3 con plantillas `.frx` en XML), ¿cómo se organiza visualmente el reporte y cuál es la secuencia exacta de 4 métodos para generar el PDF?",
+        options: {
+          a: "Se organiza en **bandas** (`ReportTitle`, `PageHeader`, `GroupHeader`, `Data`, `GroupFooter`, `ReportSummary`, `PageFooter`) y ejecuta: `report.Load(...)` → `report.RegisterData(...)` → `report.Prepare()` → `report.Export(pdfExport, ruta)`",
+          b: "Se dibuja píxel a píxel con coordenadas `(X, Y)` usando `DrawLine`",
+          c: "Ejecuta `ConnectSql()` → `ExecuteReader()` → `WriteXml()` → `Print()`",
+          d: "Incluye un visor WinForms nativo completo en la versión Open Source sin necesidad de exportar"
+        },
+        correct: "a",
+        explanation: "FastReport trabaja por bandas declaradas en XML (`.frx`), sigue el ciclo `Load` → `RegisterData` → `Prepare` → `Export` (mediante plugin `PDFSimpleExport`) y, al no traer visor WinForms en su edición libre, suele previsualizarse en un `DataGridView` antes de exportar."
+      },
+      {
+        id: 146, section: 3, block: 15,
+        question: "¿Qué característica distingue a **QuestPDF** (expuesto por el Grupo 2) frente a herramientas basadas en diseñadores visuales como RDLC o FastReport?",
+        options: {
+          a: "No tiene diseñador visual arrastrar-y-soltar: toda la estructura (`Header`, `Content`, `Footer`, tablas con cabecera repetida automática) se programa con una **API fluida en C#** (`Document.Create(...)`) que calcula saltos de página responsivos al contenido",
+          b: "Solo funciona en .NET Framework 3.5 y requiere Internet para generar cada PDF",
+          c: "Utiliza archivos `.rpt` binarios heredados de VB6",
+          d: "Dibuja gráficos estadísticos nativamente sin necesidad de librerías externas"
+        },
+        correct: "a",
+        explanation: "QuestPDF define el layout mediante código C# fluido e indentado, resuelve automáticamente la paginación y repetición de encabezados de tabla, y para gráficos estadísticos se combina con **ScottPlot** inyectando vectores **SVG**."
+      },
+      {
+        id: 147, section: 3, block: 15,
+        question: "¿Qué condición de licenciamiento requiere **QuestPDF** en código antes de generar cualquier documento?",
+        options: {
+          a: "Configurar `QuestPDF.Settings.License = LicenseType.Community;` (gratuita para aprendizaje, open source y empresas con ingresos anuales menores a 1 millón de dólares; comercial por encima de ese umbral)",
+          b: "Publicar obligatoriamente el código fuente del proyecto bajo licencia AGPL",
+          c: "Pagar una suscripción mensual por cada usuario que abra el PDF",
+          d: "No requiere declarar ninguna propiedad de licencia"
+        },
+        correct: "a",
+        explanation: "QuestPDF exige asignar explícitamente `QuestPDF.Settings.License` (por ejemplo en un constructor estático de una clase base `ReporteBase`) antes de invocar `GeneratePdf()`."
+      },
+      {
+        id: 148, section: 3, block: 15,
+        question: "Al comparar **PDFsharp** con su biblioteca complementaria **MigraDoc** (expuestas por el Grupo 4), ¿cuál es la diferencia fundamental en su modelo de maquetación?",
+        options: {
+          a: "**PDFsharp** trabaja con un modelo de **coordenadas exactas `(X, Y)`** sobre la hoja mediante `XGraphics` (`DrawString`, `DrawLine`, `XFont`, `XBrush`, `XPen`), obligando a calcular saltos de página a mano; **MigraDoc** trabaja con un **modelo de flujo** (secciones, párrafos, tablas y estilos) que pagina automáticamente",
+          b: "PDFsharp es solo para leer PDFs y MigraDoc solo para firmar digitalmente",
+          c: "MigraDoc usa coordenadas en píxeles y PDFsharp usa HTML/CSS nativo",
+          d: "PDFsharp 6.5 mantiene licencia MIT gratuita sin restricciones comerciales"
+        },
+        correct: "a",
+        explanation: "PDFsharp brinda control milimétrico por coordenadas (además de unir/dividir/proteger PDFs existentes, usando v6.2 bajo licencia MIT), mientras que MigraDoc abstrae el flujo de texto, tablas y saltos de página."
+      },
+      {
+        id: 149, section: 3, block: 15,
+        question: "Sobre **iText / iTextSharp** (expuesto por el Grupo 5) y **Crystal Reports** (comentado en el cierre de clase), ¿qué afirmación es correcta?",
+        options: {
+          a: "iText tiene arquitectura modular (`IO`, `Kernel`, `Layout` + add-ons como `pdfHTML`) y su versión gratuita usa licencia **AGPL** (exige liberar el código fuente del sistema o adquirir licencia comercial); Crystal Reports ofrece diseñador visual legado en .NET Framework pero resulta rígido y pesado de mantener",
+          b: "iText tiene licencia MIT sin restricciones y Crystal Reports es la tecnología recomendada para .NET 10 multiplataforma",
+          c: "En iText nunca es necesario cerrar el `Document` (`doc.Close()`) para que el archivo PDF sea válido",
+          d: "Crystal Reports genera los gráficos vectoriales usando ScottPlot"
+        },
+        correct: "a",
+        explanation: "La licencia AGPL de iText obliga a abrir el código fuente si no se paga licencia comercial (critico en bancos o software propietario), y llamar a `doc.Close()` es indispensable para volcar y cerrar la estructura interna del PDF."
+      },
+      {
+        id: 150, section: 3, block: 15,
+        question: "Desde el punto de vista de la **arquitectura en capas** discutida transversalmente en las exposiciones de clase, ¿qué responsabilidad debe tener el módulo o clase de Reportería (`ReporteBase` / `GeneradorReportes`)?",
+        options: {
+          a: "Recibir únicamente entidades de negocio (`BE`) o `DataTable` ya procesados y calculados por la `BLL`/`Mapper`, limitándose a maquetar y renderizar el documento sin conocer cadenas de conexión ni reglas de negocio",
+          b: "Abrir su propia `SqlConnection` y ejecutar `SELECT` directamente contra SQL Server desde la plantilla",
+          c: "Calcular el IVA y descontar el stock dentro del evento `Render` del PDF",
+          d: "Reemplazar por completo a la capa `BLL`"
+        },
+        correct: "a",
+        explanation: "Todos los grupos coincidieron con la cátedra: el generador de reportes pertenece a la capa de presentación/salida, recibe datos ya validados y calculados por `BLL`, y su única responsabilidad es dibujar el documento."
+      }
+    ];
+
+    // ==================== COMPENDIO EXTENSO DE ESTUDIO (SECCIÓN 4) ====================
+    const STUDY_MODULES = [
+      {
+        id: 'm1',
+        badge: 'Módulo 1',
+        title: 'POO, Calidad de Clases, Entorno .NET, Ensamblados y Reflection',
+        content: `
+          <h3>1. Fundamentos de POO (Alan Kay) y Relaciones UML</h3>
+          <p>Según la formulación original de <strong>Alan Kay</strong>, un sistema orientado a objetos se rige por tres pilares: <strong>todo es un objeto</strong>, cada objeto posee su propia memoria estructurada en términos de otros objetos y toda computación ocurre mediante el <strong>envío de mensajes</strong> entre objetos.</p>
+          <ul>
+            <li><strong>Asociación:</strong> Relación estructural general entre clases (ej. <code class="inline-code">Cliente</code> y <code class="inline-code">Pedido</code>).</li>
+            <li><strong>Agregación (Rombo vacío):</strong> Relación todo/parte débil. Si se destruye el contenedor (<code class="inline-code">Curso</code>), las partes (<code class="inline-code">Alumno</code>) siguen existiendo de forma independiente.</li>
+            <li><strong>Composición (Rombo lleno):</strong> Relación todo/parte fuerte con ciclo de vida dependiente. Si se elimina el todo (<code class="inline-code">Factura</code>), sus partes (<code class="inline-code">LineaDeFactura</code>) dejan de existir.</li>
+            <li><strong>Herencia / Generalización (Triángulo vacío):</strong> Relación <em>"es un"</em> donde una subclase especializa comportamiento o estado de una superclase.</li>
+          </ul>
+
+          <h3>2. Cinco Criterios de Calidad en el Diseño de Clases</h3>
+          <ul>
+            <li><strong>Alta Cohesión:</strong> Mide cuánto se relacionan entre sí los miembros de una clase. Una clase cohesiva tiene una única responsabilidad clara y bien delimitada.</li>
+            <li><strong>Bajo Acoplamiento:</strong> Mide el grado de dependencia entre clases o capas distintas. A menor acoplamiento, mayor facilidad para modificar o reemplazar módulos sin efecto cascada.</li>
+            <li><strong>Suficiencia:</strong> La clase captura las características mínimas indispensables para permitir una interacción útil y significativa.</li>
+            <li><strong>Complexión (Completitud):</strong> La interfaz pública cubre todos los aspectos razonables y esperados de la abstracción modelada, sin dejar operaciones esenciales afuera.</li>
+            <li><strong>Ser Primitivo (Primitivismo):</strong> Las operaciones básicas son atómicas y requieren acceso directo al estado interno; las operaciones compuestas de alto nivel se construyen apoyándose en las primitivas.</li>
+          </ul>
+
+          <h3>3. Arquitectura del CLR, Compilación en Dos Pasos y Ensamblados</h3>
+          <p>En .NET la ejecución se realiza en dos etapas: primero el compilador de lenguaje (<code class="inline-code">csc.exe</code> para C#) traduce el código fuente a <strong>MSIL</strong> (<em>Microsoft Intermediate Language</em>) + <strong>Metadatos</strong>; luego, en tiempo de ejecución, el <strong>CLR</strong> (<em>Common Language Runtime</em>) mediante el compilador <strong>JIT</strong> (<em>Just-In-Time</em>) compila cada método MSIL a código máquina nativo de la CPU anfitriona.</p>
+          <h4>Anatomía interna de un Módulo Administrado</h4>
+          <ul>
+            <li><strong>Encabezado PE (Portable Executable):</strong> Permite que Windows reconozca el archivo y ejecute una instrucción inicial <code class="inline-code">JMP</code> hacia <code class="inline-code">_CorExeMain</code> en <code class="inline-code">mscoree.dll</code> para arrancar el CLR.</li>
+            <li><strong>Encabezado .NET Framework:</strong> Indica versión del runtime requerida, ubicación de metadatos y punto de entrada administrado.</li>
+            <li><strong>Metadatos:</strong> Tablas descriptivas de todos los tipos, propiedades, métodos, parámetros e interfaces que el módulo define y referencia. Son la base de <strong>Reflection</strong> y de la interoperabilidad entre lenguajes .NET.</li>
+            <li><strong>Manifiesto del Ensamblado:</strong> Existe uno por ensamblado (lógico, compuesto por uno o varios módulos) y describe su identidad: nombre, versión, cultura, clave pública y lista de archivos.</li>
+          </ul>
+          <p>Los ensamblados pueden ser <strong>estáticos</strong> (persistidos en disco como <code class="inline-code">.dll</code> o <code class="inline-code">.exe</code>) o <strong>dinámicos</strong> (generados en memoria en ejecución mediante <code class="inline-code">Reflection.Emit</code>). Como el MSIL conserva metadatos ricos, es reversible mediante <code class="inline-code">ILDASM</code>; por ello en productos comerciales se emplean <strong>ofuscadores</strong>.</p>
+
+          <h3>4. Herramientas del Framework, GAC, AppDomain y Reflection</h3>
+          <table class="study-table">
+            <thead>
+              <tr><th>Herramienta / Clase</th><th>Función Principal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline-code">sn -k clave.snk</code></td><td>Genera un par de claves pública/privada (<em>Strong Name</em>) para firmar un ensamblado y garantizar integridad y unicidad.</td></tr>
+              <tr><td><code class="inline-code">csc /keyfile:clave.snk</code></td><td>Compila por consola firmando el ensamblado resultante.</td></tr>
+              <tr><td><code class="inline-code">gacutil -i MiLib.dll</code></td><td>Instala un ensamblado con nombre seguro en el <strong>GAC</strong> (<em>Global Assembly Cache</em>) para compartirlo entre aplicaciones.</td></tr>
+              <tr><td><code class="inline-code">ILDASM.exe</code></td><td>Desensamblador que permite inspeccionar el manifiesto, los metadatos y las instrucciones MSIL de un módulo.</td></tr>
+              <tr><td><code class="inline-code">FUSLOGVW.exe</code></td><td>Visor de registros de enlace (<em>Assembly Binding Log Viewer</em>) para diagnosticar errores de carga de ensamblados.</td></tr>
+              <tr><td><code class="inline-code">AppDomain</code></td><td>Frontera de aislamiento lógico dentro de un proceso. <code class="inline-code">AppDomain.CurrentDomain.BaseDirectory</code> entrega la ruta base confiable de la aplicación.</td></tr>
+            </tbody>
+          </table>
+          <pre class="code-block">// Inspección dinámica de tipos mediante System.Reflection
+Assembly asm = Assembly.LoadFrom(rutaDll);
+foreach (Type tipo in asm.GetTypes())
+{
+    MethodInfo[] metodos = tipo.GetMethods();
+}</pre>
+        `
+      },
+      {
+        id: 'm2',
+        badge: 'Módulo 2',
+        title: 'Arquitectura Multicapa (3 y 5 Capas), MVC y Herencia en Base de Datos',
+        content: `
+          <h3>1. Requisitos Funcionales vs. No Funcionales</h3>
+          <p>Mientras los <strong>requisitos funcionales</strong> especifican <em>qué</em> operaciones realiza el sistema (altas, bajas, facturación, reportes), los <strong>requisitos no funcionales</strong> (escalabilidad, rendimiento, disponibilidad, seguridad, mantenibilidad) son los principales impulsores de las decisiones arquitectónicas.</p>
+
+          <h3>2. Arquitectura de 3 Capas vs. Arquitectura de 5 Capas</h3>
+          <p>Las dependencias entre proyectos son estrictamente jerárquicas y unidireccionales (Visual Studio prohíbe las <strong>referencias circulares</strong>):</p>
+          <ul>
+            <li><strong>Modelo de 3 Capas Clásico:</strong> <code class="inline-code">UI</code> (Presentación) &rarr; <code class="inline-code">BLL</code> (Lógica de Negocio) &rarr; <code class="inline-code">DAL</code> (Acceso a Datos), apoyadas en <code class="inline-code">BE</code> (Entidades de Negocio transversales).</li>
+            <li><strong>Modelo de 5 Capas del Material:</strong> Desdobla el acceso a datos para maximizar la cohesión:
+              <ol class="list-decimal pl-6 mt-1 space-y-1">
+                <li><strong>Vista (UI):</strong> Formularios WinForms y controles personalizados. Captura eventos, valida formato visual y delega en <code class="inline-code">BLL</code>.</li>
+                <li><strong>BLL (Business Logic Layer):</strong> Reglas de negocio, cálculos y validaciones definitivas independientes de la UI.</li>
+                <li><strong>Mapper (ORM manual):</strong> Traduce estructuras relacionales crudas (<code class="inline-code">DataTable</code>, <code class="inline-code">DataRow</code>) hacia objetos <code class="inline-code">BE</code> usando <code class="inline-code">dr.Field&lt;T&gt;(idx)</code> y viceversa.</li>
+                <li><strong>DAL (Data Access Layer):</strong> Define las consultas SQL o llamadas a Stored Procedures específicas de cada entidad heredando de <code class="inline-code">DAO</code>.</li>
+                <li><strong>DAO (<code class="inline-code">SQLKit</code>):</strong> Clase base <code class="inline-code">abstract</code> con constructor <code class="inline-code">protected</code> que encapsula <code class="inline-code">SqlConnection</code>, <code class="inline-code">SqlCommand</code>, apertura y cierre seguro.</li>
+              </ol>
+            </li>
+          </ul>
+          <pre class="code-block">// Patrón DAO abstracto (SQLKit) y uso seguro en DAL
+public abstract class SQLKit
+{
+    protected SqlConnection Conexion;
+    protected SqlCommand Comando;
+
+    protected SQLKit()
+    {
+        Conexion = new SqlConnection("Data Source=.;Initial Catalog=LUG;Integrated Security=True;Trust Server Certificate=True");
+        Comando = new SqlCommand { Connection = Conexion };
+    }
+}
+
+// Regla crítica: limpiar Parameters antes de reutilizar Comando
+Comando.Parameters.Clear();
+Comando.CommandText = "INSERT INTO Alumno (Nombre, DNI) VALUES (@Nombre, @DNI)";
+Comando.Parameters.Add("@Nombre", SqlDbType.VarChar, 50).Value = alumno.Nombre;
+Comando.Parameters.Add("@DNI", SqlDbType.VarChar, 8).Value = alumno.DNI;</pre>
+
+          <h3>3. Patrón MVC (Model-View-Controller)</h3>
+          <p>En <strong>MVC</strong>, el <strong>Modelo</strong> encapsula datos, reglas de negocio y persistencia sin conocer directamente a las Vistas; la <strong>Vista</strong> renderiza la interfaz; y el <strong>Controlador</strong> recibe las acciones del usuario, coordina el Modelo y actualiza la Vista.</p>
+
+          <h3>4. Normalización y Mapeo de Herencia en SQL Server</h3>
+          <p>Para evitar redundancia y anomalías de actualización se aplican las <strong>Formas Normales</strong>: <strong>1FN</strong> (valores atómicos sin grupos repetitivos), <strong>2FN</strong> (sin dependencias parciales respecto de una clave primaria compuesta) y <strong>3FN</strong> (sin dependencias transitivas entre atributos no clave).</p>
+          <h4>Dos estrategias para persistir Jerarquías de Clases (ej. <code class="inline-code">Producto</code>)</h4>
+          <ul>
+            <li><strong>Caso A — Subclases sin atributos propios (solo comportamiento polimórfico):</strong> Se utiliza una <strong>única tabla</strong> <code class="inline-code">Producto</code> con una columna discriminadora (<code class="inline-code">TipoProducto</code>: <code class="inline-code">1</code> = Nacional, <code class="inline-code">2</code> = Internacional). El <code class="inline-code">Mapper</code> lee el discriminador e instancia la subclase adecuada devolviendo <code class="inline-code">List&lt;Producto&gt;</code>.</li>
+            <li><strong>Caso B — Subclases con atributos propios distintos:</strong> Para respetar la normalización y evitar columnas llenas de <code class="inline-code">NULL</code>, se crea una <strong>tabla base</strong> <code class="inline-code">Producto</code> (PK <code class="inline-code">IdProducto</code> + campos comunes) y <strong>tablas hijas</strong> <code class="inline-code">ProductoNacional</code> y <code class="inline-code">ProductoInternacional</code> cuya PK es también FK hacia <code class="inline-code">Producto.IdProducto</code> (relación <code class="inline-code">1</code> a <code class="inline-code">0..1</code>).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'm3',
+        badge: 'Módulo 3',
+        title: 'Acceso a Datos con ADO.NET: Conectado, Desconectado SQL y Transacciones',
+        content: `
+          <h3>1. Proveedores de Datos en ADO.NET</h3>
+          <ul>
+            <li><strong><code class="inline-code">Microsoft.Data.SqlClient</code> / <code class="inline-code">System.Data.SqlClient</code>:</strong> Proveedor nativo de máximo rendimiento para SQL Server (protocolo TDS directo).</li>
+            <li><strong><code class="inline-code">System.Data.OleDb</code>:</strong> Acceso genérico basado en proveedores COM (Access, Excel, motores antiguos).</li>
+            <li><strong><code class="inline-code">System.Data.Odbc</code>:</strong> Puente estándar multiplataforma mediante controladores ODBC del sistema operativo.</li>
+          </ul>
+
+          <h3>2. Modelo 1: ADO.NET Conectado</h3>
+          <p>Requiere mantener la <code class="inline-code">SqlConnection</code> abierta durante la operación y cerrarla siempre en un bloque <code class="inline-code">finally</code> o mediante <code class="inline-code">using</code> para devolverla al <em>connection pool</em>.</p>
+          <table class="study-table">
+            <thead>
+              <tr><th>Método de <code class="inline-code">SqlCommand</code></th><th>Uso y Retorno</th><th>Cuidado con Valores Nulos</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline-code">ExecuteNonQuery()</code></td>
+                <td>Ejecuta <code class="inline-code">INSERT</code>, <code class="inline-code">UPDATE</code>, <code class="inline-code">DELETE</code> o SPs sin conjunto de filas. Retorna <code class="inline-code">int</code> (filas afectadas).</td>
+                <td>Para parámetros <code class="inline-code">ParameterDirection.Output</code>, leer <code class="inline-code">param.Value</code> luego de ejecutar.</td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">ExecuteScalar()</code></td>
+                <td>Retorna <code class="inline-code">object</code> con la 1ª columna de la 1ª fila (<code class="inline-code">COUNT</code>, <code class="inline-code">SUM</code>, <code class="inline-code">SCOPE_IDENTITY()</code>).</td>
+                <td>Si SQL devuelve <code class="inline-code">NULL</code> (ej. <code class="inline-code">SUM</code> sin filas), llega como <code class="inline-code">DBNull.Value</code> (o <code class="inline-code">null</code>). Verificar <code class="inline-code">res != null &amp;&amp; res != DBNull.Value</code> antes de convertir.</td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">ExecuteReader()</code></td>
+                <td>Abre un cursor conectado de solo avance (<code class="inline-code">SqlDataReader</code>). Puede volcarse rápido a memoria con <code class="inline-code">dt.Load(dr)</code>.</td>
+                <td>Antes de llamar a <code class="inline-code">dr.GetString(i)</code> o <code class="inline-code">GetInt32(i)</code>, validar siempre <code class="inline-code">if (!dr.IsDBNull(i))</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Stored Procedures:</strong> Se configuran con <code class="inline-code">cmd.CommandType = CommandType.StoredProcedure;</code>. <code class="inline-code">SqlCommandBuilder.DeriveParameters(cmd)</code> consulta automáticamente los parámetros al servidor (exige conexión abierta). Aunque aceleran consultas, abusar de ellos acopla la lógica de negocio al motor ("esclavitud del SGBD").</p>
+
+          <h3>3. Transacciones ACID y Niveles de Aislamiento</h3>
+          <p>Secuencia obligatoria: <code class="inline-code">con.Open()</code> &rarr; <code class="inline-code">SqlTransaction tx = con.BeginTransaction()</code> &rarr; <code class="inline-code">cmd.Transaction = tx</code> &rarr; ejecutar comandos &rarr; <code class="inline-code">tx.Commit()</code> (o <code class="inline-code">tx.Rollback()</code> en el <code class="inline-code">catch</code>).</p>
+          <table class="study-table">
+            <thead>
+              <tr><th>Nivel de Aislamiento</th><th>Lectura Sucia (Dirty Read)</th><th>Lectura No Repetible</th><th>Fila Fantasma (Phantom)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline-code">ReadUncommitted</code></td><td>Posible</td><td>Posible</td><td>Posible</td></tr>
+              <tr><td><code class="inline-code">ReadCommitted</code> (Defecto SQL)</td><td>Evitada</td><td>Posible</td><td>Posible</td></tr>
+              <tr><td><code class="inline-code">RepeatableRead</code></td><td>Evitada</td><td>Evitada</td><td>Posible</td></tr>
+              <tr><td><code class="inline-code">Serializable</code></td><td>Evitada</td><td>Evitada</td><td>Evitada</td></tr>
+            </tbody>
+          </table>
+
+          <h3>4. Modelo 2: ADO.NET Desconectado SQL</h3>
+          <p>Trabaja sobre una caché relacional en memoria (<code class="inline-code">DataSet</code> y <code class="inline-code">DataTable</code>) sincronizada mediante <code class="inline-code">SqlDataAdapter</code> (<code class="inline-code">Fill</code> y <code class="inline-code">Update</code>), el cual abre y cierra automáticamente la conexión si estaba cerrada.</p>
+          <ul>
+            <li><strong><code class="inline-code">SqlCommandBuilder(da)</code>:</strong> Genera automáticamente <code class="inline-code">InsertCommand</code>, <code class="inline-code">UpdateCommand</code> y <code class="inline-code">DeleteCommand</code>, pero <strong>solo funciona</strong> si el <code class="inline-code">SELECT</code> consulta una única tabla (sin <code class="inline-code">JOIN</code>) con clave primaria.</li>
+            <li><strong>Estados de fila (<code class="inline-code">DataRowState</code>):</strong> <code class="inline-code">Detached</code> (recién salida de <code class="inline-code">dt.NewRow()</code> antes de <code class="inline-code">dt.Rows.Add()</code>), <code class="inline-code">Added</code>, <code class="inline-code">Unchanged</code>, <code class="inline-code">Modified</code> y <code class="inline-code">Deleted</code>.</li>
+            <li><strong><code class="inline-code">row.Delete()</code> vs. <code class="inline-code">dt.Rows.Remove(row)</code>:</strong> <code class="inline-code">Delete()</code> realiza baja lógica dejando la fila en <code class="inline-code">Deleted</code> para que <code class="inline-code">da.Update()</code> envíe el <code class="inline-code">DELETE</code> a SQL; <code class="inline-code">Remove()</code> la quita de memoria sin generar <code class="inline-code">DELETE</code>.</li>
+            <li><strong><code class="inline-code">AcceptChanges()</code> vs. <code class="inline-code">RejectChanges()</code>:</strong> Nunca llamar a <code class="inline-code">AcceptChanges()</code> antes de <code class="inline-code">da.Update()</code> porque pasa todas las filas a <code class="inline-code">Unchanged</code> y no se guarda nada en BD (<code class="inline-code">Update()</code> ya lo invoca internamente tras guardar). <code class="inline-code">RejectChanges()</code> revierte los cambios pendientes en memoria.</li>
+            <li><strong>Versiones y Vistas:</strong> <code class="inline-code">row["Col", DataRowVersion.Original]</code> lee el valor previo (base de la <strong>concurrencia optimista</strong> frente a "el último gana"). <code class="inline-code">DataView</code> permite filtrar por expresiones (<code class="inline-code">RowFilter</code>) y estados (<code class="inline-code">RowStateFilter = DataViewRowState.ModifiedCurrent</code>).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'm4',
+        badge: 'Módulo 4',
+        title: 'XML, Validación Formal (DTD y XSD), Serialización y ADO Desconectado XML',
+        content: `
+          <h3>1. XML Bien Formado vs. XML Válido</h3>
+          <ul>
+            <li><strong>XML Bien Formado:</strong> Cumple las reglas sintácticas del W3C: prólogo opcional (<code class="inline-code">&lt;?xml version="1.0"?&gt;</code>), un único elemento raíz, etiquetas cerradas y correctamente anidadas, sensibilidad a mayúsculas/minúsculas, valores de atributos entre comillas y escapado de las 5 entidades (<code class="inline-code">&amp;lt;</code>, <code class="inline-code">&amp;gt;</code>, <code class="inline-code">&amp;amp;</code>, <code class="inline-code">&amp;quot;</code>, <code class="inline-code">&amp;apos;</code>).</li>
+            <li><strong>XML Válido:</strong> Además de estar bien formado, cumple con las reglas estructurales y de tipos definidas en un esquema <strong>DTD</strong> o <strong>XSD</strong>.</li>
+            <li><strong>Atributo vs. Elemento Hijo:</strong> Los metadatos atómicos únicos (como <code class="inline-code">id="10"</code>) van en atributos; los datos repetibles, extensibles o con subestructura van como elementos hijos.</li>
+          </ul>
+
+          <h3>2. Validación Formal: DTD y XSD</h3>
+          <ul>
+            <li><strong>DTD (Document Type Definition):</strong> Sintaxis clásica no-XML (<code class="inline-code">&lt;!ELEMENT Curso (Codigo, Docente+, Nota?)&gt;</code>) con operadores <code class="inline-code">,</code> (secuencia), <code class="inline-code">|</code> (elección), <code class="inline-code">?</code> (0..1), <code class="inline-code">*</code> (0..N) y <code class="inline-code">+</code> (1..N). Carece de tipos fuertes y namespaces.</li>
+            <li><strong>XSD (XML Schema Definition):</strong> Escrito en XML, soporta tipos fuertes (<code class="inline-code">xs:integer</code>, <code class="inline-code">xs:decimal</code>, <code class="inline-code">xs:date</code>), compositores (<code class="inline-code">&lt;xs:sequence&gt;</code> orden fijo, <code class="inline-code">&lt;xs:all&gt;</code> cualquier orden, <code class="inline-code">&lt;xs:choice&gt;</code> selección exclusiva) y restricciones mediante <code class="inline-code">&lt;xs:pattern value="..."/&gt;</code> (donde las expresiones regulares van <strong>ancladas por defecto</strong> sin <code class="inline-code">^</code> ni <code class="inline-code">$</code>).</li>
+            <li><strong>Validación en C#:</strong> Se utiliza <code class="inline-code">XmlReaderSettings</code> con <code class="inline-code">ValidationType = ValidationType.Schema</code>, agregando el <code class="inline-code">.xsd</code> a <code class="inline-code">Schemas</code> e iterando con <code class="inline-code">XmlReader.Create(...)</code>.</li>
+          </ul>
+
+          <h3>3. Serialización de Objetos (<code class="inline-code">XmlSerializer</code>)</h3>
+          <p><code class="inline-code">XmlSerializer</code> convierte objetos C# a XML y viceversa. Exige que la clase sea <code class="inline-code">public</code>, posea un <strong>constructor público sin parámetros</strong> y serializa únicamente propiedades y campos públicos de lectura/escritura.</p>
+
+          <h3>4. Modelo 3: ADO.NET Desconectado con Persistencia XML</h3>
+          <p>En este modelo la capa <code class="inline-code">DAO</code> se limita a leer y escribir el <code class="inline-code">DataSet</code> en disco, mientras que el <code class="inline-code">Mapper</code> define el esquema relacional en memoria:</p>
+          <pre class="code-block">DataSet ds = new DataSet("Gestion");
+if (File.Exists(rutaXml))
+{
+    ds.ReadXml(rutaXml); // Reconstruye tablas, PKs y DataRelations si se guardó con WriteSchema
+}
+else
+{
+    // Inicializar esquema al arrancar antes de cualquier NewRow()
+    DataTable dtPer = new DataTable("Persona");
+    dtPer.Columns.Add("DNI", typeof(string));
+    dtPer.Columns.Add("Nombre", typeof(string));
+    dtPer.PrimaryKey = new DataColumn[] { dtPer.Columns["DNI"] };
+
+    DataTable dtCon = new DataTable("Contacto");
+    dtCon.Columns.Add("Per_DNI", typeof(string));
+    dtCon.Columns.Add("Telefono", typeof(string));
+
+    ds.Tables.AddRange(new[] { dtPer, dtCon });
+    ds.Relations.Add(new DataRelation("Per_Con", dtPer.Columns["DNI"], dtCon.Columns["Per_DNI"]));
+}
+
+// Guardar estructura XSD + datos
+ds.WriteXml(rutaXml, XmlWriteMode.WriteSchema);</pre>
+          <ul>
+            <li><strong>Navegación Maestro-Detalle:</strong> Desde una grilla enlazada a <code class="inline-code">DataTable</code>, el <code class="inline-code">DataBoundItem</code> es un <code class="inline-code">DataRowView</code> (<code class="inline-code">((DataRowView)dgv.SelectedRows[0].DataBoundItem).Row</code>). Luego <code class="inline-code">filaPadre.GetChildRows(rel)</code> obtiene los hijos (verificar <code class="inline-code">Length &gt; 0</code> antes de llamar a <code class="inline-code">CopyToDataTable()</code>).</li>
+            <li><strong>Bajas en XML:</strong> Como no hay <code class="inline-code">DataAdapter</code>, se remueve la fila con <code class="inline-code">dt.Rows.Remove(row)</code> y se persiste inmediatamente con <code class="inline-code">WriteXml</code>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'm5',
+        badge: 'Módulo 5',
+        title: 'Expresiones Regulares (Regex): Motor, Grupos, Lookarounds y Seguridad ReDoS',
+        content: `
+          <h3>1. Métodos Principales de <code class="inline-code">System.Text.RegularExpressions.Regex</code></h3>
+          <ul>
+            <li><strong><code class="inline-code">Regex.IsMatch(texto, patron)</code>:</strong> Retorna <code class="inline-code">bool</code> indicando si existe coincidencia (usar anclas <code class="inline-code">^</code> y <code class="inline-code">$</code> para validar la cadena completa, ej. patente <code class="inline-code">^[A-Z]{3}\\d{3}$</code>).</li>
+            <li><strong><code class="inline-code">Regex.Match(texto, patron)</code>:</strong> Retorna el primer objeto <code class="inline-code">Match</code> (<code class="inline-code">m.Success</code>).</li>
+            <li><strong><code class="inline-code">Regex.Matches(texto, patron)</code>:</strong> Retorna una <code class="inline-code">MatchCollection</code> con todas las ocurrencias en un texto (ideal para contar o extraer importes <code class="inline-code">\\d+(,\\d{2})?</code>).</li>
+            <li><strong><code class="inline-code">Regex.Replace(texto, patron, reemplazo)</code>:</strong> Sustituye coincidencias soportando referencias a grupos (<code class="inline-code">$1</code>, <code class="inline-code">$2</code>) o transformación de prefijos (<code class="inline-code">^SP</code> &rarr; <code class="inline-code">EU</code>).</li>
+            <li><strong><code class="inline-code">Regex.Escape(entradaUsuario)</code>:</strong> Escapa metacaracteres (<code class="inline-code">[</code>, <code class="inline-code">]</code>, <code class="inline-code">+</code>, <code class="inline-code">.</code>, <code class="inline-code">(</code>) cuando se busca texto ingresado por el usuario de forma literal.</li>
+          </ul>
+
+          <h3>2. Jerarquía <code class="inline-code">Match : Group : Capture</code> y Grupos Avanzados</h3>
+          <ul>
+            <li><strong>Grupos Numerados y Nombrados:</strong> <code class="inline-code">Groups[0]</code> siempre contiene toda la coincidencia completa; los paréntesis <code class="inline-code">(...)</code> comienzan en <code class="inline-code">Groups[1]</code>. Los grupos con nombre <code class="inline-code">(?&lt;anio&gt;\\d{4})</code> se leen con <code class="inline-code">m.Groups["anio"].Value</code>.</li>
+            <li><strong><code class="inline-code">CaptureCollection</code>:</strong> Cuando un grupo posee un cuantificador externo como <code class="inline-code">(\\d)+</code> sobre <code class="inline-code">"123"</code>, <code class="inline-code">Group.Value</code> guarda solo la última captura (<code class="inline-code">"3"</code>), mientras que <code class="inline-code">Group.Captures</code> conserva las tres (<code class="inline-code">"1"</code>, <code class="inline-code">"2"</code>, <code class="inline-code">"3"</code>).</li>
+            <li><strong>Grupos sin captura <code class="inline-code">(?:...)</code>:</strong> Agrupan subexpresiones sin reservar índice en <code class="inline-code">Groups</code>.</li>
+            <li><strong>Backreferences (<code class="inline-code">\\1</code>, <code class="inline-code">\\k&lt;nombre&gt;</code>):</strong> Exigen repetir dentro del mismo patrón exactamente el texto capturado previamente (ej. palabras duplicadas <code class="inline-code">\\b(\\w+)\\s+\\1\\b</code>).</li>
+            <li><strong>Lookarounds (Aserciones de ancho cero):</strong> Lookahead positivo <code class="inline-code">(?=...)</code>, negativo <code class="inline-code">(?!...)</code>, lookbehind positivo <code class="inline-code">(?&lt;=...)</code> y negativo <code class="inline-code">(?&lt;!...)</code> verifican contexto sin consumir caracteres.</li>
+          </ul>
+
+          <h3>3. Opciones, Rendimiento y Prevención de ReDoS</h3>
+          <ul>
+            <li><strong><code class="inline-code">RegexOptions</code>:</strong> <code class="inline-code">IgnoreCase</code> (insensible a mayúsculas), <code class="inline-code">Multiline</code> (<code class="inline-code">^</code> y <code class="inline-code">$</code> por línea), <code class="inline-code">Singleline</code> (<code class="inline-code">.</code> incluye <code class="inline-code">\\n</code>), <code class="inline-code">Compiled</code> y <code class="inline-code">ExplicitCapture</code>.</li>
+            <li><strong><code class="inline-code">[GeneratedRegex]</code>:</strong> Source Generator de .NET moderno que compila la máquina de estados a C# puro en tiempo de compilación.</li>
+            <li><strong>Prevención de ReDoS:</strong> Evitar cuantificadores anidados ambiguos como <code class="inline-code">(a+)+</code> y configurar siempre <code class="inline-code">matchTimeout</code> (<code class="inline-code">TimeSpan</code>) capturando <code class="inline-code">RegexMatchTimeoutException</code>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'm6',
+        badge: 'Módulo 6',
+        title: 'Controles Personalizados en Windows Forms, GDI+ y Diseño Adaptativo',
+        content: `
+          <h3>1. Las Tres Estrategias de Creación de Controles</h3>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li><strong>Controles Compuestos (<code class="inline-code">UserControl</code>):</strong> Combinan varios controles estándar (ej. <code class="inline-code">Label</code> + <code class="inline-code">TextBox</code>) en una superficie visual (<code class="inline-code">.cs</code> + <code class="inline-code">.Designer.cs</code>). Los controles internos deben mantenerse <code class="inline-code">private</code> y exponerse mediante <strong>propiedades públicas</strong> y <strong>eventos públicos</strong> (<code class="inline-code">public event EventHandler ...</code> disparados por un método <code class="inline-code">protected virtual OnXxx</code>).</li>
+            <li><strong>Controles Ampliados (Herencia de un control existente, ej. <code class="inline-code">TextBoxRegex : TextBox</code>):</strong> Extienden o restringen comportamiento sobrescribiendo métodos <code class="inline-code">protected override OnXxx</code>:
+              <ul class="list-disc pl-6 mt-1">
+                <li><code class="inline-code">OnKeyPress(KeyPressEventArgs e)</code>: Llamar a <code class="inline-code">base.OnKeyPress(e)</code> y asignar <code class="inline-code">e.Handled = true</code> para bloquear caracteres inválidos.</li>
+                <li><code class="inline-code">OnValidating(CancelEventArgs e)</code>: Llamar a <code class="inline-code">base.OnValidating(e)</code> y asignar <code class="inline-code">e.Cancel = !EsValido</code> para retener el foco si el dato es incorrecto.</li>
+              </ul>
+            </li>
+            <li><strong>Controles Dibujados desde Cero (<code class="inline-code">Control</code> + GDI+):</strong> Heredan directamente de <code class="inline-code">System.Windows.Forms.Control</code> y dibujan su apariencia sobrescribiendo <code class="inline-code">OnPaint(PaintEventArgs e)</code>.</li>
+          </ol>
+
+          <h3>2. Reglas de Dibujo GDI+ y Atributos del Diseñador</h3>
+          <ul>
+            <li><strong>Nunca dibujar fuera de <code class="inline-code">OnPaint</code>:</strong> Ante el cambio de una propiedad visual en su setter, invocar <code class="inline-code">Invalidate()</code> para solicitar el repintado al sistema operativo.</li>
+            <li><strong>Gestión de recursos GDI+:</strong> Objetos como <code class="inline-code">Pen</code>, <code class="inline-code">SolidBrush</code> y <code class="inline-code">Font</code> encapsulan recursos nativos (<code class="inline-code">IDisposable</code>) y deben liberarse siempre con bloques <code class="inline-code">using</code>.</li>
+            <li><strong>Atributos de integración con Visual Studio:</strong>
+              <ul>
+                <li><code class="inline-code">[Category("...")]</code> y <code class="inline-code">[Description("...")]</code> organizan y documentan la propiedad en el <code class="inline-code">PropertyGrid</code>.</li>
+                <li><code class="inline-code">[DefaultValue(valor)]</code> indica al diseñador cuándo omitir código en <code class="inline-code">.Designer.cs</code> (<strong>no</strong> inicializa la propiedad en C#; debe inicializarse en su declaración).</li>
+                <li><code class="inline-code">[Browsable(false)]</code> + <code class="inline-code">[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]</code> ocultan propiedades calculadas de solo lectura.</li>
+                <li><code class="inline-code">LicenseManager.UsageMode == LicenseUsageMode.Designtime</code> evita ejecutar acceso a BD o red mientras se edita el control en el diseñador.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>3. Maquetación Adaptativa (Responsive) en WinForms</h3>
+          <p>Para evitar interfaces rotas en distintas resoluciones o escalados de pantalla: utilizar <code class="inline-code">TableLayoutPanel</code> y <code class="inline-code">FlowLayoutPanel</code>, <code class="inline-code">Dock = DockStyle.Fill</code> (recordando que <code class="inline-code">Dock</code> prevalece sobre <code class="inline-code">Anchor</code> según el z-order), <code class="inline-code">AutoSize = true</code> en etiquetas y <code class="inline-code">AutoScaleMode.Dpi</code>.</p>
+        `
+      },
+      {
+        id: 'm7',
+        badge: 'Módulo 7 · Clase Especial',
+        title: 'Reportería en .NET: Herramientas Comparadas, Flujos y Licenciamiento',
+        content: `
+          <h3>1. Concepto de Reporting y Desacoplamiento Arquitectónico</h3>
+          <p>Un sistema de <strong>Reporting</strong> transforma datos atómicos persistidos en documentos estructurados, legibles e imprimibles (comprobantes, facturas, listados, rankings) para la toma de decisiones. Se distinguen dos grandes familias:</p>
+          <ul>
+            <li><strong>Dashboards / BI (ej. Power BI):</strong> Monitorización interactiva en pantalla de KPIs, métricas y tendencias.</li>
+            <li><strong>Informes Paginados:</strong> Documentos estandarizados con control de encabezados, pies de página, agrupamientos, subtotales y exportación a PDF/Excel/Word.</li>
+          </ul>
+          <p><strong>Regla de Arquitectura:</strong> El componente de reporte pertenece a la capa de salida/presentación. <strong>No</strong> debe abrir conexiones SQL ni calcular reglas de negocio; recibe listas de objetos (<code class="inline-code">BE</code>) o <code class="inline-code">DataTable</code> ya validados y calculados por <code class="inline-code">BLL</code>/<code class="inline-code">Mapper</code>.</p>
+
+          <h3>2. Cuadro Comparativo de Herramientas Expuestas en Clase</h3>
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>Herramienta</th>
+                <th>Paradigma de Diseño</th>
+                <th>Objetos / Flujo Clave</th>
+                <th>Licencia y Consideraciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RDLC</strong><br><span class="text-xs text-slate-400">(Client-Side)</span></td>
+                <td>Diseñador visual XML (<code class="inline-code">.rdlc</code>) en cliente (evolución de RDL servidor 2004).</td>
+                <td><code class="inline-code">DataSet</code> (molde) + <code class="inline-code">ReportDataSource</code> (datos) + control <code class="inline-code">Tablix</code> + secciones <code class="inline-code">Header/Body/Footer</code>. <code class="inline-code">LocalReport.Render("PDF")</code> devuelve <code class="inline-code">byte[]</code>.</td>
+                <td>Gratuita. Requiere <strong>extensión de VS</strong> en diseño y <strong>paquete NuGet</strong> (comunidad) en runtime. Expresiones internas en <strong>Visual Basic</strong> (<code class="inline-code">IIf</code>, <code class="inline-code">IsNothing</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>FastReport Open Source</strong></td>
+                <td>Diseñador por <strong>bandas</strong> en XML (<code class="inline-code">.frx</code>).</td>
+                <td>Bandas (<code class="inline-code">ReportTitle</code>, <code class="inline-code">PageHeader</code>, <code class="inline-code">GroupHeader</code>, <code class="inline-code">Data</code>, <code class="inline-code">GroupFooter</code>, <code class="inline-code">ReportSummary</code>, <code class="inline-code">PageFooter</code>). Ciclo: <code class="inline-code">Load()</code> &rarr; <code class="inline-code">RegisterData()</code> &rarr; <code class="inline-code">Prepare()</code> &rarr; <code class="inline-code">Export()</code>.</td>
+                <td>Licencia <strong>MIT</strong> (libre incluso comercialmente). La edición Open Source requiere plugin <code class="inline-code">PDFSimpleExport</code> y no trae visor WinForms embebido (se previsualiza en <code class="inline-code">DataGridView</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>QuestPDF</strong></td>
+                <td><strong>Código C# fluido</strong> sin diseñador visual (layout responsivo automático).</td>
+                <td><code class="inline-code">Document.Create()</code> con <code class="inline-code">Header</code>, <code class="inline-code">Content</code>, <code class="inline-code">Footer</code>, tablas con cabecera repetida automática y <code class="inline-code">GeneratePdf()</code>. Gráficos vectoriales SVG vía <strong>ScottPlot</strong>.</td>
+                <td>Exige declarar <code class="inline-code">Settings.License = LicenseType.Community</code> (gratuita si ingresos &lt; 1M USD/año; paga por encima). Ideal para .NET moderno (.NET 8/10).</td>
+              </tr>
+              <tr>
+                <td><strong>PDFsharp + MigraDoc</strong></td>
+                <td><strong>PDFsharp:</strong> Coordenadas exactas <code class="inline-code">(X,Y)</code>.<br><strong>MigraDoc:</strong> Flujo de párrafos/tablas.</td>
+                <td><code class="inline-code">PdfDocument</code>, <code class="inline-code">PdfPage</code>, <code class="inline-code">XGraphics</code> (<code class="inline-code">DrawString</code>, <code class="inline-code">DrawLine</code>, <code class="inline-code">XFont</code>, <code class="inline-code">XBrush</code>, <code class="inline-code">XPen</code>) y <code class="inline-code">PdfReader</code> para unir/firmar PDFs.</td>
+                <td>Versión <strong>6.2</strong> bajo licencia <strong>MIT</strong> (versiones 6.5+ cambian a licencia comercial/GPL). Sin MigraDoc los saltos de página deben calcularse manualmente.</td>
+              </tr>
+              <tr>
+                <td><strong>iText / iTextSharp</strong></td>
+                <td>Código C# modular por capas (<code class="inline-code">IO</code>, <code class="inline-code">Kernel</code>, <code class="inline-code">Layout</code>).</td>
+                <td><code class="inline-code">PdfWriter</code> &rarr; <code class="inline-code">PdfDocument</code> &rarr; <code class="inline-code">Document</code> (<code class="inline-code">Paragraph</code>, <code class="inline-code">Table</code>) &rarr; <code class="inline-code">doc.Close()</code> obligatorio. Soporta PDF/A, PDF/UA y firma digital.</td>
+                <td>Licencia dual: gratuita bajo <strong>AGPL</strong> (obliga a publicar el código fuente de todo tu software) o licencia comercial paga.</td>
+              </tr>
+              <tr>
+                <td><strong>Crystal Reports</strong></td>
+                <td>Diseñador visual legado ligado a .NET Framework Windows.</td>
+                <td>Archivos <code class="inline-code">.rpt</code> y visor <code class="inline-code">CrystalReportViewer</code>.</td>
+                <td>Tecnología legada pesada y rígida para mantener frente a alternativas modernas en .NET.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
       }
     ];
 
     const LETTERS = ['a', 'b', 'c', 'd'];
 
-    // Algoritmo Fisher-Yates para mezclar un array sin sesgo
+    // Algoritmo Fisher-Yates para mezclar opciones sin sesgo
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1500,8 +2587,6 @@
       return copy;
     }
 
-    // Genera un mapeo aleatorio de opciones para todas las preguntas
-    // Retorna: { [questionId]: { options: { a, b, c, d }, correct: 'a'|'b'|'c'|'d' } }
     function buildShuffledMap() {
       const map = {};
       RAW_QUESTIONS.forEach(q => {
@@ -1526,13 +2611,14 @@
       return map;
     }
 
-    // Estado de la aplicación
     let state = {
-      activeSection: 1, // 1 | 2
+      activeSection: 1, // 1 | 2 | 3 | 4
       mode: 'instant', // 'instant' | 'exam'
-      selectedBlock: 'all', // 'all' | 1..10
+      selectedBlock: 'all', // 'all' | 1..15
       wrongOnly: false,
       examSubmitted: false,
+      activeStudyModule: 'all',
+      studySearch: '',
       answers: {}, // { [questionId]: 'a'|'b'|'c'|'d' }
       shuffledMap: null
     };
@@ -1560,6 +2646,7 @@
           activeSection: state.activeSection,
           mode: state.mode,
           selectedBlock: state.selectedBlock,
+          activeStudyModule: state.activeStudyModule,
           answers: state.answers,
           shuffledMap: state.shuffledMap
         }));
@@ -1568,7 +2655,6 @@
       }
     }
 
-    // Devuelve la pregunta enriquecida con sus opciones ya mezcladas
     function getQuestionView(q) {
       const mapped = state.shuffledMap[q.id];
       return {
@@ -1578,19 +2664,31 @@
       };
     }
 
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Formatea bloques <pre class='code-block'>, código inline `...` y negritas **...** escapando <, >, &
     function formatRichText(text) {
       const preParts = text.split(/(<pre class='code-block'>[\s\S]*?<\/pre>)/g);
       return preParts.map(part => {
         if (part.startsWith("<pre class='code-block'>")) {
-          return part;
+          const inner = part
+            .replace(/^<pre class='code-block'>/, '')
+            .replace(/<\/pre>$/, '');
+          // Evitar doble escape si ya viene escapado parcialmente
+          const normalized = inner
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+          return `<pre class="code-block"><code>${escapeHtml(normalized)}</code></pre>`;
         }
         let formatted = part.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
         formatted = formatted.replace(/`([^`]+)`/g, (_, code) => {
-          const escaped = code
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-          return `<code class="inline-code">${escaped}</code>`;
+          return `<code class="inline-code">${escapeHtml(code)}</code>`;
         });
         return formatted;
       }).join('');
@@ -1611,19 +2709,45 @@
     }
 
     function renderSectionTabs() {
-      const tab1 = document.getElementById('tab-sec-1');
-      const tab2 = document.getElementById('tab-sec-2');
+      const styles = {
+        1: {
+          active: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-cyan-500/15 to-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/10',
+          inactive: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700'
+        },
+        2: {
+          active: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-violet-500/15 to-slate-900 border-violet-500/50 shadow-lg shadow-violet-500/10',
+          inactive: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700'
+        },
+        3: {
+          active: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-sky-500/15 to-slate-900 border-sky-500/50 shadow-lg shadow-sky-500/10',
+          inactive: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700'
+        },
+        4: {
+          active: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-emerald-500/15 to-slate-900 border-emerald-500/50 shadow-lg shadow-emerald-500/10',
+          inactive: 'p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700'
+        }
+      };
 
-      if (state.activeSection === 1) {
-        tab1.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-cyan-500/15 to-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/10';
-        tab2.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700';
-      } else {
-        tab1.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/70 border-slate-800 hover:border-slate-700';
-        tab2.className = 'p-4 rounded-2xl border text-left transition-all cursor-pointer bg-gradient-to-r from-violet-500/15 to-slate-900 border-violet-500/50 shadow-lg shadow-violet-500/10';
+      [1, 2, 3, 4].forEach(sec => {
+        const el = document.getElementById(`tab-sec-${sec}`);
+        el.className = state.activeSection === sec ? styles[sec].active : styles[sec].inactive;
+      });
+
+      const isStudy = state.activeSection === 4;
+      document.getElementById('quiz-controls-panel').classList.toggle('hidden', isStudy);
+      document.getElementById('questions-container').classList.toggle('hidden', isStudy);
+      document.getElementById('study-guide-section').classList.toggle('hidden', !isStudy);
+
+      if (isStudy) {
+        document.getElementById('bottom-exam-bar').classList.add('hidden');
+        document.getElementById('results-panel').classList.add('hidden');
+      } else if (state.mode === 'exam' && !state.examSubmitted) {
+        document.getElementById('bottom-exam-bar').classList.remove('hidden');
       }
     }
 
     function renderFilters() {
+      if (state.activeSection === 4) return;
       const container = document.getElementById('block-filters');
       const sectionBlocks = BLOCKS.filter(b => b.section === state.activeSection);
       const secTotal = RAW_QUESTIONS.filter(q => q.section === state.activeSection).length;
@@ -1662,27 +2786,32 @@
       let globalIncorrect = 0;
       let sec1Answered = 0;
       let sec2Answered = 0;
+      let sec3Answered = 0;
 
       allViews.forEach(q => {
         const ans = state.answers[q.id];
         if (ans) {
           globalAnswered++;
           if (q.section === 1) sec1Answered++;
-          else sec2Answered++;
+          else if (q.section === 2) sec2Answered++;
+          else if (q.section === 3) sec3Answered++;
 
           if (ans === q.correct) globalCorrect++;
           else globalIncorrect++;
         }
       });
 
-      const visible = getFilteredQuestions();
-      const visibleAnswered = visible.filter(q => Boolean(state.answers[q.id])).length;
-
       document.getElementById('stat-answered').textContent = globalAnswered;
       document.getElementById('sec1-badge').textContent = `${sec1Answered}/50`;
       document.getElementById('sec2-badge').textContent = `${sec2Answered}/50`;
-      document.getElementById('bottom-answered').textContent = visibleAnswered;
-      document.getElementById('bottom-total').textContent = visible.length;
+      document.getElementById('sec3-badge').textContent = `${sec3Answered}/50`;
+
+      if (state.activeSection !== 4) {
+        const visible = getFilteredQuestions();
+        const visibleAnswered = visible.filter(q => Boolean(state.answers[q.id])).length;
+        document.getElementById('bottom-answered').textContent = visibleAnswered;
+        document.getElementById('bottom-total').textContent = visible.length;
+      }
 
       const showLiveScore = state.mode === 'instant' || state.examSubmitted;
       const gradePct = globalAnswered > 0 ? Math.round((globalCorrect / globalAnswered) * 100) : 0;
@@ -1694,7 +2823,6 @@
       const pct = Math.round((globalAnswered / RAW_QUESTIONS.length) * 100);
       document.getElementById('progress-bar').style.width = `${pct}%`;
 
-      // Mostrar botón de repaso de incorrectas si existe al menos 1 error visible/revelado
       const btnWrongTop = document.getElementById('btn-review-wrong');
       if (showLiveScore && globalIncorrect > 0) {
         btnWrongTop.classList.remove('hidden');
@@ -1704,6 +2832,12 @@
     }
 
     function renderQuestions() {
+      if (state.activeSection === 4) {
+        renderStudyGuide();
+        updateStats();
+        return;
+      }
+
       const container = document.getElementById('questions-container');
       const visible = getFilteredQuestions();
 
@@ -1836,37 +2970,100 @@
       updateStats();
     }
 
-    function selectOption(questionId, letter) {
-      if (state.examSubmitted) return;
-      if (state.mode === 'instant' && state.answers[questionId]) return;
+    // Renderizado de Sección 4: Compendio de Estudio
+    function renderStudyGuide() {
+      const tabsEl = document.getElementById('study-module-tabs');
+      let tabsHtml = `
+        <button onclick="setStudyModule('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          state.activeStudyModule === 'all'
+            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50'
+            : 'bg-slate-900/90 text-slate-400 hover:text-slate-200 border border-slate-800'
+        }">
+          Todos los módulos (7)
+        </button>
+      `;
 
-      state.answers[questionId] = letter;
-      saveState();
-      renderQuestions();
+      STUDY_MODULES.forEach(m => {
+        const active = state.activeStudyModule === m.id;
+        tabsHtml += `
+          <button onclick="setStudyModule('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            active
+              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50'
+              : 'bg-slate-900/90 text-slate-400 hover:text-slate-200 border border-slate-800'
+          }">
+            ${m.badge}: ${m.title.split(':')[0]}
+          </button>
+        `;
+      });
+      tabsEl.innerHTML = tabsHtml;
 
-      if (!document.getElementById('results-panel').classList.contains('hidden')) {
-        renderResultsPanel();
+      const contentEl = document.getElementById('study-content-container');
+      const query = state.studySearch.trim().toLowerCase();
+
+      const filteredModules = STUDY_MODULES.filter(m => {
+        if (state.activeStudyModule !== 'all' && m.id !== state.activeStudyModule) return false;
+        if (!query) return true;
+        const plain = (m.title + ' ' + m.content.replace(/<[^>]+>/g, ' ')).toLowerCase();
+        return plain.includes(query);
+      });
+
+      if (filteredModules.length === 0) {
+        contentEl.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white">No se encontraron coincidencias para "${escapeHtml(state.studySearch)}"</p>
+            <p class="text-xs text-slate-400">Probá con otro término o limpiá el buscador.</p>
+          </div>
+        `;
+        return;
       }
+
+      contentEl.innerHTML = filteredModules.map(m => `
+        <article class="glass-card rounded-2xl p-5 sm:p-7 space-y-3 border-slate-800/90">
+          <div class="flex flex-wrap items-center gap-2.5 pb-3 border-b border-slate-800">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              ${m.badge}
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">${m.title}</h2>
+          </div>
+          <div class="study-prose">
+            ${m.content}
+          </div>
+        </article>
+      `).join('');
     }
 
-    function setSection(sectionId) {
-      state.activeSection = sectionId;
+    function setStudyModule(modId) {
+      state.activeStudyModule = modId;
+      saveState();
+      renderStudyGuide();
+    }
+
+    function filterStudyGuide(query) {
+      state.studySearch = query;
+      renderStudyGuide();
+    }
+
+    function setSection(sec) {
+      state.activeSection = sec;
       state.selectedBlock = 'all';
       state.wrongOnly = false;
-      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
+      const btnWrong = document.getElementById('btn-review-wrong');
+      if (btnWrong) {
+        btnWrong.textContent = 'Repasar solo incorrectas';
+        btnWrong.classList.remove('bg-rose-500/35');
+      }
       saveState();
       renderSectionTabs();
       renderFilters();
       renderQuestions();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function setMode(newMode) {
-      if (state.mode === newMode) return;
       state.mode = newMode;
       state.examSubmitted = false;
       state.wrongOnly = false;
-      document.getElementById('results-panel').classList.add('hidden');
+      const resultsPanel = document.getElementById('results-panel');
+      if (resultsPanel) resultsPanel.classList.add('hidden');
 
       const btnInstant = document.getElementById('btn-mode-instant');
       const btnExam = document.getElementById('btn-mode-exam');
@@ -1884,11 +3081,13 @@
         btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer';
         btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
         btnGrade.classList.remove('hidden');
-        bottomBar.classList.remove('hidden');
-        helper.textContent = 'Respondé libremente y corregí todo junto al finalizar.';
+        if (state.activeSection !== 4) bottomBar.classList.remove('hidden');
+        helper.textContent = 'Respondé todo el examen con opciones aleatorias y luego corregí junto.';
       }
 
       saveState();
+      renderSectionTabs();
+      renderFilters();
       renderQuestions();
     }
 
@@ -1902,19 +3101,136 @@
     function clearFilters() {
       state.selectedBlock = 'all';
       state.wrongOnly = false;
-      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
-      saveState();
+      const btnWrong = document.getElementById('btn-review-wrong');
+      if (btnWrong) {
+        btnWrong.textContent = 'Repasar solo incorrectas';
+        btnWrong.classList.remove('bg-rose-500/35');
+      }
       renderFilters();
+      renderQuestions();
+    }
+
+    function selectOption(questionId, letter) {
+      if (state.mode === 'instant' && state.answers[questionId]) return;
+      if (state.examSubmitted) return;
+
+      state.answers[questionId] = letter;
+      saveState();
+      renderQuestions();
+
+      const resultsPanel = document.getElementById('results-panel');
+      if (resultsPanel && !resultsPanel.classList.contains('hidden')) {
+        renderDiagnostic();
+      }
+    }
+
+    function reshuffleAllOptions() {
+      state.shuffledMap = buildShuffledMap();
+      state.answers = {};
+      state.examSubmitted = false;
+      state.wrongOnly = false;
+      document.getElementById('results-panel').classList.add('hidden');
+      const btnWrong = document.getElementById('btn-review-wrong');
+      btnWrong.textContent = 'Repasar solo incorrectas';
+      btnWrong.classList.remove('bg-rose-500/35');
+      saveState();
       renderQuestions();
     }
 
     function toggleDiagnostic() {
       const panel = document.getElementById('results-panel');
       if (panel.classList.contains('hidden')) {
-        renderResultsPanel();
+        renderDiagnostic();
+        panel.classList.remove('hidden');
         panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         panel.classList.add('hidden');
+      }
+    }
+
+    function renderDiagnostic() {
+      const allViews = RAW_QUESTIONS.map(getQuestionView);
+      let totalCorrect = 0;
+      let sec1Correct = 0;
+      let sec2Correct = 0;
+      let sec3Correct = 0;
+      const wrongList = [];
+      const letterCounts = { a: 0, b: 0, c: 0, d: 0 };
+
+      allViews.forEach(q => {
+        letterCounts[q.correct]++;
+        const ans = state.answers[q.id];
+        if (ans === q.correct) {
+          totalCorrect++;
+          if (q.section === 1) sec1Correct++;
+          else if (q.section === 2) sec2Correct++;
+          else if (q.section === 3) sec3Correct++;
+        } else if (ans) {
+          wrongList.push({ q, userAns: ans });
+        }
+      });
+
+      const pct = Math.round((totalCorrect / RAW_QUESTIONS.length) * 100);
+      document.getElementById('res-score').textContent = `${totalCorrect}/150`;
+      document.getElementById('res-percent').textContent = `(${pct}%)`;
+      document.getElementById('res-sec1').textContent = `${sec1Correct}/50`;
+      document.getElementById('res-sec2').textContent = `${sec2Correct}/50`;
+      document.getElementById('res-sec3').textContent = `${sec3Correct}/50`;
+      document.getElementById('res-dist-badge').textContent =
+        `Distribución correctas: A:${letterCounts.a} · B:${letterCounts.b} · C:${letterCounts.c} · D:${letterCounts.d}`;
+
+      let verdict = '';
+      if (pct >= 85) {
+        verdict = 'Excelente nivel: dominás tanto los conceptos teóricos como la implementación en C#, XML, Regex, Controles y Reportería.';
+      } else if (pct >= 65) {
+        verdict = 'Buen avance: revisá los ejes con menor porcentaje en el desglose inferior para llegar al final con margen holgado.';
+      } else {
+        verdict = 'En preparación: apoyate en el Compendio de Estudio (Sección 4) y practicá por bloque con feedback inmediato.';
+      }
+      document.getElementById('res-verdict').textContent = verdict;
+
+      const breakdownEl = document.getElementById('block-breakdown');
+      breakdownEl.innerHTML = BLOCKS.map(b => {
+        const bQuestions = allViews.filter(q => q.block === b.id);
+        const bCorrect = bQuestions.filter(q => state.answers[q.id] === q.correct).length;
+        const bPct = Math.round((bCorrect / bQuestions.length) * 100);
+        const barColor = bPct >= 80 ? 'bg-emerald-500' : (bPct >= 60 ? 'bg-amber-400' : 'bg-rose-500');
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-200 truncate">${b.short}: ${b.title}</span>
+              <span class="font-extrabold text-cyan-400 shrink-0">${bCorrect}/${bQuestions.length} (${bPct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300" style="width: ${bPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const wrongContainer = document.getElementById('wrong-summary-container');
+      const wrongListEl = document.getElementById('wrong-summary-list');
+      const resBtnWrong = document.getElementById('res-btn-wrong');
+
+      if (wrongList.length === 0) {
+        wrongContainer.classList.add('hidden');
+        resBtnWrong.classList.add('hidden');
+      } else {
+        wrongContainer.classList.remove('hidden');
+        resBtnWrong.classList.remove('hidden');
+        wrongListEl.innerHTML = wrongList.map(({ q, userAns }) => `
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-rose-500/30 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-300">Pregunta #${q.id} (Sección ${q.section})</span>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Tu elección: ${userAns.toUpperCase()}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Correcta: ${q.correct.toUpperCase()}</span>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-200 font-medium">${formatRichText(q.question)}</div>
+            <p class="text-xs text-slate-400 leading-relaxed">${formatRichText(q.explanation)}</p>
+          </div>
+        `).join('');
       }
     }
 
@@ -1922,199 +3238,35 @@
       state.examSubmitted = true;
       document.getElementById('bottom-exam-bar').classList.add('hidden');
       renderQuestions();
-      renderResultsPanel();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderResultsPanel() {
+      renderDiagnostic();
       const panel = document.getElementById('results-panel');
       panel.classList.remove('hidden');
-
-      const allViews = RAW_QUESTIONS.map(getQuestionView);
-      let totalCorrect = 0;
-      let sec1Correct = 0;
-      let sec2Correct = 0;
-      const dist = { a: 0, b: 0, c: 0, d: 0 };
-      const wrongList = [];
-
-      allViews.forEach(q => {
-        dist[q.correct]++;
-        const ans = state.answers[q.id];
-        if (ans === q.correct) {
-          totalCorrect++;
-          if (q.section === 1) sec1Correct++;
-          else sec2Correct++;
-        } else if (ans) {
-          wrongList.push(q);
-        }
-      });
-
-      const pct = Math.round((totalCorrect / RAW_QUESTIONS.length) * 100);
-      document.getElementById('res-score').textContent = `${totalCorrect}/${RAW_QUESTIONS.length}`;
-      document.getElementById('res-percent').textContent = `(${pct}%)`;
-      document.getElementById('res-sec1').textContent = `${sec1Correct}/50`;
-      document.getElementById('res-sec2').textContent = `${sec2Correct}/50`;
-      document.getElementById('res-dist-badge').textContent =
-        `Distribución correctas: A:${dist.a} · B:${dist.b} · C:${dist.c} · D:${dist.d}`;
-
-      let verdict = '';
-      if (pct >= 85) {
-        verdict = 'Excelente nivel: dominás tanto la teoría como la implementación en capas, ADO.NET, XML, Regex y controles.';
-      } else if (pct >= 70) {
-        verdict = 'Buen piso de aprobación: reforzá los bloques por debajo del 75% para blindar detalles finos.';
-      } else {
-        verdict = 'Seguí practicando los bloques con menor porcentaje; cada pregunta tiene su fundamento técnico al responder.';
-      }
-      document.getElementById('res-verdict').textContent = verdict;
-
-      // Desglose por los 10 bloques
-      const breakdownEl = document.getElementById('block-breakdown');
-      breakdownEl.innerHTML = BLOCKS.map(b => {
-        const qs = allViews.filter(q => q.block === b.id);
-        const ok = qs.filter(q => state.answers[q.id] === q.correct).length;
-        const bPct = Math.round((ok / qs.length) * 100);
-        const barColor = bPct >= 80 ? 'bg-emerald-400' : (bPct >= 60 ? 'bg-cyan-400' : 'bg-rose-400');
-
-        return `
-          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between text-xs gap-2">
-              <span class="font-semibold text-slate-200 truncate">${b.short}: ${b.title}</span>
-              <span class="font-bold text-white shrink-0">${ok}/${qs.length} (${bPct}%)</span>
-            </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} transition-all duration-500" style="width: ${bPct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const btnWrongRes = document.getElementById('res-btn-wrong');
-      const wrongContainer = document.getElementById('wrong-summary-container');
-      const wrongListEl = document.getElementById('wrong-summary-list');
-
-      if (wrongList.length === 0) {
-        btnWrongRes.classList.add('hidden');
-        wrongContainer.classList.add('hidden');
-      } else {
-        btnWrongRes.classList.remove('hidden');
-        wrongContainer.classList.remove('hidden');
-        wrongListEl.innerHTML = wrongList.map(q => {
-          const userAns = state.answers[q.id];
-          return `
-            <div class="p-4 rounded-xl bg-slate-950/90 border border-rose-500/30 space-y-2">
-              <div class="text-xs sm:text-sm font-semibold text-white">
-                <span class="text-rose-400 font-bold">#${q.id}</span> · ${formatRichText(q.question)}
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200">
-                  <strong>Tu respuesta (${userAns.toUpperCase()}):</strong> ${formatRichText(q.options[userAns])}
-                </div>
-                <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-200">
-                  <strong>Correcta (${q.correct.toUpperCase()}):</strong> ${formatRichText(q.options[q.correct])}
-                </div>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed pt-1">
-                ${formatRichText(q.explanation)}
-              </p>
-            </div>
-          `;
-        }).join('');
-      }
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleWrongOnly() {
       state.wrongOnly = !state.wrongOnly;
       const btn = document.getElementById('btn-review-wrong');
-      btn.textContent = state.wrongOnly ? 'Mostrar todas las preguntas' : 'Repasar solo incorrectas';
+      if (state.wrongOnly) {
+        btn.textContent = 'Mostrar todas';
+        btn.classList.add('bg-rose-500/35');
+      } else {
+        btn.textContent = 'Repasar solo incorrectas';
+        btn.classList.remove('bg-rose-500/35');
+      }
       renderQuestions();
     }
 
     function practiceWrongOnly() {
-      const allViews = RAW_QUESTIONS.map(getQuestionView);
-      const wrongIds = allViews
-        .filter(q => state.answers[q.id] && state.answers[q.id] !== q.correct)
-        .map(q => q.id);
-
-      if (wrongIds.length === 0) return;
-
-      // Borrar respuestas de las falladas y remezclar sus opciones
-      wrongIds.forEach(id => {
-        delete state.answers[id];
-        const orig = RAW_QUESTIONS.find(q => q.id === id);
-        const entries = LETTERS.map(l => ({ text: orig.options[l], isCorrect: l === orig.correct }));
-        const mixed = shuffleArray(entries);
-        const newOptions = {};
-        let newCorrect = 'a';
-        LETTERS.forEach((nl, idx) => {
-          newOptions[nl] = mixed[idx].text;
-          if (mixed[idx].isCorrect) newCorrect = nl;
-        });
-        state.shuffledMap[id] = { options: newOptions, correct: newCorrect };
-      });
-
-      // Cambiar a la sección donde haya errores pendientes
-      const firstWrong = RAW_QUESTIONS.find(q => wrongIds.includes(q.id));
-      if (firstWrong) {
-        state.activeSection = firstWrong.section;
-      }
-
+      state.wrongOnly = true;
       state.selectedBlock = 'all';
-      state.wrongOnly = false;
-      state.examSubmitted = false;
+      const btn = document.getElementById('btn-review-wrong');
+      btn.textContent = 'Mostrar todas';
+      btn.classList.add('bg-rose-500/35');
       document.getElementById('results-panel').classList.add('hidden');
-      if (state.mode === 'exam') {
-        document.getElementById('bottom-exam-bar').classList.remove('hidden');
-      }
-
-      saveState();
-      renderSectionTabs();
       renderFilters();
       renderQuestions();
-
-      // Mostrar solo las tarjetas reintentadas dentro de la sección
-      RAW_QUESTIONS.filter(q => q.section === state.activeSection).forEach(q => {
-        if (!wrongIds.includes(q.id)) {
-          const card = document.getElementById(`q-card-${q.id}`);
-          if (card) card.classList.add('hidden');
-        }
-      });
-    }
-
-    function reshuffleAllOptions() {
-      // Mantiene las respuestas del usuario trasladándolas a la nueva letra donde cayó la misma opción
-      const newMap = {};
-      const newAnswers = {};
-
-      RAW_QUESTIONS.forEach(q => {
-        const oldMapped = state.shuffledMap[q.id];
-        const userChosenText = state.answers[q.id] ? oldMapped.options[state.answers[q.id]] : null;
-
-        const entries = LETTERS.map(origLetter => ({
-          text: q.options[origLetter],
-          isCorrect: origLetter === q.correct
-        }));
-        const mixed = shuffleArray(entries);
-        const newOptions = {};
-        let newCorrect = 'a';
-
-        LETTERS.forEach((newLetter, idx) => {
-          newOptions[newLetter] = mixed[idx].text;
-          if (mixed[idx].isCorrect) newCorrect = newLetter;
-          if (userChosenText !== null && mixed[idx].text === userChosenText) {
-            newAnswers[q.id] = newLetter;
-          }
-        });
-
-        newMap[q.id] = { options: newOptions, correct: newCorrect };
-      });
-
-      state.shuffledMap = newMap;
-      state.answers = newAnswers;
-      saveState();
-      renderQuestions();
-      if (!document.getElementById('results-panel').classList.contains('hidden')) {
-        renderResultsPanel();
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetQuiz() {
@@ -2123,14 +3275,14 @@
       state.wrongOnly = false;
       state.selectedBlock = 'all';
       state.shuffledMap = buildShuffledMap();
+      const btn = document.getElementById('btn-review-wrong');
+      btn.textContent = 'Repasar solo incorrectas';
+      btn.classList.remove('bg-rose-500/35');
       document.getElementById('results-panel').classList.add('hidden');
-      document.getElementById('btn-review-wrong').classList.add('hidden');
-      document.getElementById('btn-review-wrong').textContent = 'Repasar solo incorrectas';
-      if (state.mode === 'exam') {
+      saveState();
+      if (state.mode === 'exam' && state.activeSection !== 4) {
         document.getElementById('bottom-exam-bar').classList.remove('hidden');
       }
-      saveState();
-      renderSectionTabs();
       renderFilters();
       renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2138,7 +3290,6 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      // Sincronizar UI de modo si venía guardado en localStorage
       if (state.mode === 'exam') {
         const savedMode = state.mode;
         state.mode = 'instant';
@@ -2149,6 +3300,21 @@
         renderQuestions();
       }
     });
+
+    // Exponer manejadores globales de forma explícita para eventos inline
+    window.setSection = setSection;
+    window.setMode = setMode;
+    window.setBlock = setBlock;
+    window.clearFilters = clearFilters;
+    window.selectOption = selectOption;
+    window.gradeExam = gradeExam;
+    window.reshuffleAllOptions = reshuffleAllOptions;
+    window.toggleWrongOnly = toggleWrongOnly;
+    window.toggleDiagnostic = toggleDiagnostic;
+    window.practiceWrongOnly = practiceWrongOnly;
+    window.resetQuiz = resetQuiz;
+    window.setStudyModule = setStudyModule;
+    window.filterStudyGuide = filterStudyGuide;
   </script>
 </body>
 </html>
